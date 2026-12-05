@@ -1,0 +1,73 @@
+name: Profile animations
+
+# Generuje animowany wąż z wykresu wkładu oraz karty statystyk i wypycha je na gałąź `output`.
+# README linkuje do plików z tej gałęzi, więc `main` nie zapełnia się commitami z obrazkami.
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, feat/profile-animations]
+    paths:
+      - '.github/workflows/animations.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: animations
+  cancel-in-progress: false
+
+env:
+  CARD_THEME: github_dark
+
+jobs:
+  generate:
+    name: Generate and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Contribution snake
+        uses: Platane/snk/svg-only@v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?palette=github-light&color_snake=#1a7f37
+            dist/snake-dark.svg?palette=github-dark&color_snake=#39ff14
+
+      - name: Summary cards
+        uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          AUTO_PUSH: false
+          ANIMATION: draw
+          TIME_ZONE: Europe/Warsaw
+
+      - name: Collect cards
+        run: |
+          set -euo pipefail
+          ls profile-summary-card-output
+          src="profile-summary-card-output/${CARD_THEME}"
+          test -d "$src"
+          mkdir -p dist/cards
+          cp "$src"/*.svg dist/cards/
+          ls -l dist dist/cards
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: output
+          build_dir: dist
+          commit_message: 'chore: refresh profile animations'
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
