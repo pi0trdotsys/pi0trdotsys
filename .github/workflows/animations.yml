@@ -8,7 +8,7 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
   push:
-    branches: [main, feat/profile-animations]
+    branches: [main]
     paths:
       - '.github/workflows/animations.yml'
 

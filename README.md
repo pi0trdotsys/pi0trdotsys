@@ -13,6 +13,12 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://steamcommunity.com/profiles/76561198808144034/"><img src="https://img.shields.io/badge/Steam-1b2838?style=for-the-badge&logo=steam&logoColor=white" alt="Steam"/></a>
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
+<div align="center">
+  <a href="https://github.com/pi0trdotsys">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=1000&color=39FF14&center=true&vCenter=true&width=640&height=40&lines=Electronics+student+%40+PWr;Kotlin+%2B+Jetpack+Compose+widgets;STM32+%2B+FreeRTOS+tinkerer;Self-hosting+all+the+things;Cyberdecks+and+CRT+glow" alt="Typing animation: Electronics student, Kotlin widgets, STM32 and FreeRTOS, self-hosting, cyberdecks" />
+  </a>
+</div>
+
 ---
 
 ## 🧭 What I'm into
@@ -81,6 +87,25 @@ What I actually build, run and keep starring:
 ![C](https://img.shields.io/badge/C-A8B9CC?style=flat&logo=c&logoColor=black)
 ![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=cplusplus&logoColor=white)
 ![VHDL](https://img.shields.io/badge/VHDL-543978?style=flat)
+
+---
+
+## 📊 GitHub stats
+
+<div align="center">
+  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/0-profile-details.svg" alt="Profile details" />
+  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
+  <br />
+  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/1-repos-per-language.svg" alt="Repos per language" />
+  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/2-most-commit-language.svg" alt="Most used languages by commits" />
+  <br />
+  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/snake-dark.svg" />
+  <img alt="Contribution graph eaten by a snake" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/snake.svg" />
+</picture>
 
 ---
 
