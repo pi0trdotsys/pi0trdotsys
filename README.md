@@ -14,9 +14,7 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
 <div align="center">
-  <a href="https://github.com/pi0trdotsys">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=1000&color=39FF14&center=true&vCenter=true&width=640&height=40&lines=Electronics+student+%40+PWr;Kotlin+%2B+Jetpack+Compose+widgets;STM32+%2B+FreeRTOS+tinkerer;Self-hosting+all+the+things;Cyberdecks+and+CRT+glow" alt="Typing animation: Electronics student, Kotlin widgets, STM32 and FreeRTOS, self-hosting, cyberdecks" />
-  </a>
+  <img width="860" src="img/terminal.svg" alt="Terminal animation: fastfetch with a Linux penguin and facts about Piotr, then Claude Code starting with its pixel mascot" />
 </div>
 
 ---
@@ -25,10 +23,18 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 
 What I actually build, run and keep starring:
 
+- 🐧 **Linux, everywhere it fits** - Debian-flavoured TTY cyberdecks on a Raspberry Pi 4 and a Lenovo Yoga 11e, with tmux, shell scripts and a green-phosphor Python dashboard. If it boots a kernel, I want to poke at it.
+- 🤖 **Building with Claude** - Claude Code is my pair programmer: it helps me write tests, CI and docs (this profile included) while I steer, review and merge. Small, offline-first tools ship faster that way.
 - 🏠 **Self-hosting & owning my stack** - building: [Piterfy](https://github.com/pi0trdotsys/piterfy-android) (my own music, podcast and radio library on Navidrome), Docker setups, a local LLM via Ollama. Following: Pi-hole, AdGuard Home, MeTube, PeerTube, code-server, awesome-selfhosted.
 - 🔒 **Privacy & an ad-free life** - DNS-level blocking, ad-free clients, privacy-first browsers (Zen, Thorium), "I don't care about cookies" style tooling.
 - 📱 **Native Android, especially widgets** - Kotlin, Jetpack Compose, home-screen widgets and offline-first apps; it's the most common topic across my repos, and the base of my [NullPointer Studio](https://play.google.com/store/apps/developer?id=NullPointer+Studio) apps.
-- 🔌 **Electronics & embedded** - STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
+- 🔌 **Linux & dev tools**
+![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat&logo=debian&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white)
+![tmux](https://img.shields.io/badge/tmux-1BB91F?style=flat&logo=tmux&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white)
+**Electronics & embedded** - STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
 - 🖥️ **Cyberdecks, retro terminals & CRT aesthetics** - Raspberry Pi / ThinkPad / Yoga TTY dashboards, a cyberpunk T-Watch face, pixel-icon weather in the terminal; cool-retro-term and cmatrix are on my stars.
 - 🍎 **Tinkering with Apple's ecosystem** - [iBetaBot](https://github.com/pi0trdotsys/iBetaBot) for firmware betas, plus OpenCore / Hackintosh, macOS menu-bar utilities and iOS customization tools I keep an eye on.
 - 🖨️ **3D printing** - [Apple Watch 44 mm models](https://github.com/pi0trdotsys/apple-watch-3d-prints) for printing; Manyfold on my stars.
@@ -79,6 +85,12 @@ What I actually build, run and keep starring:
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat&logo=linux&logoColor=black)
 
+**Linux & dev tools**
+![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat&logo=debian&logoColor=white)
+![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white)
+![tmux](https://img.shields.io/badge/tmux-1BB91F?style=flat&logo=tmux&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white)
 **Electronics & embedded**
 ![Arduino](https://img.shields.io/badge/Arduino-00979D?style=flat&logo=arduino&logoColor=white)
 ![STM32](https://img.shields.io/badge/STM32-03234B?style=flat&logo=stmicroelectronics&logoColor=white)
@@ -114,3 +126,7 @@ What I actually build, run and keep starring:
 Building Android apps under my own label - coming soon on Google Play.
 
 <sub>Reach me at LinkedIn or through the contact info on my profile.</sub>
+
+```console
+piotr@wroclaw:~$ echo "thanks for stopping by" && sudo make coffee
+```

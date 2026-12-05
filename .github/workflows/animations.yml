@@ -8,7 +8,7 @@ on:
     - cron: '17 3 * * *'
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feat/linux-claude-theme]
     paths:
       - '.github/workflows/animations.yml'
 
@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CARD_THEME: merko
+  CARD_THEME: gruvbox
 
 jobs:
   generate:
@@ -39,8 +39,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?palette=github-light&color_snake=#1a7f37
-            dist/snake-dark.svg?palette=github-dark&color_snake=#39ff14
+            dist/snake.svg?palette=github-light&color_snake=#d97757
+            dist/snake-dark.svg?palette=github-dark&color_snake=#d97757&color_dots=#21262d,#2d3a1f,#4d6b1f,#8ec07c,#b8bb26
 
       - name: Summary cards
         uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
