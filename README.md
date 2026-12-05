@@ -5,7 +5,7 @@
 # 👋🏻 Hi, I'm Piotr <img height="18" src="img/poland.png" alt="PL" />
 
 **Full-stack wannabe · Electronics student at PWr · Building things at [DevQube](https://devqube.com)**
-Wrocław, Poland — I like small, offline-first tools, self-hosted stuff and anything with a microcontroller in it.
+Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anything with a microcontroller in it.
 
 <a href="https://www.linkedin.com/in/piotrrosinski18/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="https://www.sololearn.com/pl/profile/12852739"><img src="https://img.shields.io/badge/Sololearn-3a464b?style=for-the-badge&logo=sololearn&logoColor=white" alt="Sololearn"/></a>
@@ -18,14 +18,14 @@ Wrocław, Poland — I like small, offline-first tools, self-hosted stuff and an
 
 What I actually build, run and keep starring:
 
-- 🏠 **Self-hosting & owning my stack** — building: [Piterfy](https://github.com/pi0trdotsys/piterfy-android) (my own music, podcast and radio library on Navidrome), Docker setups, a local LLM via Ollama. Following: Pi-hole, AdGuard Home, MeTube, PeerTube, code-server, awesome-selfhosted.
-- 🔒 **Privacy & an ad-free life** — DNS-level blocking, ad-free clients, privacy-first browsers (Zen, Thorium), "I don't care about cookies" style tooling.
-- 📱 **Native Android, especially widgets** — Kotlin, Jetpack Compose, home-screen widgets and offline-first apps; it's the most common topic across my repos, and the base of my [NullPointer Studio](https://play.google.com/store/apps/developer?id=NullPointer+Studio) apps.
-- 🔌 **Electronics & embedded** — STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
-- 🖥️ **Cyberdecks, retro terminals & CRT aesthetics** — Raspberry Pi / ThinkPad / Yoga TTY dashboards, a cyberpunk T-Watch face, pixel-icon weather in the terminal; cool-retro-term and cmatrix are on my stars.
-- 🍎 **Tinkering with Apple's ecosystem** — [iBetaBot](https://github.com/pi0trdotsys/iBetaBot) for firmware betas, plus OpenCore / Hackintosh, macOS menu-bar utilities and iOS customization tools I keep an eye on.
-- 🖨️ **3D printing** — [Apple Watch 44 mm models](https://github.com/pi0trdotsys/apple-watch-3d-prints) for printing; Manyfold on my stars.
-- 🎞️ **Image & media tricks** — retro timestamps, glitch effects, EDSR upscaling in TensorFlow, YouTube downloaders.
+- 🏠 **Self-hosting & owning my stack** - building: [Piterfy](https://github.com/pi0trdotsys/piterfy-android) (my own music, podcast and radio library on Navidrome), Docker setups, a local LLM via Ollama. Following: Pi-hole, AdGuard Home, MeTube, PeerTube, code-server, awesome-selfhosted.
+- 🔒 **Privacy & an ad-free life** - DNS-level blocking, ad-free clients, privacy-first browsers (Zen, Thorium), "I don't care about cookies" style tooling.
+- 📱 **Native Android, especially widgets** - Kotlin, Jetpack Compose, home-screen widgets and offline-first apps; it's the most common topic across my repos, and the base of my [NullPointer Studio](https://play.google.com/store/apps/developer?id=NullPointer+Studio) apps.
+- 🔌 **Electronics & embedded** - STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
+- 🖥️ **Cyberdecks, retro terminals & CRT aesthetics** - Raspberry Pi / ThinkPad / Yoga TTY dashboards, a cyberpunk T-Watch face, pixel-icon weather in the terminal; cool-retro-term and cmatrix are on my stars.
+- 🍎 **Tinkering with Apple's ecosystem** - [iBetaBot](https://github.com/pi0trdotsys/iBetaBot) for firmware betas, plus OpenCore / Hackintosh, macOS menu-bar utilities and iOS customization tools I keep an eye on.
+- 🖨️ **3D printing** - [Apple Watch 44 mm models](https://github.com/pi0trdotsys/apple-watch-3d-prints) for printing; Manyfold on my stars.
+- 🎞️ **Image & media tricks** - retro timestamps, glitch effects, EDSR upscaling in TensorFlow, YouTube downloaders.
 
 ---
 ## 🚀 Featured projects
@@ -34,8 +34,8 @@ What I actually build, run and keep starring:
 | :-- | :-- | :-- |
 | [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI |
-| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* — offline Android water tracker with a plan. | Kotlin |
-| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* — offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor |
+| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin |
+| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor |
 | [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK. | TypeScript · Capacitor |
 | [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Unofficial watchdog for free seats on intercity.pl trains. | Python |
 | [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin |
@@ -44,11 +44,11 @@ What I actually build, run and keep starring:
 <details>
 <summary>More: widgets, trackers, embedded & experiments</summary>
 
-- **Android widgets & trackers** — [Commit-Pulse](https://github.com/pi0trdotsys/Commit-Pulse) · [Zarobki-Widget](https://github.com/pi0trdotsys/Zarobki-Widget) · [My-Drink-Tracker](https://github.com/pi0trdotsys/My-Drink-Tracker) · [Zlotowka-OS](https://github.com/pi0trdotsys/Zlotowka-OS) · [Power-Nap-Studio](https://github.com/pi0trdotsys/Power-Nap-Studio) · [Push-Pal](https://github.com/pi0trdotsys/Push-Pal) · [Goal-Weaver](https://github.com/pi0trdotsys/Goal-Weaver)
-- **Watches & HUDs** — [WearOS-Nine-Eleven](https://github.com/pi0trdotsys/WearOS-Nine-Eleven) · [Cyberpunk-TWatch-S3](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3) · [ThinkPad-Red-Dot-HUD](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD) · [System-Stats-Widget](https://github.com/pi0trdotsys/System-Stats-Widget)
-- **Cyberdecks** — [Raspberry Pi 4](https://github.com/pi0trdotsys/Cyberdeck-RPi-4) · [Lenovo Yoga 11e](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e)
-- **Electronics** — [FreeRTOS-STM32](https://github.com/pi0trdotsys/FreeRTOS-STM32) · [Buck-Converter](https://github.com/pi0trdotsys/Buck-Converter) · [Pyrometer-Arduino](https://github.com/pi0trdotsys/Pyrometer-Arduino) · [ESP8266-DHT-Sensor](https://github.com/pi0trdotsys/ESP8266-DHT-Sensor) · [VHDL-Logic-Designs](https://github.com/pi0trdotsys/VHDL-Logic-Designs)
-- **Other** — [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling)
+- **Android widgets & trackers** - [Commit-Pulse](https://github.com/pi0trdotsys/Commit-Pulse) · [Zarobki-Widget](https://github.com/pi0trdotsys/Zarobki-Widget) · [My-Drink-Tracker](https://github.com/pi0trdotsys/My-Drink-Tracker) · [Zlotowka-OS](https://github.com/pi0trdotsys/Zlotowka-OS) · [Power-Nap-Studio](https://github.com/pi0trdotsys/Power-Nap-Studio) · [Push-Pal](https://github.com/pi0trdotsys/Push-Pal) · [Goal-Weaver](https://github.com/pi0trdotsys/Goal-Weaver)
+- **Watches & HUDs** - [WearOS-Nine-Eleven](https://github.com/pi0trdotsys/WearOS-Nine-Eleven) · [Cyberpunk-TWatch-S3](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3) · [ThinkPad-Red-Dot-HUD](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD) · [System-Stats-Widget](https://github.com/pi0trdotsys/System-Stats-Widget)
+- **Cyberdecks** - [Raspberry Pi 4](https://github.com/pi0trdotsys/Cyberdeck-RPi-4) · [Lenovo Yoga 11e](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e)
+- **Electronics** - [FreeRTOS-STM32](https://github.com/pi0trdotsys/FreeRTOS-STM32) · [Buck-Converter](https://github.com/pi0trdotsys/Buck-Converter) · [Pyrometer-Arduino](https://github.com/pi0trdotsys/Pyrometer-Arduino) · [ESP8266-DHT-Sensor](https://github.com/pi0trdotsys/ESP8266-DHT-Sensor) · [VHDL-Logic-Designs](https://github.com/pi0trdotsys/VHDL-Logic-Designs)
+- **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling)
 
 </details>
 
@@ -85,6 +85,6 @@ What I actually build, run and keep starring:
 
 ## 📱 NullPointer Studio
 
-Building Android apps under my own label — coming soon on Google Play.
+Building Android apps under my own label - coming soon on Google Play.
 
 <sub>Reach me at LinkedIn or through the contact info on my profile.</sub>
