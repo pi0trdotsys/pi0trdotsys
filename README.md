@@ -10,6 +10,7 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://www.linkedin.com/in/piotrrosinski18/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
 <a href="https://www.sololearn.com/pl/profile/12852739"><img src="https://img.shields.io/badge/Sololearn-3a464b?style=for-the-badge&logo=sololearn&logoColor=white" alt="Sololearn"/></a>
 <a href="https://www.youtube.com/@QTechCore"><img src="https://img.shields.io/badge/YouTube-QTechCore-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="QTechCore on YouTube"/></a>
+<a href="https://steamcommunity.com/profiles/76561198808144034/"><img src="https://img.shields.io/badge/Steam-1b2838?style=for-the-badge&logo=steam&logoColor=white" alt="Steam"/></a>
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
 ---
