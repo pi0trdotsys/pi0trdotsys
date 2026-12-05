@@ -93,18 +93,18 @@ What I actually build, run and keep starring:
 ## 📊 GitHub stats
 
 <div align="center">
-  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/0-profile-details.svg" alt="Profile details" />
-  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
+  <img width="700" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/0-profile-details.svg" alt="Profile details" />
   <br />
-  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/1-repos-per-language.svg" alt="Repos per language" />
-  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/2-most-commit-language.svg" alt="Most used languages by commits" />
+  <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
+  <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />
   <br />
-  <img height="170" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />
+  <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/1-repos-per-language.svg" alt="Repos per language" />
+  <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/2-most-commit-language.svg" alt="Most used languages by commits" />
 </div>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/snake-dark.svg" />
-  <img alt="Contribution graph eaten by a snake" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/snake.svg" />
+  <img width="100%" alt="Contribution graph eaten by a snake" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/snake.svg" />
 </picture>
 
 ---
