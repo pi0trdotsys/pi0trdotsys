@@ -28,13 +28,7 @@ What I actually build, run and keep starring:
 - 🏠 **Self-hosting & owning my stack** - building: [Piterfy](https://github.com/pi0trdotsys/piterfy-android) (my own music, podcast and radio library on Navidrome), Docker setups, a local LLM via Ollama. Following: Pi-hole, AdGuard Home, MeTube, PeerTube, code-server, awesome-selfhosted.
 - 🔒 **Privacy & an ad-free life** - DNS-level blocking, ad-free clients, privacy-first browsers (Zen, Thorium), "I don't care about cookies" style tooling.
 - 📱 **Native Android, especially widgets** - Kotlin, Jetpack Compose, home-screen widgets and offline-first apps; it's the most common topic across my repos, and the base of my [NullPointer Studio](https://play.google.com/store/apps/developer?id=NullPointer+Studio) apps.
-- 🔌 **Linux & dev tools**
-![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat&logo=debian&logoColor=white)
-![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat&logo=gnubash&logoColor=white)
-![tmux](https://img.shields.io/badge/tmux-1BB91F?style=flat&logo=tmux&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat&logo=claude&logoColor=white)
-**Electronics & embedded** - STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
+- 🔌 **Electronics & embedded** - STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
 - 🖥️ **Cyberdecks, retro terminals & CRT aesthetics** - Raspberry Pi / ThinkPad / Yoga TTY dashboards, a cyberpunk T-Watch face, pixel-icon weather in the terminal; cool-retro-term and cmatrix are on my stars.
 - 🍎 **Tinkering with Apple's ecosystem** - [iBetaBot](https://github.com/pi0trdotsys/iBetaBot) for firmware betas, plus OpenCore / Hackintosh, macOS menu-bar utilities and iOS customization tools I keep an eye on.
 - 🖨️ **3D printing** - [Apple Watch 44 mm models](https://github.com/pi0trdotsys/apple-watch-3d-prints) for printing; Manyfold on my stars.
