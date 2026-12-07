@@ -24,9 +24,9 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 What I actually build, run and keep starring:
 
 - 🐧 **Linux, everywhere it fits** - Debian-flavoured TTY cyberdecks on a Raspberry Pi 4 and a Lenovo Yoga 11e, with tmux, shell scripts and a green-phosphor Python dashboard. If it boots a kernel, I want to poke at it.
-- 🤖 **Building with Claude** - Claude Code is my pair programmer: it helps me write tests, CI and docs (this profile included) while I steer, review and merge. Small, offline-first tools ship faster that way.
-- 🏠 **Self-hosting & owning my stack** - building: [Piterfy](https://github.com/pi0trdotsys/piterfy-android) (my own music, podcast and radio library on Navidrome), Docker setups, a local LLM via Ollama. Following: Pi-hole, AdGuard Home, MeTube, PeerTube, code-server, awesome-selfhosted.
-- 🔒 **Privacy & an ad-free life** - DNS-level blocking, ad-free clients, privacy-first browsers (Zen, Thorium), "I don't care about cookies" style tooling.
+- 🤖 **Building with Claude** - Claude Code is my pair programmer: it helps me write tests, CI and docs (this profile included) while I steer, review and merge. Small, offline-first tools ship faster that way. Side project: [clawd-claw-meter](https://github.com/pi0trdotsys/clawd-claw-meter), an unofficial pixel-art orange theme for the Claude desktop app with a talking pixel crab.
+- 🏠 **Self-hosting & owning my stack** - building: [Piterfy](https://github.com/pi0trdotsys/piterfy-android) (my own music, podcast and radio library on Navidrome), Docker setups, a local LLM via Ollama, plus [PiterDrop](https://github.com/pi0trdotsys/PiterDrop) for AirDrop-style file drops over Tailscale. Following: Pi-hole, AdGuard Home, MeTube, PeerTube, code-server, awesome-selfhosted.
+- 🔒 **Privacy & an ad-free life** - DNS-level blocking, ad-free clients, privacy-first browsers (Zen, Thorium), "I don't care about cookies" style tooling - plus my own dark-mode extension, [voidwalker](https://github.com/pi0trdotsys/voidwalker).
 - 📱 **Native Android, especially widgets** - Kotlin, Jetpack Compose, home-screen widgets and offline-first apps; it's the most common topic across my repos, and the base of my [NullPointer Studio](https://play.google.com/store/apps/developer?id=NullPointer+Studio) apps.
 - 🔌 **Electronics & embedded** - STM32 + FreeRTOS, Arduino, ESP8266/ESP32, VHDL, a buck converter, PWr coursework. Following: Flipper Zero firmware, NanoVNA, BadUSB / Rubber Ducky payloads (security curiosity, on my own gear).
 - 🖥️ **Cyberdecks, retro terminals & CRT aesthetics** - Raspberry Pi / ThinkPad / Yoga TTY dashboards, a cyberpunk T-Watch face, pixel-icon weather in the terminal; cool-retro-term and cmatrix are on my stars.
@@ -40,6 +40,7 @@ What I actually build, run and keep starring:
 | Project | What it is | Stack |
 | :-- | :-- | :-- |
 | [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web |
+| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI |
 | [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin |
 | [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor |
@@ -47,14 +48,18 @@ What I actually build, run and keep starring:
 | [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Unofficial watchdog for free seats on intercity.pl trains. | Python |
 | [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin |
 | [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin |
+| [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript |
+| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript |
 
 <details>
 <summary>More: widgets, trackers, embedded & experiments</summary>
 
 - **Android widgets & trackers** - [Commit-Pulse](https://github.com/pi0trdotsys/Commit-Pulse) · [Zarobki-Widget](https://github.com/pi0trdotsys/Zarobki-Widget) · [My-Drink-Tracker](https://github.com/pi0trdotsys/My-Drink-Tracker) · [Zlotowka-OS](https://github.com/pi0trdotsys/Zlotowka-OS) · [Power-Nap-Studio](https://github.com/pi0trdotsys/Power-Nap-Studio) · [Push-Pal](https://github.com/pi0trdotsys/Push-Pal) · [Goal-Weaver](https://github.com/pi0trdotsys/Goal-Weaver)
-- **Watches & HUDs** - [WearOS-Nine-Eleven](https://github.com/pi0trdotsys/WearOS-Nine-Eleven) · [Cyberpunk-TWatch-S3](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3) · [ThinkPad-Red-Dot-HUD](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD) · [System-Stats-Widget](https://github.com/pi0trdotsys/System-Stats-Widget)
+- **Watches & HUDs** - [WearOS-Nine-Eleven](https://github.com/pi0trdotsys/WearOS-Nine-Eleven) · [Cyberpunk-TWatch-S3](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3) · [ThinkPad-Red-Dot-HUD](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD) · [System-Stats-Widget](https://github.com/pi0trdotsys/System-Stats-Widget) · [WearOS-Nine-Eleven-Mockups](https://github.com/pi0trdotsys/WearOS-Nine-Eleven-Mockups)
 - **Cyberdecks** - [Raspberry Pi 4](https://github.com/pi0trdotsys/Cyberdeck-RPi-4) · [Lenovo Yoga 11e](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e)
-- **Electronics** - [FreeRTOS-STM32](https://github.com/pi0trdotsys/FreeRTOS-STM32) · [Buck-Converter](https://github.com/pi0trdotsys/Buck-Converter) · [Pyrometer-Arduino](https://github.com/pi0trdotsys/Pyrometer-Arduino) · [ESP8266-DHT-Sensor](https://github.com/pi0trdotsys/ESP8266-DHT-Sensor) · [VHDL-Logic-Designs](https://github.com/pi0trdotsys/VHDL-Logic-Designs)
+- **Electronics** - [FreeRTOS-STM32](https://github.com/pi0trdotsys/FreeRTOS-STM32) · [Buck-Converter](https://github.com/pi0trdotsys/Buck-Converter) · [Pyrometer-Arduino](https://github.com/pi0trdotsys/Pyrometer-Arduino) · [ESP8266-DHT-Sensor](https://github.com/pi0trdotsys/ESP8266-DHT-Sensor) · [VHDL-Logic-Designs](https://github.com/pi0trdotsys/VHDL-Logic-Designs) · [UART-STM32](https://github.com/pi0trdotsys/UART-STM32) · [Security-System-ESP8266](https://github.com/pi0trdotsys/Security-System-ESP8266)
+- **Scripts & converters** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
+- **Apps & games** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt)
 - **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling)
 
 </details>
@@ -118,7 +123,7 @@ What I actually build, run and keep starring:
 
 ## 📱 NullPointer Studio
 
-Building Android apps under my own label - coming soon on Google Play.
+Building Android apps under my own label - coming soon on Google Play. Website and legal pages: [NullPointer Studio](https://pi0trdotsys.github.io/NullPointer-Legal/).
 
 <sub>Reach me at LinkedIn or through the contact info on my profile.</sub>
 
