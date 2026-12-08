@@ -37,32 +37,36 @@ What I actually build, run and keep starring:
 ---
 ## 🚀 Featured projects
 
-| Project | What it is | Stack |
-| :-- | :-- | :-- |
-| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web |
-| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA |
-| [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI |
-| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin |
-| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor |
-| [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK. | TypeScript · Capacitor |
-| [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Unofficial watchdog for free seats on intercity.pl trains. | Python |
-| [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin |
-| [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin |
-| [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript |
-| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript |
-| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript |
+<!-- FEATURED:START -->
+| Project | What it is | Stack | CI |
+| :-- | :-- | :-- | :-- |
+| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) |
+| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA | - |
+| [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) |
+| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) |
+| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) |
+| [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK. | TypeScript · Capacitor | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) |
+| [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Unofficial watchdog for free seats on intercity.pl trains. | Python | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) |
+| [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin | [![CI](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml) |
+| [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml) |
+| [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
+| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | - |
+| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
+<!-- FEATURED:END -->
 
 <details>
 <summary>More: widgets, trackers, embedded & experiments</summary>
 
+<!-- MORE:START -->
 - **Android widgets & trackers** - [Commit-Pulse](https://github.com/pi0trdotsys/Commit-Pulse) · [Zarobki-Widget](https://github.com/pi0trdotsys/Zarobki-Widget) · [My-Drink-Tracker](https://github.com/pi0trdotsys/My-Drink-Tracker) · [Zlotowka-OS](https://github.com/pi0trdotsys/Zlotowka-OS) · [Power-Nap-Studio](https://github.com/pi0trdotsys/Power-Nap-Studio) · [Push-Pal](https://github.com/pi0trdotsys/Push-Pal) · [Goal-Weaver](https://github.com/pi0trdotsys/Goal-Weaver)
 - **Watches & HUDs** - [WearOS-Nine-Eleven](https://github.com/pi0trdotsys/WearOS-Nine-Eleven) · [Cyberpunk-TWatch-S3](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3) · [ThinkPad-Red-Dot-HUD](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD) · [System-Stats-Widget](https://github.com/pi0trdotsys/System-Stats-Widget) · [WearOS-Nine-Eleven-Mockups](https://github.com/pi0trdotsys/WearOS-Nine-Eleven-Mockups)
 - **Cyberdecks** - [Raspberry Pi 4](https://github.com/pi0trdotsys/Cyberdeck-RPi-4) · [Lenovo Yoga 11e](https://github.com/pi0trdotsys/Cyberdeck-Yoga-11e)
 - **Electronics** - [FreeRTOS-STM32](https://github.com/pi0trdotsys/FreeRTOS-STM32) · [Buck-Converter](https://github.com/pi0trdotsys/Buck-Converter) · [Pyrometer-Arduino](https://github.com/pi0trdotsys/Pyrometer-Arduino) · [ESP8266-DHT-Sensor](https://github.com/pi0trdotsys/ESP8266-DHT-Sensor) · [VHDL-Logic-Designs](https://github.com/pi0trdotsys/VHDL-Logic-Designs) · [UART-STM32](https://github.com/pi0trdotsys/UART-STM32) · [Security-System-ESP8266](https://github.com/pi0trdotsys/Security-System-ESP8266)
 - **Scripts & converters** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Apps & games** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
-- **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling)
+- **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
+<!-- MORE:END -->
 
 </details>
 
