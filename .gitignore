@@ -1,2 +1,6 @@
 .DS_Store
 Thumbs.db
+
+# Python caches (generator tests)
+__pycache__/
+.pytest_cache/

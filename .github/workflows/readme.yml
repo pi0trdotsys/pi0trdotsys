@@ -1,0 +1,68 @@
+name: Build README
+
+# README.md is generated from README.tpl.md and profile.config.json by scripts/build_readme.py.
+# The featured table (with CI badges) and the "More" list follow the account, so a new repo
+# shows up without a manual edit. Edit README.tpl.md or profile.config.json, never README.md.
+
+on:
+  schedule:
+    - cron: '37 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.tpl.md
+      - profile.config.json
+      - scripts/**
+      - tests/**
+      - .github/workflows/readme.yml
+  pull_request:
+    branches: [main]
+    paths:
+      - README.tpl.md
+      - profile.config.json
+      - scripts/**
+      - tests/**
+      - .github/workflows/readme.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Generate README
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: |
+          python -m pip install pytest
+          python -m pytest -q tests
+      - name: Generate README.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_readme.py
+      - name: Commit the refreshed README
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README.md is up to date"
+          else
+            git commit -m "chore: refresh generated README sections"
+            git push
+          fi

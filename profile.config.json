@@ -1,0 +1,178 @@
+{
+  "owner": "pi0trdotsys",
+  "profile_repo": "pi0trdotsys",
+  "exclude": [
+    "Batch-Attack",
+    "Numbered-PNG-Images",
+    "Network88-HTML",
+    "NullPointer-Legal",
+    "Piterfy-Docs"
+  ],
+  "uncategorised_title": "New and uncategorised",
+  "more_summary": "More: widgets, trackers, embedded & experiments",
+  "featured": [
+    {
+      "repo": "Piterfy-Android",
+      "name": "Piterfy",
+      "text": "Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs)",
+      "stack": "Kotlin · Web"
+    },
+    {
+      "repo": "PiterDrop",
+      "name": "PiterDrop",
+      "text": "AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA.",
+      "stack": "JavaScript · PWA"
+    },
+    {
+      "repo": "iBetaBot",
+      "name": "iBetaBot",
+      "text": "Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions.",
+      "stack": "Python · CI"
+    },
+    {
+      "repo": "Hydration-Buddy",
+      "name": "Hydration-Buddy",
+      "text": "*Kropi* - offline Android water tracker with a plan.",
+      "stack": "Kotlin"
+    },
+    {
+      "repo": "Glow-Habit-Widget",
+      "name": "Glow-Habit-Widget",
+      "text": "*Szpila* - offline habit tracker with a mean cat, streaks, widgets.",
+      "stack": "TypeScript · Capacitor"
+    },
+    {
+      "repo": "Retro-Stamp-Studio",
+      "name": "Retro-Stamp-Studio",
+      "text": "Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK.",
+      "stack": "TypeScript · Capacitor"
+    },
+    {
+      "repo": "Intercity-Sniffer",
+      "name": "Intercity-Sniffer",
+      "text": "Unofficial watchdog for free seats on intercity.pl trains.",
+      "stack": "Python"
+    },
+    {
+      "repo": "Homebrew-Weather",
+      "name": "Homebrew-Weather",
+      "text": "Terminal-native weather with pixel icons and CRT glow.",
+      "stack": "Kotlin"
+    },
+    {
+      "repo": "Chrapak",
+      "name": "Chrapak",
+      "text": "Snore recorder & sleep analysis app.",
+      "stack": "Kotlin"
+    },
+    {
+      "repo": "voidwalker",
+      "name": "voidwalker",
+      "text": "Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings.",
+      "stack": "JavaScript"
+    },
+    {
+      "repo": "clawd-claw-meter",
+      "name": "clawd-claw-meter",
+      "text": "Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage.",
+      "stack": "JavaScript"
+    },
+    {
+      "repo": "cyborgboard",
+      "name": "cyborgboard",
+      "text": "Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds.",
+      "stack": "Kotlin"
+    },
+    {
+      "repo": "pioogle-discover",
+      "name": "pioogle-discover",
+      "text": "A better take on the Google Discover feed.",
+      "stack": "TypeScript"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Android widgets & trackers",
+      "items": [
+        "Commit-Pulse",
+        "Zarobki-Widget",
+        "My-Drink-Tracker",
+        "Zlotowka-OS",
+        "Power-Nap-Studio",
+        "Push-Pal",
+        "Goal-Weaver"
+      ]
+    },
+    {
+      "title": "Watches & HUDs",
+      "items": [
+        "WearOS-Nine-Eleven",
+        "Cyberpunk-TWatch-S3",
+        "ThinkPad-Red-Dot-HUD",
+        "System-Stats-Widget",
+        "WearOS-Nine-Eleven-Mockups"
+      ]
+    },
+    {
+      "title": "Cyberdecks",
+      "items": [
+        {
+          "repo": "Cyberdeck-RPi-4",
+          "label": "Raspberry Pi 4"
+        },
+        {
+          "repo": "Cyberdeck-Yoga-11e",
+          "label": "Lenovo Yoga 11e"
+        }
+      ]
+    },
+    {
+      "title": "Electronics",
+      "items": [
+        "FreeRTOS-STM32",
+        "Buck-Converter",
+        "Pyrometer-Arduino",
+        "ESP8266-DHT-Sensor",
+        "VHDL-Logic-Designs",
+        "UART-STM32",
+        "Security-System-ESP8266"
+      ]
+    },
+    {
+      "title": "Scripts & converters",
+      "items": [
+        "YT-Downloader-Exe",
+        "YT-Downloader-Web",
+        "PDF-to-Audio-Exe",
+        "Spotify-Playlist-Import",
+        "My-Flipper-Zero-Scripts",
+        "Checkers-Python-Tkinter"
+      ]
+    },
+    {
+      "title": "Apps & games",
+      "items": [
+        "Network88-Android",
+        "Cyber-Guesser",
+        "Hola-Guide",
+        "My-YouTube-Subs-Widget",
+        "Number-System-Converter-Qt",
+        "pioogle-discover"
+      ]
+    },
+    {
+      "title": "Other",
+      "items": [
+        {
+          "repo": "Bez-Filtra-AI",
+          "note": "local LLM via Ollama"
+        },
+        "GLITCHLAB",
+        "Glimmerlings",
+        "Passgen",
+        "EDSR-Upscaling",
+        "apple-watch-3d-prints"
+      ]
+    }
+  ]
+}
