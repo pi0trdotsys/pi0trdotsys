@@ -25,7 +25,7 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 ### 🚀 Latest releases
 
 <!-- LATEST:START -->
-- 📦 [**pioogle-discover** v0.1.3-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.3-beta) - 2026-12-08
+- 📦 [**pioogle-discover** v0.1.4-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.4-beta) - 2026-12-08
 - 📦 [**cyborgboard** v0.1.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.1.3) - 2026-12-08
 - 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
 - 📦 [**clawd-claw-meter** v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) - 2026-12-07
@@ -34,12 +34,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 
 <!-- SHOTS:START -->
 <div align="center">
-  <a href="https://github.com/pi0trdotsys/Chrapak"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Chrapak/main/docs/screens/raport.png" alt="Chrapak: sleep report" /></a>
-  <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Glow-Habit-Widget/main/docs/screenshots/today.png" alt="Szpila: today screen" /></a>
-  <a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Hydration-Buddy/main/docs/screenshots/app-today.png" alt="Kropi: today screen" /></a>
-  <a href="https://github.com/pi0trdotsys/Piterfy-Android"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Piterfy-Android/main/docs/screenshots/android-podcasty.png" alt="Piterfy: podcasts" /></a>
-  <a href="https://github.com/pi0trdotsys/pioogle-discover"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/pioogle-discover/main/docs/screenshots/en/03-feed.png" alt="pioogle-discover: feed" /></a>
-  <a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Homebrew-Weather/main/docs/img/app.png" alt="Homebrew-Weather" /></a>
+  <a href="https://github.com/pi0trdotsys/pioogle-discover"><img height="280" src="https://raw.githubusercontent.com/pi0trdotsys/pioogle-discover/main/docs/screenshots/en/03-feed.png" alt="pioogle-discover: news feed" /></a>
+  <a href="https://github.com/pi0trdotsys/PiterDrop"><img height="280" src="https://raw.githubusercontent.com/pi0trdotsys/PiterDrop/main/docs/screenshots/mobile-en-inbox.png" alt="PiterDrop: send and inbox" /></a>
+  <a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img height="280" src="https://raw.githubusercontent.com/pi0trdotsys/Hydration-Buddy/main/docs/screenshots/app-today.png" alt="Kropi: water tracker" /></a>
+  <a href="https://github.com/pi0trdotsys/Chrapak"><img height="280" src="https://raw.githubusercontent.com/pi0trdotsys/Chrapak/main/docs/screens/raport.png" alt="Chrapak: morning sleep report" /></a>
+  <a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img height="280" src="https://raw.githubusercontent.com/pi0trdotsys/Homebrew-Weather/main/docs/img/app.png" alt="Homebrew-Weather: terminal-style weather" /></a>
 </div>
 <!-- SHOTS:END -->
 
@@ -78,7 +77,7 @@ What I actually build, run and keep starring:
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
 | [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | [v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
 | [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.1.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.1.3) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.1.3/CyborgBoard-v0.1.3-debug-arm64.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.1.3-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.3-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.1.3-beta/pioogle-discover-0.1.3-beta-debug.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.1.4-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.4-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.1.4-beta/pioogle-discover-0.1.4-beta-debug.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
 
 <details>
