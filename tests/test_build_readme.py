@@ -46,47 +46,118 @@ def test_ci_badge_links_to_the_workflow():
     assert b.ci_badge("me", "Alpha", None) == "-"
 
 
+REL = {"tag": "v1.2", "url": "https://github.com/me/Alpha/releases/tag/v1.2", "published": "2026-05-01",
+       "assets": [{"name": "app-debug.apk", "url": "https://x/debug.apk"}, {"name": "app-release.apk", "url": "https://x/release.apk"}]}
+
+
+def make_data(**kw):
+    base = dict(repos=REPOS, workflows={"Alpha": "ci.yml"}, releases={"Alpha": REL, "Beta": {**REL, "tag": "v9", "published": "2026-06-01", "assets": []}},
+                languages={"Alpha": {"Kotlin": 750, "Python": 250}, "Beta": {"Kotlin": 250, "Shell": 250}}, images={("Alpha", "a.png")})
+    base.update(kw)
+    return b.Data(**base)
+
+
 def test_featured_table_skips_missing_repos(capsys):
-    table = b.render_featured(CONFIG, {"alpha", "beta"}, {"Alpha": "ci.yml"})
-    lines = table.split("\n")
-    assert lines[0] == "| Project | What it is | Stack | CI |"
+    lines = b.render_featured(CONFIG, "en", make_data()).split("\n")
+    assert lines[0] == "| Project | What it is | Stack | Latest | CI |"
     assert len(lines) == 3  # header, separator, Alpha only
     assert "[**Alpha App**](https://github.com/me/Alpha) | does a thing | Kotlin |" in lines[2]
     assert "Gone" in capsys.readouterr().err
 
 
+def test_featured_uses_polish_text_and_labels():
+    config = {**CONFIG, "featured": [{**CONFIG["featured"][0], "text_pl": "robi rzecz"}]}
+    lines = b.render_featured(config, "pl", make_data()).split("\n")
+    assert lines[0].startswith("| Projekt | Co to jest |")
+    assert "robi rzecz" in lines[2]
+
+
+def test_latest_cell_links_release_and_prefers_the_release_apk():
+    cell = b.latest_cell({}, REL)
+    assert cell == "[v1.2](https://github.com/me/Alpha/releases/tag/v1.2) · [APK](https://x/release.apk)"
+    assert b.latest_cell({}, None) == "-"
+    assert b.latest_cell({}, {**REL, "assets": []}).endswith("(https://github.com/me/Alpha/releases/tag/v1.2)")
+
+
+def test_pick_asset_honours_an_override_and_falls_back_to_zip():
+    assert b.pick_asset(REL["assets"], "debug")["url"] == "https://x/debug.apk"
+    assert b.pick_asset([{"name": "a.zip", "url": "u"}])["url"] == "u"
+    assert b.pick_asset([{"name": "notes.txt", "url": "u"}]) is None
+
+
+def test_summarize_release_skips_drafts():
+    rels = [{"draft": True, "tag_name": "v3"}, {"draft": False, "tag_name": "v2", "html_url": "h", "published_at": "2026-01-02T00:00:00Z", "assets": []}]
+    assert b.summarize_release(rels)["tag"] == "v2"
+    assert b.summarize_release([]) is None
+
+
+def test_latest_section_lists_newest_first_and_respects_the_limit():
+    lines = b.render_latest({**CONFIG, "latest_count": 1}, "en", make_data()).split("\n")
+    assert len(lines) == 1 and "**Beta** v9" in lines[0]
+
+
+def test_screenshots_skip_missing_files(capsys):
+    config = {**CONFIG, "screenshots": [{"repo": "Alpha", "path": "a.png", "alt": 'A "x"'}, {"repo": "Beta", "path": "nope.png", "alt": "n"}]}
+    html = b.render_shots(config, make_data(repos=[{**r, "default_branch": "main"} for r in REPOS]))
+    assert "raw.githubusercontent.com/me/Alpha/main/a.png" in html and "&quot;" in html
+    assert "nope.png" not in html and "nope.png" in capsys.readouterr().err
+
+
+def test_language_shares_sum_to_100_and_group_the_tail():
+    shares = b.language_shares(CONFIG, make_data(), top=2)
+    assert [n for n, _ in shares] == ["Kotlin", "Python", ""]
+    assert sum(p for _, p in shares) == pytest.approx(100)
+
+
+def test_stats_svg_is_valid_xml_and_localized():
+    from xml.dom import minidom
+    for lang, title in (("en", "Languages by code size"), ("pl", "Języki wg wielkości kodu")):
+        svg = b.render_stats_svg(CONFIG, lang, make_data())
+        minidom.parseString(svg.encode())
+        assert title in svg
+
+
 def test_groups_render_labels_notes_and_drop_missing(capsys):
-    listed = [r for r in REPOS if b.is_listed(r, {"hidden", "me"})]
-    text = b.render_groups(CONFIG, {"alpha", "beta", "gamma", "delta"}, listed)
-    lines = text.split("\n")
+    lines = b.render_groups(CONFIG, "en", make_data()).split("\n")
     assert lines[0] == "- **Tools** - [Beta](https://github.com/me/Beta) · [Gamma Pro](https://github.com/me/Gamma) (local)"
     assert not any("Empty" in line for line in lines)  # group with only missing repos disappears
     assert "Missing" in capsys.readouterr().err
 
 
 def test_new_repos_land_in_the_uncategorised_group():
-    listed = [r for r in REPOS if b.is_listed(r, {"hidden", "me"})]
-    text = b.render_groups(CONFIG, {"alpha", "beta", "gamma", "delta"}, listed)
-    assert text.split("\n")[-1] == "- **New** - [Delta](https://github.com/me/Delta)"
+    assert b.render_groups(CONFIG, "en", make_data()).split("\n")[-1] == "- **New** - [Delta](https://github.com/me/Delta)"
+
+
+def test_groups_use_polish_titles():
+    config = {**CONFIG, "groups": [{"title": "Tools", "title_pl": "Narzędzia", "items": ["Beta"]}], "uncategorised_title_pl": "Nowe"}
+    text = b.render_groups(config, "pl", make_data())
+    assert text.startswith("- **Narzędzia** -") and "- **Nowe** -" in text
 
 
 def test_featured_repo_is_not_repeated_in_groups():
-    listed = [r for r in REPOS if b.is_listed(r, {"hidden", "me"})]
-    text = b.render_groups(CONFIG, {"alpha", "beta", "gamma", "delta"}, listed)
-    assert "Alpha" not in text
+    assert "Alpha" not in b.render_groups(CONFIG, "en", make_data())
 
 
-def test_build_fills_both_blocks_and_keeps_the_rest():
-    out = b.build(CONFIG, TEMPLATE, REPOS, {"Alpha": "ci.yml"})
-    assert out.startswith("intro\n<!-- FEATURED:START -->\n| Project |")
+TEMPLATE = "intro\n<!-- LATEST:START -->\nold\n<!-- LATEST:END -->\n<!-- FEATURED:START -->\nold\n<!-- FEATURED:END -->\nmid\n<!-- MORE:START -->\nold\n<!-- MORE:END -->\noutro\n"
+
+
+def test_build_fills_every_block_and_keeps_the_rest():
+    out = b.build(CONFIG, "en", TEMPLATE, make_data())
+    assert out.startswith("intro\n<!-- LATEST:START -->\n- 📦")
     assert "old" not in out
     assert out.endswith("<!-- MORE:END -->\noutro\n")
     assert "\nmid\n" in out
 
 
+
 def test_build_is_idempotent():
-    once = b.build(CONFIG, TEMPLATE, REPOS, {"Alpha": "ci.yml"})
-    assert b.build(CONFIG, once, REPOS, {"Alpha": "ci.yml"}) == once
+    once = b.build(CONFIG, "en", TEMPLATE, make_data())
+    assert b.build(CONFIG, "en", once, make_data()) == once
+
+
+def test_build_tolerates_a_template_without_optional_blocks():
+    out = b.build(CONFIG, "en", "<!-- FEATURED:START -->\n<!-- FEATURED:END -->\n", make_data())
+    assert "| Project |" in out
 
 
 def test_missing_marker_is_an_error():

@@ -1,8 +1,8 @@
 name: Build README
 
-# README.md is generated from README.tpl.md and profile.config.json by scripts/build_readme.py.
+# README.md and README.pl.md are generated from README.tpl.md / README.pl.tpl.md and profile.config.json by scripts/build_readme.py.
 # The featured table (with CI badges) and the "More" list follow the account, so a new repo
-# shows up without a manual edit. Edit README.tpl.md or profile.config.json, never README.md.
+# shows up without a manual edit. Edit the templates or profile.config.json, never the generated files.
 
 on:
   schedule:
@@ -12,6 +12,7 @@ on:
     branches: [main]
     paths:
       - README.tpl.md
+      - README.pl.tpl.md
       - profile.config.json
       - scripts/**
       - tests/**
@@ -20,6 +21,7 @@ on:
     branches: [main]
     paths:
       - README.tpl.md
+      - README.pl.tpl.md
       - profile.config.json
       - scripts/**
       - tests/**
@@ -59,7 +61,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
+          git add README.md README.pl.md img/stats.svg img/stats-pl.svg
           if git diff --cached --quiet; then
             echo "README.md is up to date"
           else
