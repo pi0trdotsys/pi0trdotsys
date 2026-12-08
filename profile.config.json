@@ -197,37 +197,32 @@
   ],
   "uncategorised_title_pl": "Nowe i bez kategorii",
   "latest_count": 5,
-  "screenshot_height": 300,
+  "screenshot_height": 280,
   "screenshots": [
     {
-      "repo": "Chrapak",
-      "path": "docs/screens/raport.png",
-      "alt": "Chrapak: sleep report"
+      "repo": "pioogle-discover",
+      "path": "docs/screenshots/en/03-feed.png",
+      "alt": "pioogle-discover: news feed"
     },
     {
-      "repo": "Glow-Habit-Widget",
-      "path": "docs/screenshots/today.png",
-      "alt": "Szpila: today screen"
+      "repo": "PiterDrop",
+      "path": "docs/screenshots/mobile-en-inbox.png",
+      "alt": "PiterDrop: send and inbox"
     },
     {
       "repo": "Hydration-Buddy",
       "path": "docs/screenshots/app-today.png",
-      "alt": "Kropi: today screen"
+      "alt": "Kropi: water tracker"
     },
     {
-      "repo": "Piterfy-Android",
-      "path": "docs/screenshots/android-podcasty.png",
-      "alt": "Piterfy: podcasts"
-    },
-    {
-      "repo": "pioogle-discover",
-      "path": "docs/screenshots/en/03-feed.png",
-      "alt": "pioogle-discover: feed"
+      "repo": "Chrapak",
+      "path": "docs/screens/raport.png",
+      "alt": "Chrapak: morning sleep report"
     },
     {
       "repo": "Homebrew-Weather",
       "path": "docs/img/app.png",
-      "alt": "Homebrew-Weather"
+      "alt": "Homebrew-Weather: terminal-style weather"
     }
   ],
   "outputs": [
