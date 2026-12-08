@@ -25,7 +25,7 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 ### 🚀 Najnowsze wydania
 
 <!-- LATEST:START -->
-- 📦 [**pioogle-discover** v0.1.1-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.1-beta) - 2026-12-08
+- 📦 [**pioogle-discover** v0.1.3-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.3-beta) - 2026-12-08
 - 📦 [**cyborgboard** v0.1.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.1.3) - 2026-12-08
 - 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
 - 📦 [**clawd-claw-meter** v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) - 2026-12-07
@@ -79,7 +79,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
 | [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia. | JavaScript | [v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
 | [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania. | Kotlin | [v0.1.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.1.3) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.1.3/CyborgBoard-v0.1.3-debug-arm64.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.1.1-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.1-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.1.1-beta/pioogle-discover-0.1.1-beta-debug.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.1.3-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.3-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.1.3-beta/pioogle-discover-0.1.3-beta-debug.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
 
 <details>
