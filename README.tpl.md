@@ -2,6 +2,8 @@
   <img height="300" src="img/msdos.gif" alt="MS-DOS" />
 </div>
 
+<p align="right"><a href="README.pl.md">🇵🇱 Po polsku</a></p>
+
 # 👋🏻 Hi, I'm Piotr <img height="18" src="img/poland.png" alt="PL" />
 
 **Full-stack wannabe · Electronics student at PWr · Building things at [DevQube](https://devqube.com)**
@@ -14,8 +16,19 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
 <div align="center">
-  <img width="860" src="img/terminal.svg" alt="Terminal animation: fastfetch with a Linux penguin and facts about Piotr, then Claude Code starting with its pixel mascot" />
+  <picture>
+    <source media="(max-width: 600px)" srcset="img/terminal-compact.svg" />
+    <img width="860" src="img/terminal.svg" alt="Terminal animation: fastfetch with a Linux penguin and facts about Piotr, then Claude Code starting with its pixel mascot" />
+  </picture>
 </div>
+
+### 🚀 Latest releases
+
+<!-- LATEST:START -->
+<!-- LATEST:END -->
+
+<!-- SHOTS:START -->
+<!-- SHOTS:END -->
 
 ---
 
@@ -89,7 +102,7 @@ What I actually build, run and keep starring:
 ## 📊 GitHub stats
 
 <div align="center">
-  <img width="700" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/0-profile-details.svg" alt="Profile details" />
+  <img width="700" src="img/stats.svg" alt="Languages by code size and account counters" />
   <br />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />

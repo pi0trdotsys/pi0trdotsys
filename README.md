@@ -2,6 +2,8 @@
   <img height="300" src="img/msdos.gif" alt="MS-DOS" />
 </div>
 
+<p align="right"><a href="README.pl.md">🇵🇱 Po polsku</a></p>
+
 # 👋🏻 Hi, I'm Piotr <img height="18" src="img/poland.png" alt="PL" />
 
 **Full-stack wannabe · Electronics student at PWr · Building things at [DevQube](https://devqube.com)**
@@ -14,8 +16,32 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
 <div align="center">
-  <img width="860" src="img/terminal.svg" alt="Terminal animation: fastfetch with a Linux penguin and facts about Piotr, then Claude Code starting with its pixel mascot" />
+  <picture>
+    <source media="(max-width: 600px)" srcset="img/terminal-compact.svg" />
+    <img width="860" src="img/terminal.svg" alt="Terminal animation: fastfetch with a Linux penguin and facts about Piotr, then Claude Code starting with its pixel mascot" />
+  </picture>
 </div>
+
+### 🚀 Latest releases
+
+<!-- LATEST:START -->
+- 📦 [**pioogle-discover** v0.1.1-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.1-beta) - 2026-12-08
+- 📦 [**cyborgboard** v0.1.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.1.3) - 2026-12-08
+- 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
+- 📦 [**clawd-claw-meter** v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) - 2026-12-07
+- 📦 [**Chrapak** v1.10.0](https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0) - 2026-12-07
+<!-- LATEST:END -->
+
+<!-- SHOTS:START -->
+<div align="center">
+  <a href="https://github.com/pi0trdotsys/Chrapak"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Chrapak/main/docs/screens/raport.png" alt="Chrapak: sleep report" /></a>
+  <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Glow-Habit-Widget/main/docs/screenshots/today.png" alt="Szpila: today screen" /></a>
+  <a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Hydration-Buddy/main/docs/screenshots/app-today.png" alt="Kropi: today screen" /></a>
+  <a href="https://github.com/pi0trdotsys/Piterfy-Android"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Piterfy-Android/main/docs/screenshots/android-podcasty.png" alt="Piterfy: podcasts" /></a>
+  <a href="https://github.com/pi0trdotsys/pioogle-discover"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/pioogle-discover/main/docs/screenshots/en/03-feed.png" alt="pioogle-discover: feed" /></a>
+  <a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img height="300" src="https://raw.githubusercontent.com/pi0trdotsys/Homebrew-Weather/main/docs/img/app.png" alt="Homebrew-Weather" /></a>
+</div>
+<!-- SHOTS:END -->
 
 ---
 
@@ -38,21 +64,21 @@ What I actually build, run and keep starring:
 ## 🚀 Featured projects
 
 <!-- FEATURED:START -->
-| Project | What it is | Stack | CI |
-| :-- | :-- | :-- | :-- |
-| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) |
-| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA | - |
-| [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) |
-| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) |
-| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) |
-| [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK. | TypeScript · Capacitor | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) |
-| [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Unofficial watchdog for free seats on intercity.pl trains. | Python | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) |
-| [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin | [![CI](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml) |
-| [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml) |
-| [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
-| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | - |
-| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
+| Project | What it is | Stack | Latest | CI |
+| :-- | :-- | :-- | :-- | :-- |
+| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.48](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.48) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.48/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) |
+| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA | - | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) |
+| [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI | - | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) |
+| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin | [v1.17.0](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.0) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.0/kropi-hydration-v1.17.0.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) |
+| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor | [v2.24.0](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0) · [APK](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk) | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) |
+| [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK. | TypeScript · Capacitor | [v1.2.0](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0) · [APK](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk) | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) |
+| [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Unofficial watchdog for free seats on intercity.pl trains. | Python | - | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) |
+| [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin | [v0.6.0-beta.22](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.22) · [APK](https://github.com/pi0trdotsys/Homebrew-Weather/releases/download/v0.6.0-beta.22/homebrew-weather-v0.6.0-beta.22.apk) | [![CI](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml) |
+| [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin | [v1.10.0](https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0) · [APK](https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk) | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml) |
+| [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
+| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | [v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
+| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.1.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.1.3) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.1.3/CyborgBoard-v0.1.3-debug-arm64.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.1.1-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.1.1-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.1.1-beta/pioogle-discover-0.1.1-beta-debug.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
 
 <details>
@@ -111,7 +137,7 @@ What I actually build, run and keep starring:
 ## 📊 GitHub stats
 
 <div align="center">
-  <img width="700" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/0-profile-details.svg" alt="Profile details" />
+  <img width="700" src="img/stats.svg" alt="Languages by code size and account counters" />
   <br />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />

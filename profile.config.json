@@ -15,79 +15,92 @@
       "repo": "Piterfy-Android",
       "name": "Piterfy",
       "text": "Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs)",
-      "stack": "Kotlin · Web"
+      "stack": "Kotlin · Web",
+      "text_pl": "Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs)"
     },
     {
       "repo": "PiterDrop",
       "name": "PiterDrop",
       "text": "AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA.",
-      "stack": "JavaScript · PWA"
+      "stack": "JavaScript · PWA",
+      "text_pl": "Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA."
     },
     {
       "repo": "iBetaBot",
       "name": "iBetaBot",
       "text": "Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions.",
-      "stack": "Python · CI"
+      "stack": "Python · CI",
+      "text_pl": "Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions."
     },
     {
       "repo": "Hydration-Buddy",
       "name": "Hydration-Buddy",
       "text": "*Kropi* - offline Android water tracker with a plan.",
-      "stack": "Kotlin"
+      "stack": "Kotlin",
+      "text_pl": "*Kropi* - offline'owy tracker wody na Androida z planem."
     },
     {
       "repo": "Glow-Habit-Widget",
       "name": "Glow-Habit-Widget",
       "text": "*Szpila* - offline habit tracker with a mean cat, streaks, widgets.",
-      "stack": "TypeScript · Capacitor"
+      "stack": "TypeScript · Capacitor",
+      "text_pl": "*Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami."
     },
     {
       "repo": "Retro-Stamp-Studio",
       "name": "Retro-Stamp-Studio",
       "text": "Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK.",
-      "stack": "TypeScript · Capacitor"
+      "stack": "TypeScript · Capacitor",
+      "text_pl": "Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida."
     },
     {
       "repo": "Intercity-Sniffer",
       "name": "Intercity-Sniffer",
       "text": "Unofficial watchdog for free seats on intercity.pl trains.",
-      "stack": "Python"
+      "stack": "Python",
+      "text_pl": "Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl."
     },
     {
       "repo": "Homebrew-Weather",
       "name": "Homebrew-Weather",
       "text": "Terminal-native weather with pixel icons and CRT glow.",
-      "stack": "Kotlin"
+      "stack": "Kotlin",
+      "text_pl": "Pogoda w terminalu z pikselowymi ikonami i poświatą CRT."
     },
     {
       "repo": "Chrapak",
       "name": "Chrapak",
       "text": "Snore recorder & sleep analysis app.",
-      "stack": "Kotlin"
+      "stack": "Kotlin",
+      "text_pl": "Rejestrator chrapania i analiza snu."
     },
     {
       "repo": "voidwalker",
       "name": "voidwalker",
       "text": "Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings.",
-      "stack": "JavaScript"
+      "stack": "JavaScript",
+      "text_pl": "Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona."
     },
     {
       "repo": "clawd-claw-meter",
       "name": "clawd-claw-meter",
       "text": "Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage.",
-      "stack": "JavaScript"
+      "stack": "JavaScript",
+      "text_pl": "Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia."
     },
     {
       "repo": "cyborgboard",
       "name": "cyborgboard",
       "text": "Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds.",
-      "stack": "Kotlin"
+      "stack": "Kotlin",
+      "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania."
     },
     {
       "repo": "pioogle-discover",
       "name": "pioogle-discover",
       "text": "A better take on the Google Discover feed.",
-      "stack": "TypeScript"
+      "stack": "TypeScript",
+      "text_pl": "Lepsza wersja kanału Google Discover."
     }
   ],
   "groups": [
@@ -101,7 +114,8 @@
         "Power-Nap-Studio",
         "Push-Pal",
         "Goal-Weaver"
-      ]
+      ],
+      "title_pl": "Widgety i trackery na Androida"
     },
     {
       "title": "Watches & HUDs",
@@ -111,7 +125,8 @@
         "ThinkPad-Red-Dot-HUD",
         "System-Stats-Widget",
         "WearOS-Nine-Eleven-Mockups"
-      ]
+      ],
+      "title_pl": "Zegarki i HUD-y"
     },
     {
       "title": "Cyberdecks",
@@ -124,7 +139,8 @@
           "repo": "Cyberdeck-Yoga-11e",
           "label": "Lenovo Yoga 11e"
         }
-      ]
+      ],
+      "title_pl": "Cyberdecki"
     },
     {
       "title": "Electronics",
@@ -136,7 +152,8 @@
         "VHDL-Logic-Designs",
         "UART-STM32",
         "Security-System-ESP8266"
-      ]
+      ],
+      "title_pl": "Elektronika"
     },
     {
       "title": "Scripts & converters",
@@ -147,7 +164,8 @@
         "Spotify-Playlist-Import",
         "My-Flipper-Zero-Scripts",
         "Checkers-Python-Tkinter"
-      ]
+      ],
+      "title_pl": "Skrypty i konwertery"
     },
     {
       "title": "Apps & games",
@@ -158,7 +176,8 @@
         "My-YouTube-Subs-Widget",
         "Number-System-Converter-Qt",
         "pioogle-discover"
-      ]
+      ],
+      "title_pl": "Aplikacje i gry"
     },
     {
       "title": "Other",
@@ -172,7 +191,57 @@
         "Passgen",
         "EDSR-Upscaling",
         "apple-watch-3d-prints"
-      ]
+      ],
+      "title_pl": "Inne"
+    }
+  ],
+  "uncategorised_title_pl": "Nowe i bez kategorii",
+  "latest_count": 5,
+  "screenshot_height": 300,
+  "screenshots": [
+    {
+      "repo": "Chrapak",
+      "path": "docs/screens/raport.png",
+      "alt": "Chrapak: sleep report"
+    },
+    {
+      "repo": "Glow-Habit-Widget",
+      "path": "docs/screenshots/today.png",
+      "alt": "Szpila: today screen"
+    },
+    {
+      "repo": "Hydration-Buddy",
+      "path": "docs/screenshots/app-today.png",
+      "alt": "Kropi: today screen"
+    },
+    {
+      "repo": "Piterfy-Android",
+      "path": "docs/screenshots/android-podcasty.png",
+      "alt": "Piterfy: podcasts"
+    },
+    {
+      "repo": "pioogle-discover",
+      "path": "docs/screenshots/en/03-feed.png",
+      "alt": "pioogle-discover: feed"
+    },
+    {
+      "repo": "Homebrew-Weather",
+      "path": "docs/img/app.png",
+      "alt": "Homebrew-Weather"
+    }
+  ],
+  "outputs": [
+    {
+      "lang": "en",
+      "template": "README.tpl.md",
+      "target": "README.md",
+      "stats": "img/stats.svg"
+    },
+    {
+      "lang": "pl",
+      "template": "README.pl.tpl.md",
+      "target": "README.pl.md",
+      "stats": "img/stats-pl.svg"
     }
   ]
 }
