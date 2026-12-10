@@ -71,16 +71,8 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 
 ### Wszystkie wyróżnione projekty
 
-<!-- CARDS:START -->
-<!-- CARDS:END -->
-
-<details>
-<summary>Widok tabeli z odznakami CI</summary>
-
 <!-- FEATURED:START -->
 <!-- FEATURED:END -->
-
-</details>
 
 <details>
 <summary>Więcej: widgety, trackery, embedded i eksperymenty</summary>

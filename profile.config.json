@@ -256,5 +256,6 @@
     "Linux tinkerer",
     "Claude pair-programmer",
     "Raspberry Pi hacker"
-  ]
+  ],
+  "cards": false
 }

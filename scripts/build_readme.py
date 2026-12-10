@@ -481,7 +481,7 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
     pushed = {r["name"]: r.get("pushed_at") for r in data.repos}
     for out in config["outputs"]:
         lang, lab = out["lang"], LABELS[out["lang"]]
-        for item in config["featured"]:
+        for item in (config["featured"] if config.get("cards", True) else []):
             if item["repo"].lower() in existing:
                 files[f"img/cards/{lang}/{item['repo']}.svg"] = build_art.card_svg(item["name"], pick_text(item, "text", lang), item["stack"], data.releases.get(item["repo"]), pushed.get(item["repo"]), thumbs.get(item["repo"]), lab["updated"], lab["no_release"], asset_kind(config, item, data))
         spot = pick_spotlight(config, data, today)
