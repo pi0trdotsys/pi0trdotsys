@@ -228,25 +228,30 @@ def test_spotlight_rotates_weekly_among_projects_with_an_image():
                                      {"repo": "Beta", "name": "Beta App", "text": "other", "stack": "Py", "image": "b.png"},
                                      {"repo": "Delta", "name": "Delta App", "text": "no image", "stack": "Go"}]}
     data = make_data(thumbs={"Alpha": "a.png", "Beta": "b.png"})
-    picks = {b.render_spotlight(config, "en", data, date(2026, 12, 7 + 7 * i)).split("<h3>")[1].split("</h3>")[0] for i in range(4)}
+    picks = {b.pick_spotlight(config, data, date(2026, 12, 7 + 7 * i))["name"] for i in range(4)}
     assert picks == {"Alpha App", "Beta App"}  # never the one without an image while others have one
-    html = b.render_spotlight(config, "en", data, TODAY)
-    assert html.count("<tr>") == 1 and "raw.githubusercontent.com/me/" in html
-    assert b.render_spotlight({**config, "featured": []}, "en", data, TODAY) == ""
+    assert b.pick_spotlight({**config, "featured": []}, data, TODAY) is None
 
 
-def test_spotlight_turns_inline_markdown_into_html():
-    config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "A", "text": "*Kropi* - see [docs](https://x.y)", "stack": "K"}]}
-    html = b.render_spotlight(config, "en", make_data(), TODAY)
-    assert "<em>Kropi</em>" in html and '<a href="https://x.y">docs</a>' in html
-
-
-def test_cards_grid_is_two_columns_with_release_download_and_ci_links():
+def test_spotlight_block_is_an_image_with_text_links_and_no_table():
     config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "Alpha App", "text": "t", "stack": "K"}]}
-    data = make_data(releases={"Alpha": REL})
-    html = b.render_cards(config, "pl", data)
-    assert html.count("<tr>") == 1 and "<td></td>" in html  # one card, padded to two columns
-    assert 'src="img/cards/pl/Alpha.svg"' in html and "releases/tag/v1.2" in html and "release.apk" in html and "badge.svg" in html
+    html = b.render_spotlight(config, "pl", make_data(releases={"Alpha": REL}), TODAY)
+    assert 'src="img/spotlight-pl.svg"' in html and "<table" not in html
+    assert "releases/tag/v1.2" in html and "release.apk" in html
+    assert b.render_spotlight({**config, "featured": []}, "en", make_data(), TODAY) == ""
+
+
+def test_cards_are_flowing_images_two_per_row_without_a_table():
+    config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "Alpha App", "text": "t", "stack": "K"}, {"repo": "Gone", "name": "Gone", "text": "t", "stack": "K"}]}
+    html = b.render_cards(config, "pl", make_data())
+    assert "<table" not in html and html.count("<img") == 1  # the deleted repo is skipped
+    assert 'src="img/cards/pl/Alpha.svg"' in html and 'width="49%"' in html
+
+
+def test_asset_kind_names_the_download():
+    config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "A", "text": "t", "stack": "K"}]}
+    assert b.asset_kind(config, config["featured"][0], make_data(releases={"Alpha": REL})) == "APK"
+    assert b.asset_kind(config, config["featured"][0], make_data(releases={"Alpha": None})) is None
 
 
 def test_stale_image_rule():
@@ -260,5 +265,5 @@ def test_art_files_cover_cards_terminal_tagline_and_activity(tmp_path):
         (tmp_path / "img" / f"{name}.tpl.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'><!--FACTS--></svg>", encoding="utf-8")
     config = {**CONFIG, "featured": [CONFIG["featured"][0]], "outputs": [{"lang": "en", "activity": "img/activity.svg"}, {"lang": "pl", "activity": "img/activity-pl.svg"}]}
     files = b.art_files(config, art_data(), tmp_path, {}, TODAY)
-    assert {"img/cards/en/Alpha.svg", "img/cards/pl/Alpha.svg", "img/activity.svg", "img/activity-pl.svg", "img/tagline.svg", "img/terminal.svg", "img/terminal-compact.svg"} <= set(files)
+    assert {"img/cards/en/Alpha.svg", "img/cards/pl/Alpha.svg", "img/activity.svg", "img/activity-pl.svg", "img/tagline.svg", "img/terminal.svg", "img/terminal-compact.svg", "img/spotlight-en.svg", "img/spotlight-pl.svg"} <= set(files)
     assert "last push yesterday" in files["img/terminal.svg"] and "Beta v9" in files["img/terminal.svg"]

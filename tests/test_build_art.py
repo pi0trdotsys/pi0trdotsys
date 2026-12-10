@@ -35,6 +35,18 @@ def test_card_is_valid_svg_for_every_layout(thumb):
     assert "v1.2" in svg and "updated 2026-12-09" in svg and ("data:image/jpeg" in svg) == bool(thumb)
 
 
+@pytest.mark.parametrize("thumb", [None, ("data:image/jpeg;base64,AAAA", "portrait"), ("data:image/jpeg;base64,AAAA", "wide")])
+def test_spotlight_is_valid_svg_for_every_layout(thumb):
+    svg = a.spotlight_svg("Cyborg & Board", "A long description " * 20, "Kotlin", REL, "2026-12-09T10:00:00Z", thumb, "updated", "no release", "APK")
+    parses(svg)
+    assert "APK" in svg and "v1.2" in svg
+
+
+def test_card_shows_the_download_pill_and_keeps_a_margin():
+    svg = a.card_svg("X", "t", "K", REL, None, None, "updated", "no release", "APK")
+    assert ">APK<" in svg and f'width="{a.CARD_W + 16}"' in svg
+
+
 def test_card_without_release_says_so():
     svg = a.card_svg("X", "text", "Py", None, "2026-12-09T10:00:00Z", None, "akt.", "brak wydania")
     assert "brak wydania · akt. 2026-12-09" in svg

@@ -29,7 +29,7 @@
 <line x1="24" y1="140" x2="676" y2="140" stroke="#3c3836"/>
 <text x="24" y="170" font-size="24" font-weight="700" fill="#fe8019">52</text>
 <text x="24" y="188" font-size="11" fill="#a89984">public repos</text>
-<text x="189" y="170" font-size="24" font-weight="700" fill="#fe8019">51</text>
+<text x="189" y="170" font-size="24" font-weight="700" fill="#fe8019">52</text>
 <text x="189" y="188" font-size="11" fill="#a89984">with CI</text>
 <text x="354" y="170" font-size="24" font-weight="700" fill="#fe8019">25</text>
 <text x="354" y="188" font-size="11" fill="#a89984">with releases</text>

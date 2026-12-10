@@ -26,26 +26,6 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
   </picture>
 </div>
 
-### 🚀 Najnowsze wydania
-
-<!-- LATEST:START -->
-- 📦 [**pioogle-discover** v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) - 2026-12-10
-- 📦 [**macropad-profiles** v1.0.1](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.0.1) - 2026-12-10
-- 📦 [**cyborgboard** v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) - 2026-12-10
-- 📦 [**Homebrew-Weather** v0.6.0-beta.23](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23) - 2026-12-08
-- 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
-<!-- LATEST:END -->
-
-### 🔧 Ostatnio
-
-<!-- NOW:START -->
-- 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/1af7b6ed714acd43ce25b533bf0fa354164c32e0) - Fix unexpected profile switching: auto-switch off by default, remember last pro… (2026-12-10)
-- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/b5691480c5e64e4ff70c5967bd89116333d79cf9) - Fix glide for Polish letters, larger dictionary, smarter autocorrect, sound pac… (2026-12-10)
-- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/24bca14038b8e762cf341d6c2dcbe26dfa899383) - Tests: remove old core.test.ts, split per module (phase 1) (2026-12-09)
-- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/533d53002177352d1acff49e5566cd1f0b2bc0de) - Scalenie zmian ze zdalnego main (Dependabot, README, licencja) (2026-12-08)
-- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/0a901e612c200a22d1a9ef212c441ef1cbda471e) - ci: instaluj pyyaml, zeby testy compose nie byly pomijane (2026-12-08)
-<!-- NOW:END -->
-
 <!-- SHOTS:START -->
 <div align="center">
   <picture>
@@ -56,6 +36,30 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
   <sub><a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy">Hydration-Buddy</a> · <a href="https://github.com/pi0trdotsys/Chrapak">Chrapak</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a></sub>
 </div>
 <!-- SHOTS:END -->
+
+### 🚀 Najnowsze wydania
+
+<!-- LATEST:START -->
+- 📦 [**pioogle-discover** v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) - 2026-12-10
+- 📦 [**macropad-profiles** v1.1.0](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.1.0) - 2026-12-10
+- 📦 [**cyborgboard** v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) - 2026-12-10
+- 📦 [**Homebrew-Weather** v0.6.0-beta.23](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23) - 2026-12-08
+- 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
+<!-- LATEST:END -->
+
+<details>
+<summary>🔧 Ostatnio</summary>
+
+<!-- NOW:START -->
+- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/3aba883027fbb2717305de87a22b49b1b058ea36) - fix: keep pl and en savage jabs the same shape in the play variant (#5) (2026-12-10)
+- 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/787f5c0360db4e57c3c7a19b4f31222efaaf198b) - Fix diagnostics killing the running daemon; fix CI build (2026-12-10)
+- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/b5691480c5e64e4ff70c5967bd89116333d79cf9) - Fix glide for Polish letters, larger dictionary, smarter autocorrect, sound pac… (2026-12-10)
+- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/24bca14038b8e762cf341d6c2dcbe26dfa899383) - Tests: remove old core.test.ts, split per module (phase 1) (2026-12-09)
+- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/533d53002177352d1acff49e5566cd1f0b2bc0de) - Scalenie zmian ze zdalnego main (Dependabot, README, licencja) (2026-12-08)
+<!-- NOW:END -->
+
+</details>
+
 
 ---
 
@@ -81,23 +85,31 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 ### ⭐ Projekt tygodnia
 
 <!-- SPOTLIGHT:START -->
-<table>
-<tr><td width="240" align="center" valign="middle"><a href="https://github.com/pi0trdotsys/cyborgboard"><img src="https://raw.githubusercontent.com/pi0trdotsys/cyborgboard/main/docs/images/keyboard.png" height="320" alt="cyborgboard" /></a></td><td valign="middle"><h3>cyborgboard</h3><p>Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania.</p><p><sub>Kotlin</sub></p><p><a href="https://github.com/pi0trdotsys/cyborgboard">GitHub</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a></p></td></tr>
-</table>
+<div align="center">
+  <a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/spotlight-pl.svg" width="100%" alt="cyborgboard" /></a>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/cyborgboard">GitHub</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a></sub>
+</div>
 <!-- SPOTLIGHT:END -->
 
 ### Wszystkie wyróżnione projekty
 
 <!-- CARDS:START -->
-<table>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Piterfy-Android"><img src="img/cards/pl/Piterfy-Android.svg" width="400" alt="Piterfy" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.48">v4.29.0-piterfy.48</a> · <a href="https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.48/app-degoogled-release.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/PiterDrop"><img src="img/cards/pl/PiterDrop.svg" width="400" alt="PiterDrop" /></a><br /><sub><a href="https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/iBetaBot"><img src="img/cards/pl/iBetaBot.svg" width="400" alt="iBetaBot" /></a><br /><sub><a href="https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml"><img src="https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img src="img/cards/pl/Hydration-Buddy.svg" width="400" alt="Hydration-Buddy" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.0">v1.17.0</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.0/kropi-hydration-v1.17.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget"><img src="img/cards/pl/Glow-Habit-Widget.svg" width="400" alt="Glow-Habit-Widget" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0">v2.24.0</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio"><img src="img/cards/pl/Retro-Stamp-Studio.svg" width="400" alt="Retro-Stamp-Studio" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0">v1.2.0</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Intercity-Sniffer"><img src="img/cards/pl/Intercity-Sniffer.svg" width="400" alt="Intercity-Sniffer" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml"><img src="https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img src="img/cards/pl/Homebrew-Weather.svg" width="400" alt="Homebrew-Weather" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23">v0.6.0-beta.23</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather/releases/download/v0.6.0-beta.23/homebrew-weather-v0.6.0-beta.23.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Chrapak"><img src="img/cards/pl/Chrapak.svg" width="400" alt="Chrapak" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0">v1.10.0</a> · <a href="https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml"><img src="https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/voidwalker"><img src="img/cards/pl/voidwalker.svg" width="400" alt="voidwalker" /></a><br /><sub><a href="https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0">v1.1.0</a> · <a href="https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip">ZIP</a> · <a href="https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/clawd-claw-meter"><img src="img/cards/pl/clawd-claw-meter.svg" width="400" alt="clawd-claw-meter" /></a><br /><sub><a href="https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0">v0.8.0</a> · <a href="https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/cards/pl/cyborgboard.svg" width="400" alt="cyborgboard" /></a><br /><sub><a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml"><img src="https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
-<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/pioogle-discover"><img src="img/cards/pl/pioogle-discover.svg" width="400" alt="pioogle-discover" /></a><br /><sub><a href="https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta">v0.18.0-beta</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.18.0-beta/pioogle-discover-v0.18.0-beta.apk">APK</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td></td></tr>
-</table>
+<div align="center">
+  <a href="https://github.com/pi0trdotsys/Piterfy-Android"><img src="img/cards/pl/Piterfy-Android.svg" width="49%" alt="Piterfy" /></a>
+  <a href="https://github.com/pi0trdotsys/PiterDrop"><img src="img/cards/pl/PiterDrop.svg" width="49%" alt="PiterDrop" /></a>
+  <a href="https://github.com/pi0trdotsys/iBetaBot"><img src="img/cards/pl/iBetaBot.svg" width="49%" alt="iBetaBot" /></a>
+  <a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img src="img/cards/pl/Hydration-Buddy.svg" width="49%" alt="Hydration-Buddy" /></a>
+  <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget"><img src="img/cards/pl/Glow-Habit-Widget.svg" width="49%" alt="Glow-Habit-Widget" /></a>
+  <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio"><img src="img/cards/pl/Retro-Stamp-Studio.svg" width="49%" alt="Retro-Stamp-Studio" /></a>
+  <a href="https://github.com/pi0trdotsys/Intercity-Sniffer"><img src="img/cards/pl/Intercity-Sniffer.svg" width="49%" alt="Intercity-Sniffer" /></a>
+  <a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img src="img/cards/pl/Homebrew-Weather.svg" width="49%" alt="Homebrew-Weather" /></a>
+  <a href="https://github.com/pi0trdotsys/Chrapak"><img src="img/cards/pl/Chrapak.svg" width="49%" alt="Chrapak" /></a>
+  <a href="https://github.com/pi0trdotsys/voidwalker"><img src="img/cards/pl/voidwalker.svg" width="49%" alt="voidwalker" /></a>
+  <a href="https://github.com/pi0trdotsys/clawd-claw-meter"><img src="img/cards/pl/clawd-claw-meter.svg" width="49%" alt="clawd-claw-meter" /></a>
+  <a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/cards/pl/cyborgboard.svg" width="49%" alt="cyborgboard" /></a>
+  <a href="https://github.com/pi0trdotsys/pioogle-discover"><img src="img/cards/pl/pioogle-discover.svg" width="49%" alt="pioogle-discover" /></a>
+</div>
 <!-- CARDS:END -->
 
 <details>

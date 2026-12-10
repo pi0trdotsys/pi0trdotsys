@@ -52,7 +52,7 @@ def relative_days(iso: str, today: date) -> str:
 
 
 # ── thumbnails (Pillow optional) ────────────────────────────────────────────
-def thumbnail(raw: bytes, mode_hint: str | None = None) -> tuple[str, str] | None:
+def thumbnail(raw: bytes, portrait_box: tuple[int, int] = PORTRAIT_BOX, wide_box: tuple[int, int] = (CARD_W, BANNER_H)) -> tuple[str, str] | None:
     """(data URI, 'portrait' | 'wide') for a screenshot, or None when Pillow is missing or the bytes are not an image."""
     try:
         from PIL import Image
@@ -63,7 +63,7 @@ def thumbnail(raw: bytes, mode_hint: str | None = None) -> tuple[str, str] | Non
     except Exception:  # noqa: BLE001 - any decoder error means "no thumbnail"
         return None
     kind = "portrait" if img.width / img.height < 0.9 else "wide"
-    w, h = (PORTRAIT_BOX if kind == "portrait" else (CARD_W, BANNER_H))
+    w, h = portrait_box if kind == "portrait" else wide_box
     w, h = w * 2, h * 2  # 2x for sharp rendering
     scale = max(w / img.width, h / img.height)
     resized = img.resize((max(w, round(img.width * scale)), max(h, round(img.height * scale))), Image.LANCZOS)
@@ -89,16 +89,16 @@ def plain(text: str) -> str:
     return re.sub(r"\*+", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
 
 
-def card_svg(name: str, text: str, stack: str, release: dict | None, pushed: str | None, thumb: tuple[str, str] | None, updated_label: str, no_release_label: str) -> str:
+def card_svg(name: str, text: str, stack: str, release: dict | None, pushed: str | None, thumb: tuple[str, str] | None, updated_label: str, no_release_label: str, asset: str | None = None) -> str:
     portrait = bool(thumb and thumb[1] == "portrait")
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-label="{q(name)}">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W + 16}" height="{CARD_H + 16}" viewBox="0 0 {CARD_W + 16} {CARD_H + 16}" role="img" aria-label="{q(name)}">',
            f'<title>{q(name)}</title>',
            f'<style>text{{font-family:{FONT}}}</style>',
            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#32302f"/><stop offset="1" stop-color="#1d2021"/></linearGradient>',
            f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient>',
            f'<clipPath id="card"><rect width="{CARD_W}" height="{CARD_H}" rx="14"/></clipPath>',
            f'<clipPath id="ph"><rect x="{CARD_W - 12 - PORTRAIT_BOX[0]}" y="12" width="{PORTRAIT_BOX[0]}" height="{PORTRAIT_BOX[1]}" rx="12"/></clipPath></defs>',
-           f'<g clip-path="url(#card)"><rect width="{CARD_W}" height="{CARD_H}" fill="{BG}"/>']
+           f'<g transform="translate(8 8)"><g clip-path="url(#card)"><rect width="{CARD_W}" height="{CARD_H}" fill="{BG}"/>']
     if portrait:
         x = CARD_W - 12 - PORTRAIT_BOX[0]
         out.append(f'<image href="{thumb[0]}" x="{x}" y="12" width="{PORTRAIT_BOX[0]}" height="{PORTRAIT_BOX[1]}" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/>')
@@ -127,7 +127,54 @@ def card_svg(name: str, text: str, stack: str, release: dict | None, pushed: str
         out.append(f'<text x="{20 + pw + 10:.0f}" y="{fy}" font-size="11" fill="{DIM}">{q(when)}</text>')
     else:
         out.append(f'<text x="20" y="{fy}" font-size="11" fill="{DIM}">{q(no_release_label + " · " + when if pushed else no_release_label)}</text>')
-    out.append(f'</g><rect x="1" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}" rx="13" fill="none" stroke="{EDGE}" stroke-width="2"/></svg>')
+    if asset:  # download available: a green pill at the right edge of the footer
+        aw = 12 * len(asset) * 0.62 + 18
+        out.append(f'<rect x="{CARD_W - 20 - aw:.0f}" y="{fy - 14}" width="{aw:.0f}" height="20" rx="10" fill="none" stroke="{GREEN}" stroke-width="1.5"/><text x="{CARD_W - 20 - aw / 2:.0f}" y="{fy}" text-anchor="middle" font-size="11" font-weight="700" fill="{GREEN}">{q(asset)}</text>')
+    out.append(f'</g><rect x="1" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}" rx="13" fill="none" stroke="{EDGE}" stroke-width="2"/></g></svg>')
+    return "\n".join(out) + "\n"
+
+
+# ── project of the week ────────────────────────────────────────────────────
+SPOT_W, SPOT_H = 840, 316
+SPOT_BOX = {"portrait": (168, 292), "wide": (380, 292)}
+
+
+def spotlight_svg(name: str, text: str, stack: str, release: dict | None, pushed: str | None, thumb: tuple[str, str] | None, updated_label: str, no_release_label: str, asset: str | None = None) -> str:
+    """Wide card for the project of the week: big thumbnail on the left, large text on the right."""
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{SPOT_W}" height="{SPOT_H}" viewBox="0 0 {SPOT_W} {SPOT_H}" role="img" aria-label="{q(name)}">',
+           f'<title>{q(name)}</title>', f'<style>text{{font-family:{FONT}}}</style>',
+           f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#32302f"/><stop offset="1" stop-color="#1d2021"/></linearGradient>',
+           f'<clipPath id="card"><rect width="{SPOT_W}" height="{SPOT_H}" rx="16"/></clipPath></defs>',
+           f'<g clip-path="url(#card)"><rect width="{SPOT_W}" height="{SPOT_H}" fill="{BG}"/>']
+    x = 24
+    if thumb:
+        bw, bh = SPOT_BOX[thumb[1]]
+        out.append(f'<clipPath id="th"><rect x="{x}" y="12" width="{bw}" height="{bh}" rx="12"/></clipPath>')
+        out.append(f'<image href="{thumb[0]}" x="{x}" y="12" width="{bw}" height="{bh}" preserveAspectRatio="xMidYMin slice" clip-path="url(#th)"/>')
+        out.append(f'<rect x="{x}" y="12" width="{bw}" height="{bh}" rx="12" fill="none" stroke="{EDGE}" stroke-width="2"/>')
+        x += bw + 28
+    else:
+        out.append(f'<rect width="190" height="{SPOT_H}" fill="url(#g)"/><text x="95" y="{SPOT_H // 2 + 36}" text-anchor="middle" font-size="110" font-weight="800" fill="{ORANGE}" fill-opacity=".85">{q(name[:1].upper())}</text>')
+        x = 214
+    out.append(f'<text x="{x}" y="86" font-size="32" font-weight="700" fill="{ORANGE}">{q(name[:28])}</text>')
+    out.append(f'<text x="{x}" y="112" font-size="13" fill="{GREEN}">{q(stack[:70])}</text>')
+    width = max(30, (SPOT_W - x - 24) // 8)
+    for i, line in enumerate(wrap(plain(text), width, 5)):
+        out.append(f'<text x="{x}" y="{150 + i * 24}" font-size="15" fill="{TEXT}">{q(line)}</text>')
+    fy = SPOT_H - 26
+    when = f"{updated_label} {(pushed or (release or {}).get('published') or '')[:10]}".strip()
+    cx = x
+    if release:
+        tag = release["tag"][:22]
+        pw = 9 * len(tag) * 0.8 + 22
+        out.append(f'<rect x="{cx}" y="{fy - 16}" width="{pw:.0f}" height="24" rx="12" fill="{EDGE}"/><text x="{cx + pw / 2:.0f}" y="{fy}" text-anchor="middle" font-size="13" font-weight="600" fill="{YELLOW}">{q(tag)}</text>')
+        cx += pw + 10
+    if asset:
+        aw = 13 * len(asset) * 0.62 + 22
+        out.append(f'<rect x="{cx:.0f}" y="{fy - 16}" width="{aw:.0f}" height="24" rx="12" fill="none" stroke="{GREEN}" stroke-width="1.5"/><text x="{cx + aw / 2:.0f}" y="{fy}" text-anchor="middle" font-size="13" font-weight="700" fill="{GREEN}">{q(asset)}</text>')
+        cx += aw + 14
+    out.append(f'<text x="{cx:.0f}" y="{fy}" font-size="13" fill="{DIM}">{q((no_release_label + " · " + when) if not release and pushed else when)}</text>')
+    out.append(f'</g><rect x="1" y="1" width="{SPOT_W - 2}" height="{SPOT_H - 2}" rx="15" fill="none" stroke="{EDGE}" stroke-width="2"/></svg>')
     return "\n".join(out) + "\n"
 
 

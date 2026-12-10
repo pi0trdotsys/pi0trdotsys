@@ -335,60 +335,43 @@ def week_index(today: date) -> int:
     return iso[0] * 53 + iso[1]
 
 
-def render_spotlight(config: dict, lang: str, data: Data, today: date) -> str:
-    """One featured project at a time, rotating weekly; prefers projects that have a fresh image."""
-    owner = config["owner"]
+def pick_spotlight(config: dict, data: Data, today: date) -> dict | None:
+    """The featured project of the week: rotates by ISO week, preferring projects that have a fresh image."""
     existing = {r["name"].lower() for r in listed_repos(config, data)}
     pool = [i for i in config["featured"] if i["repo"].lower() in existing]
-    with_image = [i for i in pool if i["repo"] in data.thumbs]
-    pool = with_image or pool
-    if not pool:
+    pool = [i for i in pool if i["repo"] in data.thumbs] or pool
+    return pool[week_index(today) % len(pool)] if pool else None
+
+
+def asset_kind(config: dict, item: dict, data: Data) -> str | None:
+    rel = data.releases.get(item["repo"])
+    asset = pick_asset(rel["assets"], item.get("asset")) if rel else None
+    return asset["name"].rsplit(".", 1)[-1].upper() if asset else None
+
+
+def render_spotlight(config: dict, lang: str, data: Data, today: date) -> str:
+    """Wide card image (img/spotlight-<lang>.svg) with the links as text below it."""
+    item = pick_spotlight(config, data, today)
+    if not item:
         return ""
-    item = pool[week_index(today) % len(pool)]
-    repo, rel = item["repo"], data.releases.get(item["repo"])
-    branch = next((r.get("default_branch", "main") for r in data.repos if r["name"] == repo), "main")
+    owner, repo, rel = config["owner"], item["repo"], data.releases.get(item["repo"])
     links = [f'<a href="https://github.com/{owner}/{repo}">GitHub</a>']
     if rel:
         links.append(f'<a href="{rel["url"]}">{escape(rel["tag"])}</a>')
         asset = pick_asset(rel["assets"], item.get("asset"))
         if asset:
             links.append(f'<a href="{asset["url"]}">{escape(asset["name"].rsplit(".", 1)[-1].upper())}</a>')
-    image = ""
-    if repo in data.thumbs:
-        src = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{item['image']}"
-        image = f'<td width="240" align="center" valign="middle"><a href="https://github.com/{owner}/{repo}"><img src="{src}" height="320" alt="{escape(item["name"])}" /></a></td>'
-    text = escape(pick_text(item, "text", lang))
-    # keep inline markdown (*emphasis*, [links](...)) readable: the text is rendered as HTML here, so convert the two common forms
-    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
-    text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
-    body = f'<td valign="middle"><h3>{escape(item["name"])}</h3><p>{text}</p><p><sub>{escape(item["stack"])}</sub></p><p>{" · ".join(links)}</p></td>'
-    return f"<table>\n<tr>{image}{body}</tr>\n</table>"
+    return (f'<div align="center">\n  <a href="https://github.com/{owner}/{repo}"><img src="img/spotlight-{lang}.svg" width="100%" alt="{escape(item["name"])}" /></a>\n'
+            f'  <br />\n  <sub>{" · ".join(links)}</sub>\n</div>')
 
 
 def render_cards(config: dict, lang: str, data: Data) -> str:
-    """Two-column grid of card images (img/cards/<lang>/<repo>.svg) with release, download and CI links below."""
+    """Card images (img/cards/<lang>/<repo>.svg), two per row, without a table so GitHub draws no borders."""
     owner = config["owner"]
     existing = {r["name"].lower() for r in listed_repos(config, data)}
-    cells = []
-    for item in config["featured"]:
-        repo = item["repo"]
-        if repo.lower() not in existing:
-            continue
-        rel = data.releases.get(repo)
-        links = []
-        if rel:
-            links.append(f'<a href="{rel["url"]}">{escape(rel["tag"])}</a>')
-            asset = pick_asset(rel["assets"], item.get("asset"))
-            if asset:
-                links.append(f'<a href="{asset["url"]}">{escape(asset["name"].rsplit(".", 1)[-1].upper())}</a>')
-        ci = item["ci"] if "ci" in item else data.workflows.get(repo)
-        if ci:
-            url = f"https://github.com/{owner}/{repo}/actions/workflows/{ci}"
-            links.append(f'<a href="{url}"><img src="{url}/badge.svg?branch=main" alt="CI" height="16" /></a>')
-        sub = f"<br /><sub>{' · '.join(links)}</sub>" if links else ""
-        cells.append(f'<td align="center" valign="top"><a href="https://github.com/{owner}/{repo}"><img src="img/cards/{lang}/{repo}.svg" width="400" alt="{escape(item["name"])}" /></a>{sub}</td>')
-    rows = ["<tr>" + "".join(cells[i:i + 2]) + ("<td></td>" if len(cells[i:i + 2]) == 1 else "") + "</tr>" for i in range(0, len(cells), 2)]
-    return "<table>\n" + "\n".join(rows) + "\n</table>"
+    imgs = [f'  <a href="https://github.com/{owner}/{i["repo"]}"><img src="img/cards/{lang}/{i["repo"]}.svg" width="49%" alt="{escape(i["name"])}" /></a>'
+            for i in config["featured"] if i["repo"].lower() in existing]
+    return '<div align="center">\n' + "\n".join(imgs) + "\n</div>"
 
 
 def language_shares(config: dict, data: Data, top: int = 6) -> list[tuple[str, float]]:
@@ -465,24 +448,30 @@ def build(config: dict, lang: str, template: str, data: Data, today: date | None
 
 
 # ── generated artwork ───────────────────────────────────────────────────────
-def load_thumbs(config: dict, data: Data) -> dict[str, tuple[str, str]]:
-    """Download and shrink the fresh thumbnails (needs Pillow; without it cards get a placeholder banner)."""
+def load_thumbs(config: dict, data: Data, today: date) -> tuple[dict[str, tuple[str, str]], tuple[str, str] | None]:
+    """Download and shrink the fresh thumbnails: card sizes, plus a bigger one for the project of the week.
+    Needs Pillow; without it cards get a placeholder banner."""
     import build_art
 
-    owner, out = config["owner"], {}
+    owner, cards = config["owner"], {}
+    spot_item, spot = pick_spotlight(config, data, today), None
     for item in config["featured"]:
         repo = item["repo"]
         if repo not in data.thumbs:
             continue
         branch = next((r.get("default_branch", "main") for r in data.repos if r["name"] == repo), "main")
         raw = build_art.fetch_bytes(f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{item['image']}")
-        thumb = build_art.thumbnail(raw) if raw else None
+        if not raw:
+            continue
+        thumb = build_art.thumbnail(raw)
         if thumb:
-            out[repo] = thumb
-    return out
+            cards[repo] = thumb
+        if spot_item is item:
+            spot = build_art.thumbnail(raw, build_art.SPOT_BOX["portrait"], build_art.SPOT_BOX["wide"])
+    return cards, spot
 
 
-def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date) -> dict[str, str]:
+def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, spot_thumb: tuple[str, str] | None = None) -> dict[str, str]:
     """Every generated SVG, keyed by repo-relative path."""
     import build_art
 
@@ -494,7 +483,10 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date) -
         lang, lab = out["lang"], LABELS[out["lang"]]
         for item in config["featured"]:
             if item["repo"].lower() in existing:
-                files[f"img/cards/{lang}/{item['repo']}.svg"] = build_art.card_svg(item["name"], pick_text(item, "text", lang), item["stack"], data.releases.get(item["repo"]), pushed.get(item["repo"]), thumbs.get(item["repo"]), lab["updated"], lab["no_release"])
+                files[f"img/cards/{lang}/{item['repo']}.svg"] = build_art.card_svg(item["name"], pick_text(item, "text", lang), item["stack"], data.releases.get(item["repo"]), pushed.get(item["repo"]), thumbs.get(item["repo"]), lab["updated"], lab["no_release"], asset_kind(config, item, data))
+        spot = pick_spotlight(config, data, today)
+        if spot:
+            files[f"img/spotlight-{lang}.svg"] = build_art.spotlight_svg(spot["name"], pick_text(spot, "text", lang), spot["stack"], data.releases.get(spot["repo"]), pushed.get(spot["repo"]), spot_thumb, lab["updated"], lab["no_release"], asset_kind(config, spot, data))
         if out.get("activity"):
             files[out["activity"]] = build_art.activity_svg([c["date"] for c in data.commits], data.release_dates, today, lab["activity"], lab["commits"], lab["releases"])
     roles = config.get("roles") or ["Kotlin dev", "Linux tinkerer", "Claude pair-programmer"]
@@ -523,10 +515,7 @@ def main() -> int:
     config = json.loads((root / "profile.config.json").read_text(encoding="utf-8"))
     data = collect(config, Api(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")))
     today = datetime.now(timezone.utc).date()
-    try:
-        thumbs = load_thumbs(config, data)
-    except ImportError:
-        thumbs = {}
+    thumbs, spot_thumb = load_thumbs(config, data, today)
 
     stale = False
     files: dict[str, str] = {}
@@ -536,7 +525,7 @@ def main() -> int:
         newline = "\r\n" if "\r\n" in template else "\n"
         files[out["target"]] = build(config, lang, template.replace("\r\n", "\n"), data, today).replace("\n", newline)
         files[out["stats"]] = render_stats_svg(config, lang, data)
-    files.update(art_files(config, data, root, thumbs, today))
+    files.update(art_files(config, data, root, thumbs, today, spot_thumb))
     for rel, content in files.items():
         target = root / rel
         if content == read_text(target):
