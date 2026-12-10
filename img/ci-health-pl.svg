@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="150" viewBox="0 0 700 150" role="img" aria-labelledby="t">
+<title id="t">Kondycja CI, ostatnie 30 dni</title>
+<style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
+<rect x="1" y="1" width="698" height="148" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Kondycja CI, ostatnie 30 dni</text>
+<text x="89" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">84%</text>
+<text x="89" y="111" text-anchor="middle" font-size="12" fill="#a89984">zielonych</text>
+<text x="89" y="126" text-anchor="middle" font-size="12" fill="#a89984">przebiegów na…</text>
+<text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">23s</text>
+<text x="220" y="111" text-anchor="middle" font-size="12" fill="#a89984">mediana czasu</text>
+<text x="220" y="126" text-anchor="middle" font-size="12" fill="#a89984">builda</text>
+<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">382</text>
+<text x="350" y="111" text-anchor="middle" font-size="12" fill="#a89984">przeanalizowanych</text>
+<text x="350" y="126" text-anchor="middle" font-size="12" fill="#a89984">przebiegów</text>
+<text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">0</text>
+<text x="480" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo czerwonych</text>
+<text x="480" y="126" text-anchor="middle" font-size="12" fill="#a89984">teraz</text>
+<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">2</text>
+<text x="611" y="111" text-anchor="middle" font-size="12" fill="#a89984">otwartych PR od</text>
+<text x="611" y="126" text-anchor="middle" font-size="12" fill="#a89984">Dependabota</text>
+</svg>

@@ -240,14 +240,18 @@
       "template": "README.tpl.md",
       "target": "README.md",
       "stats": "img/stats.svg",
-      "activity": "img/activity.svg"
+      "activity": "img/activity.svg",
+      "ci_health": "img/ci-health.svg",
+      "infra": "img/infra.svg"
     },
     {
       "lang": "pl",
       "template": "README.pl.tpl.md",
       "target": "README.pl.md",
       "stats": "img/stats-pl.svg",
-      "activity": "img/activity-pl.svg"
+      "activity": "img/activity-pl.svg",
+      "ci_health": "img/ci-health-pl.svg",
+      "infra": "img/infra-pl.svg"
     }
   ],
   "screenshot_width": 860,
@@ -258,5 +262,72 @@
     "Raspberry Pi hacker"
   ],
   "cards": false,
-  "spotlight": false
+  "spotlight": false,
+  "infra": {
+    "pipeline_head": {
+      "title": "Delivery pipeline",
+      "title_pl": "Droga kodu do wydania"
+    },
+    "pipeline": [
+      {
+        "title": "Commit",
+        "title_pl": "Commit",
+        "sub": "me + Claude Code, small PRs",
+        "sub_pl": "ja + Claude Code, małe PR-y"
+      },
+      {
+        "title": "CI",
+        "title_pl": "CI",
+        "sub": "GitHub Actions: lint, tests, build",
+        "sub_pl": "GitHub Actions: lint, testy, build"
+      },
+      {
+        "title": "Dependabot",
+        "title_pl": "Dependabot",
+        "sub": "auto-merge when CI is green",
+        "sub_pl": "auto-merge przy zielonym CI"
+      },
+      {
+        "title": "Release",
+        "title_pl": "Wydanie",
+        "sub": "tag, changelog, APK attached",
+        "sub_pl": "tag, changelog, dołączony APK"
+      },
+      {
+        "title": "Profile",
+        "title_pl": "Profil",
+        "sub": "rebuilt daily, links checked",
+        "sub_pl": "odświeżany codziennie, linki sprawdzane"
+      }
+    ],
+    "stack_head": {
+      "title": "Self-hosted stack",
+      "title_pl": "Własny stos"
+    },
+    "stack": [
+      {
+        "title": "Clients",
+        "title_pl": "Klienci",
+        "sub": "Android apps, PWA, browser",
+        "sub_pl": "aplikacje Android, PWA, przeglądarka"
+      },
+      {
+        "title": "Tailscale",
+        "title_pl": "Tailscale",
+        "sub": "private mesh, no open ports",
+        "sub_pl": "prywatna sieć, brak otwartych portów"
+      },
+      {
+        "title": "Home server",
+        "title_pl": "Serwer domowy",
+        "sub": "Docker containers",
+        "sub_pl": "kontenery Docker"
+      }
+    ],
+    "chips": [
+      "Navidrome",
+      "copyparty",
+      "Ollama"
+    ]
+  }
 }

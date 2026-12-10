@@ -79,6 +79,16 @@ What I actually build, run and keep starring:
 
 ---
 
+## ⚙️ DevOps
+
+<div align="center">
+  <img width="700" src="img/infra.svg" alt="Delivery pipeline from commit to release and the self-hosted stack behind Tailscale" />
+  <br />
+  <img width="700" src="img/ci-health.svg" alt="CI health over the last 30 days: green rate, median build time, red repos, open Dependabot PRs" />
+</div>
+
+---
+
 ## 🛠 Stack
 
 **Mobile & frontend**

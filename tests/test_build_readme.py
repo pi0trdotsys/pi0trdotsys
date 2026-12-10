@@ -267,3 +267,37 @@ def test_art_files_cover_cards_terminal_tagline_and_activity(tmp_path):
     files = b.art_files(config, art_data(), tmp_path, {}, TODAY)
     assert {"img/cards/en/Alpha.svg", "img/cards/pl/Alpha.svg", "img/activity.svg", "img/activity-pl.svg", "img/tagline.svg", "img/terminal.svg", "img/terminal-compact.svg", "img/spotlight-en.svg", "img/spotlight-pl.svg"} <= set(files)
     assert "last push yesterday" in files["img/terminal.svg"] and "Beta v9" in files["img/terminal.svg"]
+
+
+def _run(ok, secs):
+    return {"ok": ok, "secs": secs}
+
+
+def test_parse_runs_drops_cancelled_and_computes_duration():
+    runs = [{"conclusion": "success", "run_started_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:02:30Z"},
+            {"conclusion": "cancelled", "run_started_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:05Z"},
+            {"conclusion": "failure", "run_started_at": "2026-12-01T11:00:00Z", "updated_at": "2026-12-01T11:00:40Z"},
+            {"conclusion": "success"}]
+    parsed = b.parse_runs(runs)
+    assert parsed == [{"ok": True, "secs": 150.0}, {"ok": False, "secs": 40.0}, {"ok": True, "secs": 0.0}]
+
+
+def test_ci_health_numbers():
+    m = b.ci_health({"A": [_run(True, 60), _run(True, 120)], "B": [_run(False, 30), _run(True, 90)], "C": []}, 3)
+    assert m["runs"] == 4 and m["green"] == 75 and m["median_secs"] == 90
+    assert m["red_now"] == ["B"] and m["dependabot"] == 3
+    empty = b.ci_health({}, 0)
+    assert empty["green"] is None and empty["median_secs"] is None and empty["red_now"] == []
+
+
+def test_format_duration():
+    assert b.format_duration(None) == "-" and b.format_duration(45) == "45s" and b.format_duration(125) == "2m 05s"
+
+
+def test_devops_images_are_generated_when_configured():
+    spec = {"pipeline_head": {"title": "Pipe"}, "pipeline": [{"title": "CI", "sub": "x"}, {"title": "Rel", "sub": "y", "sub_pl": "z"}],
+            "stack_head": {"title": "Stack"}, "stack": [{"title": "Tailscale", "sub": "mesh"}], "chips": ["Docker"]}
+    outputs = [{"lang": lang, "ci_health": f"img/ci-{lang}.svg", "infra": f"img/infra-{lang}.svg"} for lang in ("en", "pl")]
+    files = b.art_files({**CONFIG, "infra": spec, "outputs": outputs}, make_data(ci_runs={"Alpha": [_run(True, 60)]}), Path("."), {}, TODAY)
+    assert {"img/ci-en.svg", "img/ci-pl.svg", "img/infra-en.svg", "img/infra-pl.svg"} <= set(files)
+    assert "100%" in files["img/ci-en.svg"] and "Tailscale" in files["img/infra-en.svg"]

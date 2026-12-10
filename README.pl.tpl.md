@@ -80,6 +80,16 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 
 ---
 
+## ⚙️ DevOps
+
+<div align="center">
+  <img width="700" src="img/infra-pl.svg" alt="Droga kodu od commita do wydania oraz własny stos za Tailscale" />
+  <br />
+  <img width="700" src="img/ci-health-pl.svg" alt="Kondycja CI z ostatnich 30 dni: odsetek zielonych, mediana czasu builda, czerwone repo, otwarte PR od Dependabota" />
+</div>
+
+---
+
 ## 🛠 Stos
 
 **Mobile i frontend**

@@ -28,6 +28,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
@@ -41,11 +42,13 @@ LABELS = {
         "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI",
         "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated", "no_release": "no release", "contrib": "Open-source contributions", "activity": "Commits and releases, last 12 months", "commits": "commits", "releases": "releases",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
+        "ci_title": "CI health, last 30 days", "ci_green": "green runs on main", "ci_median": "median build time", "ci_runs": "runs analysed", "ci_red": "repos red right now", "ci_dependabot": "open Dependabot PRs", "infra": "How it ships",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
         "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.", "no_release": "brak wydania", "contrib": "Wkład w cudze projekty", "activity": "Commity i wydania, ostatnie 12 miesięcy", "commits": "commitów", "releases": "wydań",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
+        "ci_title": "Kondycja CI, ostatnie 30 dni", "ci_green": "zielonych przebiegów na main", "ci_median": "mediana czasu builda", "ci_runs": "przeanalizowanych przebiegów", "ci_red": "repo czerwonych teraz", "ci_dependabot": "otwartych PR od Dependabota", "infra": "Jak to jest dostarczane",
     },
 }
 LANG_COLORS = ["#fabd2f", "#b8bb26", "#fe8019", "#83a598", "#d3869b", "#8ec07c", "#d79921"]
@@ -97,6 +100,8 @@ class Data:
     release_dates: list[str] = field(default_factory=list)           # publish dates of all releases in the last year
     thumbs: dict[str, str] = field(default_factory=dict)             # repo -> fresh thumbnail path (config featured[].image)
     contribs: list[dict] = field(default_factory=list)               # merged PRs to other people's repos
+    ci_runs: dict[str, list[dict]] = field(default_factory=dict)     # repo -> finished default-branch CI runs of the last 30 days, newest first: ok, secs
+    dependabot_open: int = 0                                         # open Dependabot PRs across my repos
 
 
 NOT_CI = re.compile(r"dependabot|release|deploy|pages|crowdin|validate|nightly|daily", re.I)
@@ -152,6 +157,38 @@ def is_stale_image(image_date: str, app_date: str, limit: int = 60) -> bool:
     return (parse_day(app_date) - parse_day(image_date)).days > limit
 
 
+def parse_runs(runs: list[dict]) -> list[dict]:
+    """Keep finished runs that say something about health (not cancelled / skipped) with their duration in seconds."""
+    out = []
+    for run in runs:
+        if run.get("conclusion") not in ("success", "failure", "timed_out"):
+            continue
+        try:
+            secs = (datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00")) - datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))).total_seconds()
+        except (KeyError, ValueError, AttributeError):
+            secs = 0.0
+        out.append({"ok": run["conclusion"] == "success", "secs": max(secs, 0.0)})
+    return out
+
+
+def ci_health(ci_runs: dict[str, list[dict]], dependabot_open: int) -> dict:
+    allruns = [r for runs in ci_runs.values() for r in runs]
+    secs = sorted(r["secs"] for r in allruns if r["secs"] > 0)
+    return {
+        "runs": len(allruns),
+        "green": round(100 * sum(r["ok"] for r in allruns) / len(allruns)) if allruns else None,
+        "median_secs": secs[len(secs) // 2] if secs else None,
+        "red_now": sorted(name for name, runs in ci_runs.items() if runs and not runs[0]["ok"]),
+        "dependabot": dependabot_open,
+    }
+
+
+def format_duration(secs: float | None) -> str:
+    if not secs:
+        return "-"
+    return f"{int(secs // 60)}m {int(secs % 60):02d}s" if secs >= 60 else f"{int(secs)}s"
+
+
 def collect(config: dict, api: Api, today: date | None = None) -> Data:
     owner = config["owner"]
     today = today or datetime.now(timezone.utc).date()
@@ -174,6 +211,14 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
             data.commits += [{"date": c["commit"]["author"]["date"], "repo": name, "sha": c["sha"], "msg": c["commit"]["message"].split("\n")[0]} for c in batch]
             if len(batch) < 100:
                 break
+    since30 = urllib.parse.quote((today - timedelta(days=30)).isoformat(), safe="")
+    for r in repos:
+        wf = data.workflows.get(r["name"])
+        if wf:  # finished runs of the CI workflow on the default branch: health numbers must not depend on PR noise
+            runs = api.try_get(f"/repos/{owner}/{r['name']}/actions/workflows/{wf}/runs?branch={r.get('default_branch', 'main')}&status=completed&created=%3E%3D{since30}&per_page=50", {}).get("workflow_runs", [])
+            data.ci_runs[r["name"]] = parse_runs(runs)
+    found_dep = api.try_get(f"/search/issues?q=is:pr+is:open+author:app/dependabot+user:{owner}&per_page=1", {})
+    data.dependabot_open = int(found_dep.get("total_count", 0) or 0)
     for shot in config.get("screenshots", []):
         if api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None:
             data.images.add((shot["repo"], shot["path"]))
@@ -471,6 +516,14 @@ def load_thumbs(config: dict, data: Data, today: date) -> tuple[dict[str, tuple[
     return cards, spot
 
 
+def infra_spec(config: dict, lang: str) -> tuple | None:
+    spec = config.get("infra")
+    if not spec:
+        return None
+    pick = lambda items: [(pick_text(i, "title", lang), pick_text(i, "sub", lang)) for i in items]
+    return (LABELS[lang]["infra"], pick_text(spec["pipeline_head"], "title", lang), pick(spec["pipeline"]), pick_text(spec["stack_head"], "title", lang), pick(spec["stack"]), spec.get("chips", []))
+
+
 def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, spot_thumb: tuple[str, str] | None = None) -> dict[str, str]:
     """Every generated SVG, keyed by repo-relative path."""
     import build_art
@@ -487,6 +540,16 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
         spot = pick_spotlight(config, data, today) if config.get("spotlight", True) else None
         if spot:
             files[f"img/spotlight-{lang}.svg"] = build_art.spotlight_svg(spot["name"], pick_text(spot, "text", lang), spot["stack"], data.releases.get(spot["repo"]), pushed.get(spot["repo"]), spot_thumb, lab["updated"], lab["no_release"], asset_kind(config, spot, data))
+        if out.get("ci_health"):
+            m = ci_health(data.ci_runs, data.dependabot_open)
+            red = len(m["red_now"])
+            tiles = [(f"{m['green']}%" if m["green"] is not None else "-", lab["ci_green"], "#b8bb26"), (format_duration(m["median_secs"]), lab["ci_median"], "#fabd2f"),
+                     (str(m["runs"]), lab["ci_runs"], "#ebdbb2"), (str(red), lab["ci_red"], "#b8bb26" if red == 0 else "#fb4934"), (str(m["dependabot"]), lab["ci_dependabot"], "#fe8019")]
+            files[out["ci_health"]] = build_art.ci_health_svg(lab["ci_title"], tiles)
+        if out.get("infra"):
+            spec = infra_spec(config, lang)
+            if spec:
+                files[out["infra"]] = build_art.infra_svg(*spec)
         if out.get("activity"):
             files[out["activity"]] = build_art.activity_svg([c["date"] for c in data.commits], data.release_dates, today, lab["activity"], lab["commits"], lab["releases"])
     roles = config.get("roles") or ["Kotlin dev", "Linux tinkerer", "Claude pair-programmer"]
