@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="446" viewBox="0 0 860 446" role="img" aria-labelledby="t d">
+  <title id="t">Terminal: fastfetch and Claude Code</title>
+  <desc id="d">Animated terminal window. fastfetch prints a Linux penguin with facts about Piotr, then Claude Code starts with a pixel mascot.</desc>
+  <style>
+    text { font-family: "Fira Code", "DejaVu Sans Mono", "Cascadia Mono", Consolas, Menlo, monospace; font-size: 14px; white-space: pre; }
+    .fg  { fill: #ebdbb2; }
+    .dim { fill: #928374; }
+    .grn { fill: #b8bb26; }
+    .blu { fill: #83a598; }
+    .org { fill: #d97757; }
+    .b   { font-weight: 700; }
+    .fd  { animation: fade .35s ease-out backwards; }
+    .wp  { animation: wipe 1.1s steps(24) backwards; transform-box: fill-box; transform-origin: left center; }
+    .cur { animation: blink 1s steps(1) infinite; }
+    @keyframes fade  { from { opacity: 0; } }
+    @keyframes wipe  { from { transform: scaleX(0); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .fd, .wp, .cur { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="c1"><rect class="wp" style="animation-delay:.3s" x="28" y="50" width="250" height="24"/></clipPath>
+    <clipPath id="c2"><rect class="wp" style="animation-delay:4.2s;animation-duration:.8s" x="28" y="292" width="250" height="24"/></clipPath>
+  </defs>
+
+  <!-- okno -->
+  <rect x="1" y="1" width="858" height="444" rx="10" fill="#1d2021" stroke="#3c3836" stroke-width="2"/>
+  <path d="M1 11a10 10 0 0 1 10-10h838a10 10 0 0 1 10 10v26H1z" fill="#282828"/>
+  <circle cx="24" cy="19" r="6" fill="#fb4934"/>
+  <circle cx="46" cy="19" r="6" fill="#fabd2f"/>
+  <circle cx="68" cy="19" r="6" fill="#b8bb26"/>
+  <text x="430" y="24" text-anchor="middle" class="dim" style="font-size:12px">piotr@wroclaw: ~</text>
+
+  <!-- polecenie 1 -->
+  <g clip-path="url(#c1)">
+    <text x="30" y="68"><tspan class="grn b">piotr@wroclaw</tspan><tspan class="fg">:</tspan><tspan class="blu b">~</tspan><tspan class="fg">$ fastfetch</tspan></text>
+  </g>
+
+  <!-- pingwin -->
+  <g class="fd" style="animation-delay:1.5s">
+    <text x="34" y="98"  class="fg">    .--.</text>
+    <text x="34" y="116" class="fg">   |<tspan class="org b">o_o</tspan> |</text>
+    <text x="34" y="134" class="fg">   |<tspan class="org b">:_/</tspan> |</text>
+    <text x="34" y="152" class="fg">  //   \ \</text>
+    <text x="34" y="170" class="fg"> (|     | )</text>
+    <text x="34" y="188" class="fg">/'\_   _/`\</text>
+    <text x="34" y="206" class="org">\___)=(___/</text>
+  </g>
+
+  <!-- fakty -->
+  <g class="fd" style="animation-delay:1.8s">
+    <text x="230" y="98"><tspan class="org b">piotr</tspan><tspan class="fg">@</tspan><tspan class="org b">wroclaw</tspan></text>
+    <text x="230" y="116" fill="#665c54">----------------</text>
+  </g>
+<!--FACTS-->
+
+  <!-- paleta -->
+  <g class="fd" style="animation-delay:3.9s">
+    <rect x="36"  y="236" width="22" height="14" fill="#cc241d"/>
+    <rect x="58"  y="236" width="22" height="14" fill="#98971a"/>
+    <rect x="80"  y="236" width="22" height="14" fill="#d79921"/>
+    <rect x="102" y="236" width="22" height="14" fill="#458588"/>
+    <rect x="124" y="236" width="22" height="14" fill="#b16286"/>
+    <rect x="146" y="236" width="22" height="14" fill="#689d6a"/>
+    <rect x="168" y="236" width="22" height="14" fill="#d97757"/>
+  </g>
+
+  <!-- polecenie 2 -->
+  <g clip-path="url(#c2)">
+    <text x="30" y="310"><tspan class="grn b">piotr@wroclaw</tspan><tspan class="fg">:</tspan><tspan class="blu b">~</tspan><tspan class="fg">$ claude</tspan></text>
+  </g>
+
+  <!-- Claude Code -->
+  <g class="fd" style="animation-delay:5.2s">
+    <rect x="30" y="328" width="548" height="70" rx="8" fill="none" stroke="#d97757" stroke-width="1.5"/>
+    <!-- Clawd, pikselowy maskotek -->
+    <g fill="#d97757">
+      <rect x="52" y="342" width="30" height="6"/>
+      <rect x="52" y="348" width="30" height="6"/>
+      <rect x="46" y="354" width="42" height="6"/>
+      <rect x="52" y="360" width="30" height="6"/>
+      <rect x="52" y="366" width="6" height="8"/><rect x="64" y="366" width="6" height="8"/><rect x="76" y="366" width="6" height="8"/>
+    </g>
+    <g fill="#1d2021"><rect x="58" y="348" width="6" height="6"/><rect x="70" y="348" width="6" height="6"/></g>
+    <text x="108" y="358" class="org b">✻ Welcome to Claude Code</text>
+    <text x="108" y="380" class="dim">small, offline-first tools - I steer, Claude types</text>
+  </g>
+
+  <!-- zachęta i kursor -->
+  <g class="fd" style="animation-delay:5.9s">
+    <text x="30" y="428"><tspan class="org b">&gt;</tspan><tspan class="fg"> make it work on a Raspberry Pi</tspan></text>
+    <rect class="cur" x="300" y="416" width="9" height="15" fill="#ebdbb2"/>
+  </g>
+</svg>

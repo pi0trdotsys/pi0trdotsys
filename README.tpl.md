@@ -16,6 +16,10 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
 <div align="center">
+  <img width="860" src="img/tagline.svg" alt="Typing animation with my roles" />
+</div>
+
+<div align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="img/terminal-compact.svg" />
     <img width="860" src="img/terminal.svg" alt="Terminal animation: fastfetch with a Linux penguin and facts about Piotr, then Claude Code starting with its pixel mascot" />
@@ -26,6 +30,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 
 <!-- LATEST:START -->
 <!-- LATEST:END -->
+
+### 🔧 Recently
+
+<!-- NOW:START -->
+<!-- NOW:END -->
 
 <!-- SHOTS:START -->
 <!-- SHOTS:END -->
@@ -50,8 +59,23 @@ What I actually build, run and keep starring:
 ---
 ## 🚀 Featured projects
 
+### ⭐ Project of the week
+
+<!-- SPOTLIGHT:START -->
+<!-- SPOTLIGHT:END -->
+
+### All featured projects
+
+<!-- CARDS:START -->
+<!-- CARDS:END -->
+
+<details>
+<summary>Table view with CI badges</summary>
+
 <!-- FEATURED:START -->
 <!-- FEATURED:END -->
+
+</details>
 
 <details>
 <summary>More: widgets, trackers, embedded & experiments</summary>
@@ -60,6 +84,9 @@ What I actually build, run and keep starring:
 <!-- MORE:END -->
 
 </details>
+
+<!-- CONTRIB:START -->
+<!-- CONTRIB:END -->
 
 ---
 
@@ -103,6 +130,8 @@ What I actually build, run and keep starring:
 
 <div align="center">
   <img width="700" src="img/stats.svg" alt="Languages by code size and account counters" />
+  <br />
+  <img width="700" src="img/activity.svg" alt="Commits and releases, last 12 months" />
   <br />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />

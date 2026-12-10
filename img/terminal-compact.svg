@@ -44,19 +44,19 @@
     <text x="20" y="256"><tspan class="grn b">Host     </tspan><tspan class="fg">Raspberry Pi 4, ThinkPad</tspan></text>
   </g>
   <g class="fd" style="animation-delay:2.7s">
-    <text x="20" y="276"><tspan class="grn b">Term     </tspan><tspan class="fg">tmux + green phosphor</tspan></text>
+    <text x="20" y="276"><tspan class="grn b">Uptime   </tspan><tspan class="fg">last push today</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.0s">
-    <text x="20" y="296"><tspan class="grn b">Uptime   </tspan><tspan class="fg">PWr student, DevQube</tspan></text>
+    <text x="20" y="296"><tspan class="grn b">Langs    </tspan><tspan class="fg">Kotlin, Python, TS, C</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.3s">
-    <text x="20" y="316"><tspan class="grn b">Langs    </tspan><tspan class="fg">Kotlin, Python, TS, C</tspan></text>
+    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">52 public, 25 released</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.6s">
-    <text x="20" y="336"><tspan class="grn b">Selfhost </tspan><tspan class="fg">Navidrome, Docker</tspan></text>
+    <text x="20" y="336"><tspan class="grn b">Latest   </tspan><tspan class="org b">pioogle-discover v0.18.0-beta</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.9s">
-    <text x="20" y="356"><tspan class="grn b">Pair     </tspan><tspan class="fg">Claude Code</tspan></text>
+    <text x="20" y="356"><tspan class="grn b">Pair     </tspan><tspan class="org b">Claude Code</tspan></text>
   </g>
   <g class="fd" style="animation-delay:4.2s">
     <rect x="20" y="378" width="22" height="14" fill="#cc241d"/><rect x="42" y="378" width="22" height="14" fill="#98971a"/><rect x="64" y="378" width="22" height="14" fill="#d79921"/><rect x="86" y="378" width="22" height="14" fill="#458588"/><rect x="108" y="378" width="22" height="14" fill="#b16286"/><rect x="130" y="378" width="22" height="14" fill="#689d6a"/><rect x="152" y="378" width="22" height="14" fill="#d97757"/>

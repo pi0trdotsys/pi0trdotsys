@@ -191,3 +191,74 @@ def test_pick_never_returns_an_unrelated_workflow():
     flows = [wf("dynamic/pages/pages-build-deployment", "pages-build-deployment"), wf(".github/workflows/release.yml", "Release"), wf(".github/workflows/dependabot-automerge.yml", "Dependabot auto-merge")]
     assert b.pick_ci_workflow(flows) is None
     assert b.pick_ci_workflow([wf(".github/workflows/ci.yml", "CI", state="disabled_manually")]) is None
+
+# ── cards, spotlight, now, contributions ────────────────────────────────────
+from datetime import date  # noqa: E402
+
+TODAY = date(2026, 12, 10)
+
+
+def art_data(**kw):
+    commits = [
+        {"date": "2026-12-09T10:00:00Z", "repo": "Alpha", "sha": "a1", "msg": "Fix [thing] | pipes"},
+        {"date": "2026-12-08T10:00:00Z", "repo": "Alpha", "sha": "a0", "msg": "older Alpha commit"},
+        {"date": "2026-12-07T10:00:00Z", "repo": "Beta", "sha": "b1", "msg": "Merge branch x"},
+        {"date": "2026-12-06T10:00:00Z", "repo": "Beta", "sha": "b0", "msg": "Beta work"},
+        {"date": "2026-12-05T10:00:00Z", "repo": "Hidden", "sha": "h1", "msg": "secret"},
+    ]
+    return make_data(commits=commits, **kw)
+
+
+def test_now_lists_the_newest_commit_per_repo_skipping_merges_and_excluded_repos():
+    lines = b.render_now(CONFIG, "en", art_data()).split("\n")
+    assert len(lines) == 2
+    assert lines[0].startswith("- 🔧 [**Alpha**](https://github.com/me/Alpha/commit/a1) - Fix \\[thing\\] \\| pipes (2026-12-09)")
+    assert "Beta work" in lines[1] and "Hidden" not in "\n".join(lines)
+
+
+def test_contrib_block_is_empty_without_contributions_and_localized_with_them():
+    assert b.render_contrib(CONFIG, "en", make_data()) == ""
+    data = make_data(contribs=[{"repo": "o/r", "title": "Fix typo", "url": "https://x/1", "date": "2026-11-01"}])
+    assert b.render_contrib(CONFIG, "pl", data).startswith("### 🤝 Wkład w cudze projekty")
+    assert "[Fix typo](https://x/1) - o/r (2026-11-01)" in b.render_contrib(CONFIG, "en", data)
+
+
+def test_spotlight_rotates_weekly_among_projects_with_an_image():
+    config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "Alpha App", "text": "does *a* thing", "stack": "Kotlin", "image": "a.png"},
+                                     {"repo": "Beta", "name": "Beta App", "text": "other", "stack": "Py", "image": "b.png"},
+                                     {"repo": "Delta", "name": "Delta App", "text": "no image", "stack": "Go"}]}
+    data = make_data(thumbs={"Alpha": "a.png", "Beta": "b.png"})
+    picks = {b.render_spotlight(config, "en", data, date(2026, 12, 7 + 7 * i)).split("<h3>")[1].split("</h3>")[0] for i in range(4)}
+    assert picks == {"Alpha App", "Beta App"}  # never the one without an image while others have one
+    html = b.render_spotlight(config, "en", data, TODAY)
+    assert html.count("<tr>") == 1 and "raw.githubusercontent.com/me/" in html
+    assert b.render_spotlight({**config, "featured": []}, "en", data, TODAY) == ""
+
+
+def test_spotlight_turns_inline_markdown_into_html():
+    config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "A", "text": "*Kropi* - see [docs](https://x.y)", "stack": "K"}]}
+    html = b.render_spotlight(config, "en", make_data(), TODAY)
+    assert "<em>Kropi</em>" in html and '<a href="https://x.y">docs</a>' in html
+
+
+def test_cards_grid_is_two_columns_with_release_download_and_ci_links():
+    config = {**CONFIG, "featured": [{"repo": "Alpha", "name": "Alpha App", "text": "t", "stack": "K"}]}
+    data = make_data(releases={"Alpha": REL})
+    html = b.render_cards(config, "pl", data)
+    assert html.count("<tr>") == 1 and "<td></td>" in html  # one card, padded to two columns
+    assert 'src="img/cards/pl/Alpha.svg"' in html and "releases/tag/v1.2" in html and "release.apk" in html and "badge.svg" in html
+
+
+def test_stale_image_rule():
+    assert b.is_stale_image("2026-10-01T00:00:00Z", "2026-12-08T00:00:00Z")
+    assert not b.is_stale_image("2026-11-20T00:00:00Z", "2026-12-08")
+
+
+def test_art_files_cover_cards_terminal_tagline_and_activity(tmp_path):
+    (tmp_path / "img").mkdir()
+    for name in ("terminal", "terminal-compact"):
+        (tmp_path / "img" / f"{name}.tpl.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'><!--FACTS--></svg>", encoding="utf-8")
+    config = {**CONFIG, "featured": [CONFIG["featured"][0]], "outputs": [{"lang": "en", "activity": "img/activity.svg"}, {"lang": "pl", "activity": "img/activity-pl.svg"}]}
+    files = b.art_files(config, art_data(), tmp_path, {}, TODAY)
+    assert {"img/cards/en/Alpha.svg", "img/cards/pl/Alpha.svg", "img/activity.svg", "img/activity-pl.svg", "img/tagline.svg", "img/terminal.svg", "img/terminal-compact.svg"} <= set(files)
+    assert "last push yesterday" in files["img/terminal.svg"] and "Beta v9" in files["img/terminal.svg"]
