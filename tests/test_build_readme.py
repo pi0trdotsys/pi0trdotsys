@@ -96,11 +96,16 @@ def test_latest_section_lists_newest_first_and_respects_the_limit():
     assert len(lines) == 1 and "**Beta** v9" in lines[0]
 
 
-def test_screenshots_skip_missing_files(capsys):
+def test_screenshots_are_one_image_with_links_and_skip_missing_files(capsys):
     config = {**CONFIG, "screenshots": [{"repo": "Alpha", "path": "a.png", "alt": 'A "x"'}, {"repo": "Beta", "path": "nope.png", "alt": "n"}]}
-    html = b.render_shots(config, make_data(repos=[{**r, "default_branch": "main"} for r in REPOS]))
-    assert "raw.githubusercontent.com/me/Alpha/main/a.png" in html and "&quot;" in html
-    assert "nope.png" not in html and "nope.png" in capsys.readouterr().err
+    html = b.render_shots(config, make_data())
+    assert html.count("<img") == 1 and 'src="img/screens.png"' in html and "&quot;" in html
+    assert '<a href="https://github.com/me/Alpha">Alpha</a>' in html
+    assert "Beta" not in html and "nope.png" in capsys.readouterr().err
+
+
+def test_no_screenshots_renders_nothing():
+    assert b.render_shots({**CONFIG, "screenshots": []}, make_data()) == ""
 
 
 def test_language_shares_sum_to_100_and_group_the_tail():

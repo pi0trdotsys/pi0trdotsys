@@ -34,12 +34,12 @@ API = "https://api.github.com"
 LABELS = {
     "en": {
         "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI",
-        "stats_title": "Languages by code size", "other": "Other",
+        "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
-        "stats_title": "Języki wg wielkości kodu", "other": "Inne",
+        "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
     },
 }
@@ -244,18 +244,20 @@ def render_latest(config: dict, lang: str, data: Data) -> str:
     return "\n".join(lines) if lines else "-"
 
 
-def render_shots(config: dict, data: Data) -> str:
-    owner, height = config["owner"], config.get("screenshot_height", 260)
-    default_branch = {r["name"]: r.get("default_branch", "main") for r in data.repos}
-    imgs = []
+def render_shots(config: dict, data: Data, lang: str = "en") -> str:
+    """One composed image (scripts/build_screens.py) plus a caption with a link to every app."""
+    owner = config["owner"]
+    shown = []
     for shot in config.get("screenshots", []):
-        if (shot["repo"], shot["path"]) not in data.images:
+        if (shot["repo"], shot["path"]) in data.images:
+            shown.append(shot)
+        else:
             print(f"::warning::screenshot {shot['repo']}/{shot['path']} not found; skipped", file=sys.stderr)
-            continue
-        branch = default_branch.get(shot["repo"], "main")
-        src = f"https://raw.githubusercontent.com/{owner}/{shot['repo']}/{branch}/{shot['path']}"
-        imgs.append(f'  <a href="https://github.com/{owner}/{shot["repo"]}"><img height="{height}" src="{src}" alt="{escape(shot["alt"], {chr(34): "&quot;"})}" /></a>')
-    return '<div align="center">\n' + "\n".join(imgs) + "\n</div>" if imgs else ""
+    if not shown:
+        return ""
+    alt = escape(LABELS[lang]["shots"] + ": " + ", ".join(s["alt"] for s in shown), {chr(34): "&quot;"})
+    links = " · ".join(f'<a href="https://github.com/{owner}/{s["repo"]}">{escape(s["repo"])}</a>' for s in shown)
+    return f'<div align="center">\n  <img width="{config.get("screenshot_width", 860)}" src="img/screens.png" alt="{alt}" />\n  <br />\n  <sub>{links}</sub>\n</div>'
 
 
 def language_shares(config: dict, data: Data, top: int = 6) -> list[tuple[str, float]]:
@@ -321,7 +323,7 @@ def fill_block(template: str, name: str, content: str) -> str:
 
 def build(config: dict, lang: str, template: str, data: Data) -> str:
     out = template
-    blocks = {"LATEST": render_latest(config, lang, data), "SHOTS": render_shots(config, data), "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
+    blocks = {"LATEST": render_latest(config, lang, data), "SHOTS": render_shots(config, data, lang), "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
     for name, content in blocks.items():
         if f"<!-- {name}:START -->" in out:  # a template may omit a block
             out = fill_block(out, name, content)
