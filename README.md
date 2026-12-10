@@ -40,22 +40,22 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 ### 🚀 Latest releases
 
 <!-- LATEST:START -->
-- 📦 [**pioogle-discover** v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) - 2026-12-10
-- 📦 [**macropad-profiles** v1.1.0](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.1.0) - 2026-12-10
-- 📦 [**cyborgboard** v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) - 2026-12-10
+- 📦 [**pioogle-discover** v0.19.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.19.0-beta) - 2026-12-10
+- 📦 [**macropad-profiles** v1.5.1](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.5.1) - 2026-12-10
+- 📦 [**cyborgboard** v0.5.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.5.3) - 2026-12-10
+- 📦 [**clawd-claw-meter** v0.11.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.11.0) - 2026-12-10
 - 📦 [**Homebrew-Weather** v0.6.0-beta.23](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23) - 2026-12-08
-- 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
 <!-- LATEST:END -->
 
 <details>
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
-- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/3aba883027fbb2717305de87a22b49b1b058ea36) - fix: keep pl and en savage jabs the same shape in the play variant (#5) (2026-12-10)
-- 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/787f5c0360db4e57c3c7a19b4f31222efaaf198b) - Fix diagnostics killing the running daemon; fix CI build (2026-12-10)
-- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/b5691480c5e64e4ff70c5967bd89116333d79cf9) - Fix glide for Polish letters, larger dictionary, smarter autocorrect, sound pac… (2026-12-10)
+- 🔧 [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter/commit/036ee8ea46eb2b10063e2888503a8d662ed1b0b9) - Add about 130 new lines per language, with prompting, command and security tips… (2026-12-10)
+- 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/98a6a3f4526d9eaa5ea469b945635dba62f560f6) - Version 1.5.1 (2026-12-10)
+- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/63b3e507546047b2b23bbfdb0b5cd3c0c60a725e) - Add docs/CONTENT.md with theme and sound inventory and device screenshots (2026-12-10)
+- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/959643ebd3f9d993b711d33c613be7573154b036) - ci: cache Robolectric android-all jars to survive Maven Central 429 (#6) (2026-12-10)
 - 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/24bca14038b8e762cf341d6c2dcbe26dfa899383) - Tests: remove old core.test.ts, split per module (phase 1) (2026-12-09)
-- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/533d53002177352d1acff49e5566cd1f0b2bc0de) - Scalenie zmian ze zdalnego main (Dependabot, README, licencja) (2026-12-08)
 <!-- NOW:END -->
 
 </details>
@@ -94,9 +94,9 @@ What I actually build, run and keep starring:
 | [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Terminal-native weather with pixel icons and CRT glow. | Kotlin | [v0.6.0-beta.23](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23) · [APK](https://github.com/pi0trdotsys/Homebrew-Weather/releases/download/v0.6.0-beta.23/homebrew-weather-v0.6.0-beta.23.apk) | [![CI](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml) |
 | [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin | [v1.10.0](https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0) · [APK](https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk) | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml) |
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
-| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | [v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
-| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.18.0-beta/pioogle-discover-v0.18.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
+| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | [v0.11.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.11.0) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
+| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.5.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.5.3) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.5.3/CyborgBoard-0.5.3.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.19.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.19.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.19.0-beta/pioogle-discover-v0.19.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
 
 <details>
