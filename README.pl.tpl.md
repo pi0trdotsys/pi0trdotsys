@@ -86,6 +86,10 @@ Co naprawdę buduję, uruchamiam i obserwuję:
   <img width="700" src="img/infra-pl.svg" alt="Droga kodu od commita do wydania oraz własny stos za Tailscale" />
   <br />
   <img width="700" src="img/ci-health-pl.svg" alt="Kondycja CI z ostatnich 30 dni: odsetek zielonych, mediana czasu builda, czerwone repo, otwarte PR od Dependabota" />
+  <br />
+  <img width="700" src="img/dora-pl.svg" alt="Metryki dostarczania z ostatnich 90 dni: wydania na miesiąc, czas od otwarcia PR do merge, zmergowane PR, nieudane przebiegi na main" />
+  <br />
+  <img width="700" src="img/security-pl.svg" alt="Bezpieczeństwo łańcucha dostaw: repo z Dependabotem, CodeQL, akcjami przypiętymi do SHA i licencją" />
 </div>
 
 ---

@@ -28,6 +28,7 @@ import os
 import re
 import sys
 import urllib.error
+from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
@@ -43,12 +44,16 @@ LABELS = {
         "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated", "no_release": "no release", "contrib": "Open-source contributions", "activity": "Commits and releases, last 12 months", "commits": "commits", "releases": "releases",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
         "ci_title": "CI health, last 30 days", "ci_green": "green runs on main", "ci_median": "median build time", "ci_runs": "runs analysed", "ci_red": "repos red right now", "ci_dependabot": "open Dependabot PRs", "infra": "How it ships",
+        "dora_title": "Delivery, last 90 days", "dora_releases": "releases per month", "dora_pr": "median PR open to merge", "dora_prs": "PRs merged", "dora_fail": "failed runs on main (30 d)",
+        "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
         "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.", "no_release": "brak wydania", "contrib": "Wkład w cudze projekty", "activity": "Commity i wydania, ostatnie 12 miesięcy", "commits": "commitów", "releases": "wydań",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
         "ci_title": "Kondycja CI, ostatnie 30 dni", "ci_green": "zielonych przebiegów na main", "ci_median": "mediana czasu builda", "ci_runs": "przeanalizowanych przebiegów", "ci_red": "repo czerwonych teraz", "ci_dependabot": "otwartych PR od Dependabota", "infra": "Jak to jest dostarczane",
+        "dora_title": "Dostarczanie, ostatnie 90 dni", "dora_releases": "wydań na miesiąc", "dora_pr": "mediana od otwarcia PR do merge", "dora_prs": "zmergowanych PR", "dora_fail": "nieudanych przebiegów na main (30 d)",
+        "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
     },
 }
 LANG_COLORS = ["#fabd2f", "#b8bb26", "#fe8019", "#83a598", "#d3869b", "#8ec07c", "#d79921"]
@@ -69,6 +74,22 @@ class Api:
         with urllib.request.urlopen(req, timeout=30) as resp:
             self.cache[path] = json.load(resp)
         return self.cache[path]
+
+    def get_raw(self, path: str) -> str | None:
+        """File content via the contents API; None when the file does not exist (a normal answer here, so no warning)."""
+        req = urllib.request.Request(API + path, headers={"Accept": "application/vnd.github.raw", "User-Agent": "profile-readme-builder"})
+        if self.token:
+            req.add_header("Authorization", f"Bearer {self.token}")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                print(f"::warning::{path}: {exc}", file=sys.stderr)
+            return None
+        except (urllib.error.URLError, TimeoutError) as exc:
+            print(f"::warning::{path}: {exc}", file=sys.stderr)
+            return None
 
     def try_get(self, path: str, default=None):
         try:
@@ -102,6 +123,8 @@ class Data:
     contribs: list[dict] = field(default_factory=list)               # merged PRs to other people's repos
     ci_runs: dict[str, list[dict]] = field(default_factory=dict)     # repo -> finished default-branch CI runs of the last 30 days, newest first: ok, secs
     dependabot_open: int = 0                                         # open Dependabot PRs across my repos
+    pr_hours: list[float] = field(default_factory=list)              # open-to-merge time in hours of my PRs merged in the last 90 days
+    security: dict[str, dict] = field(default_factory=dict)          # repo -> dependabot, codeql, workflows, uses, pinned
 
 
 NOT_CI = re.compile(r"dependabot|release|deploy|pages|crowdin|validate|nightly|daily", re.I)
@@ -189,6 +212,64 @@ def format_duration(secs: float | None) -> str:
     return f"{int(secs // 60)}m {int(secs % 60):02d}s" if secs >= 60 else f"{int(secs)}s"
 
 
+USES = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)", re.M)
+FULL_SHA = re.compile(r"^[0-9a-f]{40}$")
+
+
+def analyze_workflows(texts: list[str]) -> dict:
+    """CodeQL present? How many remote `uses:` references are pinned to a full commit SHA?"""
+    uses = pinned = 0
+    for text in texts:
+        for ref in USES.findall(text):
+            if ref.startswith(("./", "docker://")) or "@" not in ref:
+                continue
+            uses += 1
+            pinned += bool(FULL_SHA.match(ref.rsplit("@", 1)[1]))
+    return {"codeql": any("github/codeql-action" in x for x in texts), "uses": uses, "pinned": pinned}
+
+
+def scan_security(owner: str, repo: dict, api: Api) -> dict:
+    name = repo["name"]
+    tree = api.try_get(f"/repos/{owner}/{name}/git/trees/{repo.get('default_branch', 'main')}?recursive=1", {"tree": []})
+    paths = [x["path"] for x in tree.get("tree", []) if x.get("type") == "blob"]
+    flows = [p for p in paths if p.startswith(".github/workflows/") and p.endswith((".yml", ".yaml"))]
+    texts = [api.get_raw(f"/repos/{owner}/{name}/contents/{p}") or "" for p in flows]
+    return {"dependabot": any(p in (".github/dependabot.yml", ".github/dependabot.yaml") for p in paths), "workflows": len(flows), **analyze_workflows(texts)}
+
+
+def posture(security: dict[str, dict], repos: list[dict]) -> dict:
+    n = len(security)
+    with_flows = [s for s in security.values() if s["workflows"]]
+    return {
+        "repos": n,
+        "dependabot": sum(s["dependabot"] for s in security.values()),
+        "codeql": sum(s["codeql"] for s in security.values()),
+        "pinned": sum(1 for s in with_flows if s["uses"] and s["pinned"] == s["uses"]),
+        "with_flows": len(with_flows),
+        "license": sum(1 for r in repos if r["name"] in security and r.get("license")),
+    }
+
+
+def delivery(release_dates: list[str], pr_hours: list[float], ci_runs: dict[str, list[dict]], today: date) -> dict:
+    cut = (today - timedelta(days=90)).isoformat()
+    runs = [r for rs in ci_runs.values() for r in rs]
+    hours = sorted(pr_hours)
+    return {
+        "releases_per_month": round(sum(1 for d in release_dates if d >= cut) / 3, 1),
+        "pr_median_hours": hours[len(hours) // 2] if hours else None,
+        "prs": len(hours),
+        "fail_pct": round(100 * sum(not r["ok"] for r in runs) / len(runs)) if runs else None,
+    }
+
+
+def format_hours(hours: float | None) -> str:
+    if hours is None:
+        return "-"
+    if hours < 1:
+        return f"{int(hours * 60)}m"
+    return f"{hours:.1f}h" if hours < 48 else f"{hours / 24:.1f}d"
+
+
 def collect(config: dict, api: Api, today: date | None = None) -> Data:
     owner = config["owner"]
     today = today or datetime.now(timezone.utc).date()
@@ -219,6 +300,22 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
             data.ci_runs[r["name"]] = parse_runs(runs)
     found_dep = api.try_get(f"/search/issues?q=is:pr+is:open+author:app/dependabot+user:{owner}&per_page=1", {})
     data.dependabot_open = int(found_dep.get("total_count", 0) or 0)
+    since90 = urllib.parse.quote((today - timedelta(days=90)).isoformat(), safe="")
+    for page in (1, 2, 3):  # my merged PRs of the last 90 days: closed_at is the merge time for a merged PR
+        found = api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+user:{owner}+merged:%3E%3D{since90}&per_page=100&page={page}", {"items": []})
+        for i in found.get("items", []):
+            try:
+                opened = datetime.fromisoformat(i["created_at"].replace("Z", "+00:00"))
+                merged = datetime.fromisoformat(i["closed_at"].replace("Z", "+00:00"))
+                data.pr_hours.append(max((merged - opened).total_seconds() / 3600, 0.0))
+            except (KeyError, ValueError, AttributeError):
+                pass
+        if len(found.get("items", [])) < 100:
+            break
+    listed = [r for r in repos if is_listed(r, exclude)]
+    with ThreadPoolExecutor(max_workers=8) as pool:  # about 150 small requests: parallel, or the daily run gets noticeably slower
+        for r, result in zip(listed, pool.map(lambda r: scan_security(owner, r, api), listed)):
+            data.security[r["name"]] = result
     for shot in config.get("screenshots", []):
         if api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None:
             data.images.add((shot["repo"], shot["path"]))
@@ -546,6 +643,19 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
             tiles = [(f"{m['green']}%" if m["green"] is not None else "-", lab["ci_green"], "#b8bb26"), (format_duration(m["median_secs"]), lab["ci_median"], "#fabd2f"),
                      (str(m["runs"]), lab["ci_runs"], "#ebdbb2"), (str(red), lab["ci_red"], "#b8bb26" if red == 0 else "#fb4934"), (str(m["dependabot"]), lab["ci_dependabot"], "#fe8019")]
             files[out["ci_health"]] = build_art.ci_health_svg(lab["ci_title"], tiles)
+        if out.get("dora"):
+            d = delivery(data.release_dates, data.pr_hours, data.ci_runs, today)
+            tiles = [(str(d["releases_per_month"]), lab["dora_releases"], "#b8bb26"), (format_hours(d["pr_median_hours"]), lab["dora_pr"], "#fabd2f"),
+                     (str(d["prs"]), lab["dora_prs"], "#ebdbb2"), (f"{d['fail_pct']}%" if d["fail_pct"] is not None else "-", lab["dora_fail"], "#fe8019")]
+            files[out["dora"]] = build_art.ci_health_svg(lab["dora_title"], tiles)
+        if out.get("security") and data.security:
+            s = posture(data.security, data.repos)
+            def tile(count, total, key):
+                colour = "#b8bb26" if count == total else "#fabd2f" if count else "#a89984"
+                return (f"{count}/{total}", lab[key], colour)
+            tiles = [tile(s["dependabot"], s["repos"], "sec_dependabot"), tile(s["codeql"], s["repos"], "sec_codeql"),
+                     tile(s["pinned"], s["with_flows"], "sec_pinned"), tile(s["license"], s["repos"], "sec_license")]
+            files[out["security"]] = build_art.ci_health_svg(lab["sec_title"], tiles)
         if out.get("infra"):
             spec = infra_spec(config, lang)
             if spec:

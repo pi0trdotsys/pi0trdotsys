@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="150" viewBox="0 0 700 150" role="img" aria-labelledby="t">
+<title id="t">Delivery, last 90 days</title>
+<style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
+<rect x="1" y="1" width="698" height="148" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Delivery, last 90 days</text>
+<text x="106" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">54.3</text>
+<text x="106" y="111" text-anchor="middle" font-size="12" fill="#a89984">releases per</text>
+<text x="106" y="126" text-anchor="middle" font-size="12" fill="#a89984">month</text>
+<text x="268" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">5m</text>
+<text x="268" y="111" text-anchor="middle" font-size="12" fill="#a89984">median PR open</text>
+<text x="268" y="126" text-anchor="middle" font-size="12" fill="#a89984">to merge</text>
+<text x="432" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">93</text>
+<text x="432" y="111" text-anchor="middle" font-size="12" fill="#a89984">PRs merged</text>
+<text x="594" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">16%</text>
+<text x="594" y="111" text-anchor="middle" font-size="12" fill="#a89984">failed runs on</text>
+<text x="594" y="126" text-anchor="middle" font-size="12" fill="#a89984">main (30 d)</text>
+</svg>
