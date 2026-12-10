@@ -30,12 +30,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
 
       - name: Contribution snake
-        uses: Platane/snk/svg-only@v3.5.0
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -43,7 +43,7 @@ jobs:
             dist/snake-dark.svg?palette=github-dark&color_snake=#d97757&color_dots=#21262d,#2d3a1f,#4d6b1f,#8ec07c,#b8bb26
 
       - name: Summary cards
-        uses: vn7n24fzkq/github-profile-summary-cards@v0.13.0
+        uses: vn7n24fzkq/github-profile-summary-cards@7022eb6bd48de38b092f54110a8ff8185f2ac4a1 # v0.13.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -63,7 +63,7 @@ jobs:
           ls -l dist dist/cards
 
       - name: Publish to output branch
-        uses: crazy-max/ghaction-github-pages@v5
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5
         with:
           target_branch: output
           build_dir: dist

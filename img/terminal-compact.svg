@@ -50,7 +50,7 @@
     <text x="20" y="296"><tspan class="grn b">Langs    </tspan><tspan class="fg">Kotlin, Python, TS, C</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.3s">
-    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">52 public, 25 released</tspan></text>
+    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">53 public, 26 released</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.6s">
     <text x="20" y="336"><tspan class="grn b">Latest   </tspan><tspan class="org b">pioogle-discover v0.19.0-beta</tspan></text>

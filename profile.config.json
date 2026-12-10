@@ -300,8 +300,8 @@
       {
         "title": "Profile",
         "title_pl": "Profil",
-        "sub": "rebuilt daily, links checked",
-        "sub_pl": "odświeżany codziennie, linki sprawdzane"
+        "sub": "rebuilt every 3 hours, links checked",
+        "sub_pl": "odświeżany co 3 godziny, linki sprawdzane"
       }
     ],
     "stack_head": {
