@@ -484,7 +484,7 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
         for item in (config["featured"] if config.get("cards", True) else []):
             if item["repo"].lower() in existing:
                 files[f"img/cards/{lang}/{item['repo']}.svg"] = build_art.card_svg(item["name"], pick_text(item, "text", lang), item["stack"], data.releases.get(item["repo"]), pushed.get(item["repo"]), thumbs.get(item["repo"]), lab["updated"], lab["no_release"], asset_kind(config, item, data))
-        spot = pick_spotlight(config, data, today)
+        spot = pick_spotlight(config, data, today) if config.get("spotlight", True) else None
         if spot:
             files[f"img/spotlight-{lang}.svg"] = build_art.spotlight_svg(spot["name"], pick_text(spot, "text", lang), spot["stack"], data.releases.get(spot["repo"]), pushed.get(spot["repo"]), spot_thumb, lab["updated"], lab["no_release"], asset_kind(config, spot, data))
         if out.get("activity"):
