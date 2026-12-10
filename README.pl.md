@@ -14,6 +14,7 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <a href="https://www.youtube.com/@QTechCore"><img src="https://img.shields.io/badge/YouTube-QTechCore-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="QTechCore on YouTube"/></a>
 <a href="https://steamcommunity.com/profiles/76561198808144034/"><img src="https://img.shields.io/badge/Steam-1b2838?style=for-the-badge&logo=steam&logoColor=white" alt="Steam"/></a>
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/pi0trdotsys"><img src="https://img.shields.io/ossf-scorecard/github.com/pi0trdotsys/pi0trdotsys?style=for-the-badge&label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard"/></a>
 
 <div align="center">
   <img width="860" src="img/tagline.svg" alt="Animacja z moimi rolami" />
@@ -51,11 +52,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
+- 🔧 [**ci-workflows**](https://github.com/pi0trdotsys/ci-workflows/commit/4eed6c8b24fd08b7cfc4c61b4ad138a11c4d23b5) - ci: add Dependabot for GitHub Actions (#1) (2026-12-10)
 - 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/69221a366e32c190bf4f8ad9a853999e68a7148f) - ci: pin GitHub Actions to commit SHAs (#19) (2026-12-10)
 - 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/374ebfe65bef73f7f86b5d883dd5fd9ecaaebb61) - ci: add Dependabot and CodeQL (#1) (2026-12-10)
 - 🔧 [**UART-STM32**](https://github.com/pi0trdotsys/UART-STM32/commit/67c9e52520541b209a32afc305ac79d793f93d87) - ci: pin GitHub Actions to commit SHAs (#3) (2026-12-10)
 - 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/defb5615f478e6e0c63c3e387b0d2a3c1e1c631c) - Use the shared dependabot-automerge workflow from ci-workflows (#8) (2026-12-10)
-- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/59b0c21a89797825910bb06305a48e0b06dd8f0a) - ci: release-please for automatic versions, changelog and tags (#6) (2026-12-10)
 <!-- NOW:END -->
 
 </details>

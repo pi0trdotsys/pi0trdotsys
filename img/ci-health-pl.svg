@@ -9,13 +9,13 @@
 <text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">31s</text>
 <text x="220" y="111" text-anchor="middle" font-size="12" fill="#a89984">mediana czasu</text>
 <text x="220" y="126" text-anchor="middle" font-size="12" fill="#a89984">builda</text>
-<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">507</text>
+<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">510</text>
 <text x="350" y="111" text-anchor="middle" font-size="12" fill="#a89984">przeanalizowanych</text>
 <text x="350" y="126" text-anchor="middle" font-size="12" fill="#a89984">przebiegów</text>
 <text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">0</text>
 <text x="480" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo czerwonych</text>
 <text x="480" y="126" text-anchor="middle" font-size="12" fill="#a89984">teraz</text>
-<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">81</text>
+<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">82</text>
 <text x="611" y="111" text-anchor="middle" font-size="12" fill="#a89984">otwartych PR od</text>
 <text x="611" y="126" text-anchor="middle" font-size="12" fill="#a89984">Dependabota</text>
 </svg>
