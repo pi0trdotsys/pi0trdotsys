@@ -51,11 +51,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/8930c7087a48379f4d2bd6514996ca6ee2782cd9) - fix: pi-update.sh - wymus odtworzenie kontenera (bind-mount pojedynczego pliku… (2026-12-10)
 - 🔧 [**apple-watch-3d-prints**](https://github.com/pi0trdotsys/apple-watch-3d-prints/commit/eafef9af63d67423a6e7977cb2a12ff8d18dd2ee) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
 - 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/1930eabf1d3b83d8a59c98083428606463cf1c67) - Bump version to 0.6.0 (2026-12-10)
 - 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/2386181c119d0b06022b01da12625be54a0a6eb8) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
 - 🔧 [**GLITCHLAB**](https://github.com/pi0trdotsys/GLITCHLAB/commit/348e58514c894b36a10280a270c028208e0be465) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
-- 🔧 [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget/commit/1cb096c43fa4ede398998da7822ec2da9144a774) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
 <!-- NOW:END -->
 
 </details>

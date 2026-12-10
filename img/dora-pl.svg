@@ -5,12 +5,12 @@
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Dostarczanie, ostatnie 90 dni</text>
 <text x="106" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">54.3</text>
 <text x="106" y="111" text-anchor="middle" font-size="12" fill="#a89984">wydań na miesiąc</text>
-<text x="268" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">5m</text>
+<text x="268" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">6m</text>
 <text x="268" y="111" text-anchor="middle" font-size="12" fill="#a89984">mediana od</text>
 <text x="268" y="126" text-anchor="middle" font-size="12" fill="#a89984">otwarcia PR do…</text>
-<text x="432" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">93</text>
+<text x="432" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">94</text>
 <text x="432" y="111" text-anchor="middle" font-size="12" fill="#a89984">zmergowanych PR</text>
-<text x="594" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">16%</text>
+<text x="594" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">15%</text>
 <text x="594" y="111" text-anchor="middle" font-size="12" fill="#a89984">nieudanych</text>
 <text x="594" y="126" text-anchor="middle" font-size="12" fill="#a89984">przebiegów na…</text>
 </svg>
