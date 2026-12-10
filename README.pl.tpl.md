@@ -26,18 +26,22 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
   </picture>
 </div>
 
+<!-- SHOTS:START -->
+<!-- SHOTS:END -->
+
 ### 🚀 Najnowsze wydania
 
 <!-- LATEST:START -->
 <!-- LATEST:END -->
 
-### 🔧 Ostatnio
+<details>
+<summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
 <!-- NOW:END -->
 
-<!-- SHOTS:START -->
-<!-- SHOTS:END -->
+</details>
+
 
 ---
 

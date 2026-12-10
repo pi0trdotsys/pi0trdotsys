@@ -26,18 +26,22 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
   </picture>
 </div>
 
+<!-- SHOTS:START -->
+<!-- SHOTS:END -->
+
 ### 🚀 Latest releases
 
 <!-- LATEST:START -->
 <!-- LATEST:END -->
 
-### 🔧 Recently
+<details>
+<summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
 <!-- NOW:END -->
 
-<!-- SHOTS:START -->
-<!-- SHOTS:END -->
+</details>
+
 
 ---
 
