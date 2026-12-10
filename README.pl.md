@@ -51,11 +51,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**ci-workflows**](https://github.com/pi0trdotsys/ci-workflows/commit/766baaae79104239e216a3814e7a96cc572983f5) - Add reusable workflows: dependabot-automerge, lint-workflows, links (2026-12-10)
-- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/8930c7087a48379f4d2bd6514996ca6ee2782cd9) - fix: pi-update.sh - wymus odtworzenie kontenera (bind-mount pojedynczego pliku… (2026-12-10)
-- 🔧 [**apple-watch-3d-prints**](https://github.com/pi0trdotsys/apple-watch-3d-prints/commit/eafef9af63d67423a6e7977cb2a12ff8d18dd2ee) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
-- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/1930eabf1d3b83d8a59c98083428606463cf1c67) - Bump version to 0.6.0 (2026-12-10)
-- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/2386181c119d0b06022b01da12625be54a0a6eb8) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
+- 🔧 [**UART-STM32**](https://github.com/pi0trdotsys/UART-STM32/commit/67c9e52520541b209a32afc305ac79d793f93d87) - ci: pin GitHub Actions to commit SHAs (#3) (2026-12-10)
+- 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/587c40aa9e2bb8f802c0eb8aea3aff3a95d1d05c) - ci: fix the Python syntax job on pull requests (#3) (2026-12-10)
+- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/f6c9fe97f389ca575c5538b00e28d0dc8a0ca494) - ci: fix shellcheck SC2001 in the change filter (#17) (2026-12-10)
+- 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/defb5615f478e6e0c63c3e387b0d2a3c1e1c631c) - Use the shared dependabot-automerge workflow from ci-workflows (#8) (2026-12-10)
+- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/59b0c21a89797825910bb06305a48e0b06dd8f0a) - ci: release-please for automatic versions, changelog and tags (#6) (2026-12-10)
 <!-- NOW:END -->
 
 </details>
