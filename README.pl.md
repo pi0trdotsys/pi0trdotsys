@@ -16,6 +16,10 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <a href="https://play.google.com/store/apps/developer?id=NullPointer+Studio"><img src="https://img.shields.io/badge/Google_Play-NullPointer_Studio-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio on Google Play"/></a>
 
 <div align="center">
+  <img width="860" src="img/tagline.svg" alt="Animacja z moimi rolami" />
+</div>
+
+<div align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="img/terminal-compact.svg" />
     <img width="860" src="img/terminal.svg" alt="Animacja terminala: fastfetch z pingwinem Linuksa i faktami o Piotrze, potem start Claude Code z pikselową maskotką" />
@@ -25,12 +29,22 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 ### 🚀 Najnowsze wydania
 
 <!-- LATEST:START -->
+- 📦 [**pioogle-discover** v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) - 2026-12-10
+- 📦 [**macropad-profiles** v1.0.1](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.0.1) - 2026-12-10
 - 📦 [**cyborgboard** v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) - 2026-12-10
-- 📦 [**pioogle-discover** v0.16.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.16.0-beta) - 2026-12-09
 - 📦 [**Homebrew-Weather** v0.6.0-beta.23](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23) - 2026-12-08
 - 📦 [**voidwalker** v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) - 2026-12-07
-- 📦 [**clawd-claw-meter** v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) - 2026-12-07
 <!-- LATEST:END -->
+
+### 🔧 Ostatnio
+
+<!-- NOW:START -->
+- 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/1af7b6ed714acd43ce25b533bf0fa354164c32e0) - Fix unexpected profile switching: auto-switch off by default, remember last pro… (2026-12-10)
+- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/b5691480c5e64e4ff70c5967bd89116333d79cf9) - Fix glide for Polish letters, larger dictionary, smarter autocorrect, sound pac… (2026-12-10)
+- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/24bca14038b8e762cf341d6c2dcbe26dfa899383) - Tests: remove old core.test.ts, split per module (phase 1) (2026-12-09)
+- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/533d53002177352d1acff49e5566cd1f0b2bc0de) - Scalenie zmian ze zdalnego main (Dependabot, README, licencja) (2026-12-08)
+- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/0a901e612c200a22d1a9ef212c441ef1cbda471e) - ci: instaluj pyyaml, zeby testy compose nie byly pomijane (2026-12-08)
+<!-- NOW:END -->
 
 <!-- SHOTS:START -->
 <div align="center">
@@ -64,6 +78,31 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 
 ## 🚀 Wyróżnione projekty
 
+### ⭐ Projekt tygodnia
+
+<!-- SPOTLIGHT:START -->
+<table>
+<tr><td width="240" align="center" valign="middle"><a href="https://github.com/pi0trdotsys/cyborgboard"><img src="https://raw.githubusercontent.com/pi0trdotsys/cyborgboard/main/docs/images/keyboard.png" height="320" alt="cyborgboard" /></a></td><td valign="middle"><h3>cyborgboard</h3><p>Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania.</p><p><sub>Kotlin</sub></p><p><a href="https://github.com/pi0trdotsys/cyborgboard">GitHub</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a></p></td></tr>
+</table>
+<!-- SPOTLIGHT:END -->
+
+### Wszystkie wyróżnione projekty
+
+<!-- CARDS:START -->
+<table>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Piterfy-Android"><img src="img/cards/pl/Piterfy-Android.svg" width="400" alt="Piterfy" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.48">v4.29.0-piterfy.48</a> · <a href="https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.48/app-degoogled-release.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/PiterDrop"><img src="img/cards/pl/PiterDrop.svg" width="400" alt="PiterDrop" /></a><br /><sub><a href="https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/iBetaBot"><img src="img/cards/pl/iBetaBot.svg" width="400" alt="iBetaBot" /></a><br /><sub><a href="https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml"><img src="https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img src="img/cards/pl/Hydration-Buddy.svg" width="400" alt="Hydration-Buddy" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.0">v1.17.0</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.0/kropi-hydration-v1.17.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget"><img src="img/cards/pl/Glow-Habit-Widget.svg" width="400" alt="Glow-Habit-Widget" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0">v2.24.0</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio"><img src="img/cards/pl/Retro-Stamp-Studio.svg" width="400" alt="Retro-Stamp-Studio" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0">v1.2.0</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Intercity-Sniffer"><img src="img/cards/pl/Intercity-Sniffer.svg" width="400" alt="Intercity-Sniffer" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml"><img src="https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img src="img/cards/pl/Homebrew-Weather.svg" width="400" alt="Homebrew-Weather" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23">v0.6.0-beta.23</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather/releases/download/v0.6.0-beta.23/homebrew-weather-v0.6.0-beta.23.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/Chrapak"><img src="img/cards/pl/Chrapak.svg" width="400" alt="Chrapak" /></a><br /><sub><a href="https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0">v1.10.0</a> · <a href="https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml"><img src="https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/voidwalker"><img src="img/cards/pl/voidwalker.svg" width="400" alt="voidwalker" /></a><br /><sub><a href="https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0">v1.1.0</a> · <a href="https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip">ZIP</a> · <a href="https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/clawd-claw-meter"><img src="img/cards/pl/clawd-claw-meter.svg" width="400" alt="clawd-claw-meter" /></a><br /><sub><a href="https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0">v0.8.0</a> · <a href="https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/cards/pl/cyborgboard.svg" width="400" alt="cyborgboard" /></a><br /><sub><a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml"><img src="https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td></tr>
+<tr><td align="center" valign="top"><a href="https://github.com/pi0trdotsys/pioogle-discover"><img src="img/cards/pl/pioogle-discover.svg" width="400" alt="pioogle-discover" /></a><br /><sub><a href="https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta">v0.18.0-beta</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.18.0-beta/pioogle-discover-v0.18.0-beta.apk">APK</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml"><img src="https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" height="16" /></a></sub></td><td></td></tr>
+</table>
+<!-- CARDS:END -->
+
+<details>
+<summary>Widok tabeli z odznakami CI</summary>
+
 <!-- FEATURED:START -->
 | Projekt | Co to jest | Stos | Wersja | CI |
 | :-- | :-- | :-- | :-- | :-- |
@@ -79,8 +118,10 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
 | [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia. | JavaScript | [v0.8.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.8.0) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
 | [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania. | Kotlin | [v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.16.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.16.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.16.0-beta/pioogle-discover-0.16.0-beta-debug.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.18.0-beta/pioogle-discover-v0.18.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
+
+</details>
 
 <details>
 <summary>Więcej: widgety, trackery, embedded i eksperymenty</summary>
@@ -93,9 +134,14 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 - **Skrypty i konwertery** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Aplikacje i gry** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
 - **Inne** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
+- **Nowe i bez kategorii** - [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles)
 <!-- MORE:END -->
 
 </details>
+
+<!-- CONTRIB:START -->
+
+<!-- CONTRIB:END -->
 
 ---
 
@@ -139,6 +185,8 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 
 <div align="center">
   <img width="700" src="img/stats-pl.svg" alt="Języki wg wielkości kodu i liczniki konta" />
+  <br />
+  <img width="700" src="img/activity-pl.svg" alt="Commity i wydania, ostatnie 12 miesięcy" />
   <br />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/3-stats.svg" alt="GitHub stats" />
   <img width="340" src="https://raw.githubusercontent.com/pi0trdotsys/pi0trdotsys/output/cards/4-productive-time.svg" alt="Productive time" />

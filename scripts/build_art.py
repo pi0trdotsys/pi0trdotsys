@@ -1,0 +1,231 @@
+"""Generated artwork for the profile: project cards, live terminal, typing tagline, activity chart.
+
+Everything is plain SVG text built from account data (see build_readme.py). Pillow is optional and
+only used to embed small screenshot thumbnails in the cards; without it cards get a placeholder banner.
+"""
+
+from __future__ import annotations
+
+import base64
+import io
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+FONT = '"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif'
+MONO = '"Fira Code", "DejaVu Sans Mono", "Cascadia Mono", Consolas, Menlo, monospace'
+BG, EDGE, TEXT, DIM, ORANGE, GREEN, YELLOW = "#282828", "#3c3836", "#ebdbb2", "#a89984", "#fe8019", "#b8bb26", "#fabd2f"
+
+CARD_W, CARD_H, BANNER_H = 400, 256, 100
+PORTRAIT_BOX = (120, 216)  # thumbnail box of a portrait card (right side)
+
+
+def q(text: str) -> str:
+    return escape(text, {'"': "&quot;"})
+
+
+def wrap(text: str, width: int, max_lines: int) -> list[str]:
+    """Greedy word wrap; the last line ends with an ellipsis when the text does not fit."""
+    lines: list[str] = []
+    current = ""
+    for word in text.split():
+        if current and len(current) + 1 + len(word) > width:
+            lines.append(current)
+            current = word
+        else:
+            current = f"{current} {word}".strip()
+    if current:
+        lines.append(current)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1][: max(0, width - 1)].rstrip(" ,.;:-") + "…"
+    return lines
+
+
+def relative_days(iso: str, today: date) -> str:
+    days = (today - datetime.fromisoformat(iso.replace("Z", "+00:00")).date()).days
+    return "today" if days <= 0 else "yesterday" if days == 1 else f"{days} days ago"
+
+
+# ── thumbnails (Pillow optional) ────────────────────────────────────────────
+def thumbnail(raw: bytes, mode_hint: str | None = None) -> tuple[str, str] | None:
+    """(data URI, 'portrait' | 'wide') for a screenshot, or None when Pillow is missing or the bytes are not an image."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    try:
+        img = Image.open(io.BytesIO(raw)).convert("RGB")
+    except Exception:  # noqa: BLE001 - any decoder error means "no thumbnail"
+        return None
+    kind = "portrait" if img.width / img.height < 0.9 else "wide"
+    w, h = (PORTRAIT_BOX if kind == "portrait" else (CARD_W, BANNER_H))
+    w, h = w * 2, h * 2  # 2x for sharp rendering
+    scale = max(w / img.width, h / img.height)
+    resized = img.resize((max(w, round(img.width * scale)), max(h, round(img.height * scale))), Image.LANCZOS)
+    left = (resized.width - w) // 2
+    top = 0 if kind == "portrait" else (resized.height - h) // 2
+    buf = io.BytesIO()
+    resized.crop((left, top, left + w, top + h)).save(buf, "JPEG", quality=82, optimize=True)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii"), kind
+
+
+def fetch_bytes(url: str) -> bytes | None:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "profile-readme-builder"}), timeout=30) as resp:
+            return resp.read()
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        print(f"::warning::{url}: {exc}", file=sys.stderr)
+        return None
+
+
+# ── project card ────────────────────────────────────────────────────────────
+def plain(text: str) -> str:
+    """Card text is plain: drop markdown emphasis and turn [label](url) into label."""
+    return re.sub(r"\*+", "", re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text))
+
+
+def card_svg(name: str, text: str, stack: str, release: dict | None, pushed: str | None, thumb: tuple[str, str] | None, updated_label: str, no_release_label: str) -> str:
+    portrait = bool(thumb and thumb[1] == "portrait")
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" role="img" aria-label="{q(name)}">',
+           f'<title>{q(name)}</title>',
+           f'<style>text{{font-family:{FONT}}}</style>',
+           '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#32302f"/><stop offset="1" stop-color="#1d2021"/></linearGradient>',
+           f'<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BG}" stop-opacity="0"/><stop offset="1" stop-color="{BG}"/></linearGradient>',
+           f'<clipPath id="card"><rect width="{CARD_W}" height="{CARD_H}" rx="14"/></clipPath>',
+           f'<clipPath id="ph"><rect x="{CARD_W - 12 - PORTRAIT_BOX[0]}" y="12" width="{PORTRAIT_BOX[0]}" height="{PORTRAIT_BOX[1]}" rx="12"/></clipPath></defs>',
+           f'<g clip-path="url(#card)"><rect width="{CARD_W}" height="{CARD_H}" fill="{BG}"/>']
+    if portrait:
+        x = CARD_W - 12 - PORTRAIT_BOX[0]
+        out.append(f'<image href="{thumb[0]}" x="{x}" y="12" width="{PORTRAIT_BOX[0]}" height="{PORTRAIT_BOX[1]}" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/>')
+        out.append(f'<rect x="{x}" y="12" width="{PORTRAIT_BOX[0]}" height="{PORTRAIT_BOX[1]}" rx="12" fill="none" stroke="{EDGE}" stroke-width="2"/>')
+        top, text_w, desc_w, desc_lines = 0, 248, 40, 5
+    else:
+        if thumb:
+            out.append(f'<image href="{thumb[0]}" width="{CARD_W}" height="{BANNER_H}" preserveAspectRatio="xMidYMid slice"/>')
+            out.append(f'<rect y="{BANNER_H - 28}" width="{CARD_W}" height="28" fill="url(#fade)"/>')
+        else:  # placeholder banner: gradient, diagonal lines and a big monogram
+            out.append(f'<rect width="{CARD_W}" height="{BANNER_H}" fill="url(#g)"/>')
+            out.append(f'<g stroke="{ORANGE}" stroke-opacity=".10" stroke-width="2">' + "".join(f'<path d="M{i} {BANNER_H}L{i + BANNER_H} 0"/>' for i in range(-BANNER_H, CARD_W, 22)) + "</g>")
+            out.append(f'<text x="{CARD_W // 2}" y="{BANNER_H // 2 + 26}" text-anchor="middle" font-size="76" font-weight="800" fill="{ORANGE}" fill-opacity=".85">{q(name[:1].upper())}</text>')
+        top, text_w, desc_w, desc_lines = BANNER_H + 6, 360, 60, 2
+    y = top + 36
+    out.append(f'<text x="20" y="{y}" font-size="19" font-weight="700" fill="{ORANGE}">{q(name[:30])}</text>')
+    out.append(f'<text x="20" y="{y + 20}" font-size="11" fill="{GREEN}">{q(stack[:48])}</text>')
+    for i, line in enumerate(wrap(plain(text), desc_w, desc_lines)):
+        out.append(f'<text x="20" y="{y + 44 + i * 17}" font-size="12" fill="{TEXT}">{q(line)}</text>')
+    fy = CARD_H - 16
+    when = f"{updated_label} {(pushed or (release or {}).get('published') or '')[:10]}".strip()
+    if release:
+        tag = release["tag"][:18]
+        pw = 8 * len(tag) * 0.78 + 18
+        out.append(f'<rect x="20" y="{fy - 14}" width="{pw:.0f}" height="20" rx="10" fill="{EDGE}"/><text x="{20 + pw / 2:.0f}" y="{fy}" text-anchor="middle" font-size="11" font-weight="600" fill="{YELLOW}">{q(tag)}</text>')
+        out.append(f'<text x="{20 + pw + 10:.0f}" y="{fy}" font-size="11" fill="{DIM}">{q(when)}</text>')
+    else:
+        out.append(f'<text x="20" y="{fy}" font-size="11" fill="{DIM}">{q(no_release_label + " · " + when if pushed else no_release_label)}</text>')
+    out.append(f'</g><rect x="1" y="1" width="{CARD_W - 2}" height="{CARD_H - 2}" rx="13" fill="none" stroke="{EDGE}" stroke-width="2"/></svg>')
+    return "\n".join(out) + "\n"
+
+
+# ── live terminal ───────────────────────────────────────────────────────────
+def terminal_facts(kind: str, repos: int, released: int, latest: str, last_push: str) -> str:
+    """The animated fact rows for the fastfetch window; 'wide' is the 860 px terminal, 'compact' the phone one."""
+    wide = kind == "wide"
+    x, y0, pad, limit = (230, 138, 10, 46) if wide else (20, 236, 9, 32)
+    rows = [
+        ("OS", "Linux, Debian-flavoured, TTY first" if wide else "Linux, Debian-flavoured", "fg"),
+        ("Host", "Raspberry Pi 4, Lenovo Yoga 11e, ThinkPad" if wide else "Raspberry Pi 4, ThinkPad", "fg"),
+        ("Uptime", f"last push {last_push}", "fg"),
+        ("Langs", "Kotlin, Python, TypeScript, C, VHDL" if wide else "Kotlin, Python, TS, C", "fg"),
+        ("Repos", f"{repos} public, {released} with releases" if wide else f"{repos} public, {released} released", "fg"),
+        ("Latest", latest, "org b"),
+        ("Pair", "Claude Code", "org b"),
+    ]
+    out = []
+    for i, (label, value, cls) in enumerate(rows):
+        out.append(f'  <g class="fd" style="animation-delay:{2.1 + i * 0.3:.1f}s">\n    <text x="{x}" y="{y0 + i * 20}"><tspan class="grn b">{q(label.ljust(pad))}</tspan><tspan class="{cls}">{q(value[:limit])}</tspan></text>\n  </g>')
+    return "\n".join(out)
+
+
+def fill_terminal(template: str, kind: str, **facts) -> str:
+    if "<!--FACTS-->" not in template:
+        raise ValueError("terminal template has no <!--FACTS--> marker")
+    return template.replace("<!--FACTS-->", terminal_facts(kind, **facts))
+
+
+# ── typing tagline ──────────────────────────────────────────────────────────
+def tagline_svg(roles: list[str], slot: float = 3.4, width: int = 860, height: int = 44) -> str:
+    """Typewriter that cycles through roles; pure CSS, so it also works inside an <img>."""
+    n, total, cw = len(roles), slot * len(roles), 12.0
+    css, groups = [], []
+    for i, role in enumerate(roles):
+        s, typed, shown = i / n * 100, 0.32 / n * 100, 0.94 / n * 100  # percent: start, typing length, end of visibility
+        full = (len(role) + 2) * cw
+        x0 = (width - full) / 2
+        css.append(f"@keyframes v{i}{{0%,{s:.3f}%{{opacity:0}}{s + 0.01:.3f}%,{s + shown:.3f}%{{opacity:1}}{s + shown + 0.01:.3f}%,100%{{opacity:0}}}}")
+        css.append(f"@keyframes w{i}{{0%,{s:.3f}%{{transform:scaleX(0)}}{s + typed:.3f}%,100%{{transform:scaleX(1)}}}}")
+        css.append(f"@keyframes k{i}{{0%,{s:.3f}%{{transform:translateX(0)}}{s + typed:.3f}%,100%{{transform:translateX({len(role) * cw:.0f}px)}}}}")
+        steps = f"steps({max(1, len(role))})"
+        groups.append(
+            f'<clipPath id="c{i}"><rect class="w" style="animation:w{i} {total:.1f}s {steps} infinite" x="{x0 + 2 * cw:.1f}" y="6" width="{len(role) * cw:.1f}" height="30"/></clipPath>'
+            f'<g class="r{" r0" if i == 0 else ""}" style="animation:v{i} {total:.1f}s linear infinite"><text x="{x0:.1f}" y="29" class="p">&gt;</text>'
+            f'<text x="{x0 + 2 * cw:.1f}" y="29" class="t" clip-path="url(#c{i})">{q(role)}</text>'
+            f'<rect class="k" style="animation:k{i} {total:.1f}s {steps} infinite" x="{x0 + 2 * cw:.1f}" y="10" width="9" height="22" fill="{TEXT}" opacity=".85"/></g>')
+    style = (f'text{{font-family:{MONO};font-size:20px;white-space:pre}}.p{{fill:{ORANGE};font-weight:700}}.t{{fill:{TEXT}}}.r{{opacity:0}}' + "".join(css)
+             + "@media (prefers-reduced-motion: reduce){.r,.w,.k{animation:none!important}.r{opacity:0}.r0{opacity:1}.w{transform:none}.k{display:none}}")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-label="{q(", ".join(roles))}">\n'
+            f'<title>{q(", ".join(roles))}</title>\n<style>{style}</style>\n' + "\n".join(groups) + "\n</svg>\n")
+
+
+# ── activity chart ──────────────────────────────────────────────────────────
+def weekly_counts(dates: list[str], today: date, weeks: int = 52) -> list[int]:
+    """Number of ISO dates per week for the last `weeks` weeks, oldest first; the last bucket ends today."""
+    counts = [0] * weeks
+    for d in dates:
+        age = (today - date.fromisoformat(d[:10])).days
+        if 0 <= age < weeks * 7:
+            counts[weeks - 1 - age // 7] += 1
+    return counts
+
+
+def activity_svg(commit_dates: list[str], release_dates: list[str], today: date, title: str, commits_label: str, releases_label: str) -> str:
+    weeks = 52
+    commits, releases = weekly_counts(commit_dates, today, weeks), weekly_counts(release_dates, today, weeks)
+    peak = max(commits) ** 0.5 or 1  # square-root scale: one huge week must not flatten the rest
+    bw, gap, x0, base, top = 10.0, 2.5, 24.0, 118.0, 46.0
+    out = ['<svg xmlns="http://www.w3.org/2000/svg" width="700" height="170" viewBox="0 0 700 170" role="img" aria-labelledby="t">',
+           f'<title id="t">{q(title)}</title>', f'<style>text{{font-family:{FONT}}}</style>',
+           f'<rect x="1" y="1" width="698" height="168" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+           f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>',
+           f'<text x="676" y="30" text-anchor="end" font-size="12" fill="{DIM}"><tspan fill="{ORANGE}" font-weight="700">{sum(commits)}</tspan> {q(commits_label)}   <tspan fill="{GREEN}" font-weight="700">{sum(releases)}</tspan> {q(releases_label)}</text>']
+    for i, c in enumerate(commits):
+        h = (base - top) * (c ** 0.5) / peak
+        x = x0 + i * (bw + gap)
+        out.append(f'<rect x="{x:.1f}" y="{base - max(h, 2):.1f}" width="{bw}" height="{max(h, 2):.1f}" rx="2" fill="{ORANGE}" fill-opacity="{0.3 + 0.7 * (c ** 0.5) / peak:.2f}"/>')
+        if releases[i]:
+            out.append(f'<circle cx="{x + bw / 2:.1f}" cy="{base - max(h, 2) - 7:.1f}" r="3.5" fill="{GREEN}"/>')
+    last_month = None
+    for i in range(weeks):
+        d = today - timedelta(days=(weeks - 1 - i) * 7)
+        if d.month != last_month and d.day <= 7:
+            out.append(f'<text x="{x0 + i * (bw + gap):.1f}" y="140" font-size="11" fill="{DIM}">{d.strftime("%b")}</text>')
+        last_month = d.month
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def write_if_changed(path: Path, content: str) -> bool:
+    data = content.encode("utf-8")
+    if path.exists() and path.read_bytes() == data:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(data)
+    return True
+
+
+def strip_ids(svg: str) -> str:  # helper for tests: compare structure without the embedded image data
+    return re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", "data:", svg)

@@ -13,6 +13,7 @@ on:
     paths:
       - README.tpl.md
       - README.pl.tpl.md
+      - img/*.tpl.svg
       - profile.config.json
       - scripts/**
       - tests/**
@@ -22,6 +23,7 @@ on:
     paths:
       - README.tpl.md
       - README.pl.tpl.md
+      - img/*.tpl.svg
       - profile.config.json
       - scripts/**
       - tests/**
@@ -65,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md README.pl.md img/stats.svg img/stats-pl.svg img/screens.png img/screens-light.png
+          git add README.md README.pl.md img
           if git diff --cached --quiet; then
             echo "README.md is up to date"
           else

@@ -4,35 +4,35 @@
 <rect x="1" y="1" width="698" height="198" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="34" font-size="16" font-weight="600" fill="#fabd2f">Języki wg wielkości kodu</text>
 <clipPath id="bar"><rect x="24" y="48" width="652" height="14" rx="4"/></clipPath><g clip-path="url(#bar)">
-<rect x="24.0" y="48" width="279.3" height="14" fill="#fabd2f"/>
-<rect x="303.3" y="48" width="128.7" height="14" fill="#b8bb26"/>
-<rect x="432.0" y="48" width="101.8" height="14" fill="#fe8019"/>
-<rect x="533.8" y="48" width="50.0" height="14" fill="#83a598"/>
-<rect x="583.7" y="48" width="39.7" height="14" fill="#d3869b"/>
-<rect x="623.5" y="48" width="33.2" height="14" fill="#8ec07c"/>
-<rect x="656.7" y="48" width="19.3" height="14" fill="#928374"/>
+<rect x="24.0" y="48" width="278.6" height="14" fill="#fabd2f"/>
+<rect x="302.6" y="48" width="129.1" height="14" fill="#b8bb26"/>
+<rect x="431.7" y="48" width="101.7" height="14" fill="#fe8019"/>
+<rect x="533.3" y="48" width="49.8" height="14" fill="#83a598"/>
+<rect x="583.2" y="48" width="39.6" height="14" fill="#d3869b"/>
+<rect x="622.8" y="48" width="33.1" height="14" fill="#8ec07c"/>
+<rect x="655.9" y="48" width="20.1" height="14" fill="#928374"/>
 </g>
 <rect x="24" y="81" width="10" height="10" rx="2" fill="#fabd2f"/>
-<text x="40" y="90" font-size="12" fill="#ebdbb2">C 42.8%</text>
+<text x="40" y="90" font-size="12" fill="#ebdbb2">C 42.7%</text>
 <rect x="189" y="81" width="10" height="10" rx="2" fill="#b8bb26"/>
-<text x="205" y="90" font-size="12" fill="#ebdbb2">Kotlin 19.7%</text>
+<text x="205" y="90" font-size="12" fill="#ebdbb2">Kotlin 19.8%</text>
 <rect x="354" y="81" width="10" height="10" rx="2" fill="#fe8019"/>
 <text x="370" y="90" font-size="12" fill="#ebdbb2">TypeScript 15.6%</text>
 <rect x="519" y="81" width="10" height="10" rx="2" fill="#83a598"/>
-<text x="535" y="90" font-size="12" fill="#ebdbb2">Java 7.7%</text>
+<text x="535" y="90" font-size="12" fill="#ebdbb2">Java 7.6%</text>
 <rect x="24" y="103" width="10" height="10" rx="2" fill="#d3869b"/>
 <text x="40" y="112" font-size="12" fill="#ebdbb2">Python 6.1%</text>
 <rect x="189" y="103" width="10" height="10" rx="2" fill="#8ec07c"/>
 <text x="205" y="112" font-size="12" fill="#ebdbb2">JavaScript 5.1%</text>
 <rect x="354" y="103" width="10" height="10" rx="2" fill="#928374"/>
-<text x="370" y="112" font-size="12" fill="#ebdbb2">Inne 3.0%</text>
+<text x="370" y="112" font-size="12" fill="#ebdbb2">Inne 3.1%</text>
 <line x1="24" y1="140" x2="676" y2="140" stroke="#3c3836"/>
-<text x="24" y="170" font-size="24" font-weight="700" fill="#fe8019">51</text>
+<text x="24" y="170" font-size="24" font-weight="700" fill="#fe8019">52</text>
 <text x="24" y="188" font-size="11" fill="#a89984">publicznych repo</text>
 <text x="189" y="170" font-size="24" font-weight="700" fill="#fe8019">51</text>
 <text x="189" y="188" font-size="11" fill="#a89984">z CI</text>
-<text x="354" y="170" font-size="24" font-weight="700" fill="#fe8019">24</text>
+<text x="354" y="170" font-size="24" font-weight="700" fill="#fe8019">25</text>
 <text x="354" y="188" font-size="11" fill="#a89984">z wydaniami</text>
-<text x="519" y="170" font-size="24" font-weight="700" fill="#fe8019">48</text>
+<text x="519" y="170" font-size="24" font-weight="700" fill="#fe8019">49</text>
 <text x="519" y="188" font-size="11" fill="#a89984">z licencją</text>
 </svg>

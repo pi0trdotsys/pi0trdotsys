@@ -23,7 +23,8 @@
       "name": "PiterDrop",
       "text": "AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA.",
       "stack": "JavaScript · PWA",
-      "text_pl": "Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA."
+      "text_pl": "Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA.",
+      "image": "docs/screenshots/mobile-en-inbox.png"
     },
     {
       "repo": "iBetaBot",
@@ -37,21 +38,24 @@
       "name": "Hydration-Buddy",
       "text": "*Kropi* - offline Android water tracker with a plan.",
       "stack": "Kotlin",
-      "text_pl": "*Kropi* - offline'owy tracker wody na Androida z planem."
+      "text_pl": "*Kropi* - offline'owy tracker wody na Androida z planem.",
+      "image": "docs/screenshots/app-today.png"
     },
     {
       "repo": "Glow-Habit-Widget",
       "name": "Glow-Habit-Widget",
       "text": "*Szpila* - offline habit tracker with a mean cat, streaks, widgets.",
       "stack": "TypeScript · Capacitor",
-      "text_pl": "*Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami."
+      "text_pl": "*Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami.",
+      "image": "docs/screenshots/en/today.png"
     },
     {
       "repo": "Retro-Stamp-Studio",
       "name": "Retro-Stamp-Studio",
       "text": "Burn retro film / VHS / digicam timestamps onto photos. Web app + Android APK.",
       "stack": "TypeScript · Capacitor",
-      "text_pl": "Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida."
+      "text_pl": "Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida.",
+      "image": "docs/screenshots/interface.png"
     },
     {
       "repo": "Intercity-Sniffer",
@@ -65,42 +69,48 @@
       "name": "Homebrew-Weather",
       "text": "Terminal-native weather with pixel icons and CRT glow.",
       "stack": "Kotlin",
-      "text_pl": "Pogoda w terminalu z pikselowymi ikonami i poświatą CRT."
+      "text_pl": "Pogoda w terminalu z pikselowymi ikonami i poświatą CRT.",
+      "image": "docs/img/app.png"
     },
     {
       "repo": "Chrapak",
       "name": "Chrapak",
       "text": "Snore recorder & sleep analysis app.",
       "stack": "Kotlin",
-      "text_pl": "Rejestrator chrapania i analiza snu."
+      "text_pl": "Rejestrator chrapania i analiza snu.",
+      "image": "docs/screens/raport.png"
     },
     {
       "repo": "voidwalker",
       "name": "voidwalker",
       "text": "Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings.",
       "stack": "JavaScript",
-      "text_pl": "Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona."
+      "text_pl": "Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona.",
+      "image": "store/screenshots/1-polnoc-1280x800.png"
     },
     {
       "repo": "clawd-claw-meter",
       "name": "clawd-claw-meter",
       "text": "Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage.",
       "stack": "JavaScript",
-      "text_pl": "Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia."
+      "text_pl": "Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia.",
+      "image": "assets/themes.png"
     },
     {
       "repo": "cyborgboard",
       "name": "cyborgboard",
       "text": "Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds.",
       "stack": "Kotlin",
-      "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania."
+      "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania.",
+      "image": "docs/images/keyboard.png"
     },
     {
       "repo": "pioogle-discover",
       "name": "pioogle-discover",
       "text": "A better take on the Google Discover feed.",
       "stack": "TypeScript",
-      "text_pl": "Lepsza wersja kanału Google Discover."
+      "text_pl": "Lepsza wersja kanału Google Discover.",
+      "image": "docs/screenshots/en/03-feed.png"
     }
   ],
   "groups": [
@@ -229,14 +239,22 @@
       "lang": "en",
       "template": "README.tpl.md",
       "target": "README.md",
-      "stats": "img/stats.svg"
+      "stats": "img/stats.svg",
+      "activity": "img/activity.svg"
     },
     {
       "lang": "pl",
       "template": "README.pl.tpl.md",
       "target": "README.pl.md",
-      "stats": "img/stats-pl.svg"
+      "stats": "img/stats-pl.svg",
+      "activity": "img/activity-pl.svg"
     }
   ],
-  "screenshot_width": 860
+  "screenshot_width": 860,
+  "roles": [
+    "Kotlin dev",
+    "Linux tinkerer",
+    "Claude pair-programmer",
+    "Raspberry Pi hacker"
+  ]
 }

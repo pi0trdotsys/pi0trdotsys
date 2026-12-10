@@ -4,10 +4,14 @@
 Generated blocks inside a template (the markers stay in the output):
   <!-- LATEST:START -->   ... <!-- LATEST:END -->     the newest releases across the account
   <!-- SHOTS:START -->    ... <!-- SHOTS:END -->      a strip of app screenshots taken from the repos
+  <!-- CARDS:START -->    ... <!-- CARDS:END -->      project cards (SVG per project) with release, download and CI links
+  <!-- SPOTLIGHT:START --> ... <!-- SPOTLIGHT:END -->  project of the week, rotating by ISO week
+  <!-- NOW:START -->      ... <!-- NOW:END -->        the newest commit of the five most recently worked-on repos
+  <!-- CONTRIB:START -->  ... <!-- CONTRIB:END -->    merged pull requests to other people's repos (empty when none)
   <!-- FEATURED:START --> ... <!-- FEATURED:END -->   featured table: latest release, download, CI badge
   <!-- MORE:START -->     ... <!-- MORE:END -->       every other active repo, grouped
 
-It also writes the stats card (img/stats*.svg): languages by code size and a few account counters.
+It also writes the stats card (img/stats*.svg), the activity chart, the project cards, the live terminal and the\ntyping tagline (see build_art.py).
 
 Featured texts, groups and screenshots live in profile.config.json. A repo that is neither featured,
 grouped nor excluded lands in the "uncategorised" group, so a new repo appears without a manual edit.
@@ -26,6 +30,7 @@ import sys
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -34,12 +39,12 @@ API = "https://api.github.com"
 LABELS = {
     "en": {
         "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI",
-        "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated",
+        "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated", "no_release": "no release", "contrib": "Open-source contributions", "activity": "Commits and releases, last 12 months", "commits": "commits", "releases": "releases",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
-        "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.",
+        "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.", "no_release": "brak wydania", "contrib": "Wkład w cudze projekty", "activity": "Commity i wydania, ostatnie 12 miesięcy", "commits": "commitów", "releases": "wydań",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
     },
 }
@@ -88,6 +93,10 @@ class Data:
     releases: dict[str, dict | None] = field(default_factory=dict)   # repo -> latest release summary
     languages: dict[str, dict[str, int]] = field(default_factory=dict)
     images: set[tuple[str, str]] = field(default_factory=set)        # (repo, path) that exist
+    commits: list[dict] = field(default_factory=list)                # my commits in the last year: date, repo, sha, msg
+    release_dates: list[str] = field(default_factory=list)           # publish dates of all releases in the last year
+    thumbs: dict[str, str] = field(default_factory=dict)             # repo -> fresh thumbnail path (config featured[].image)
+    contribs: list[dict] = field(default_factory=list)               # merged PRs to other people's repos
 
 
 NOT_CI = re.compile(r"dependabot|release|deploy|pages|crowdin|validate|nightly|daily", re.I)
@@ -134,8 +143,19 @@ def pick_asset(assets: list[dict], pattern: str | None = None) -> dict | None:
     return next((a for a in assets if a["name"].lower().endswith(".zip")), None)
 
 
-def collect(config: dict, api: Api) -> Data:
+def parse_day(value: str) -> date:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+
+
+def is_stale_image(image_date: str, app_date: str, limit: int = 60) -> bool:
+    """True when the app moved on more than `limit` days after the image was committed."""
+    return (parse_day(app_date) - parse_day(image_date)).days > limit
+
+
+def collect(config: dict, api: Api, today: date | None = None) -> Data:
     owner = config["owner"]
+    today = today or datetime.now(timezone.utc).date()
+    since = (today - timedelta(days=365)).isoformat() + "T00:00:00Z"
     repos = fetch_repos(owner, api)
     exclude = excluded(config)
     data = Data(repos=repos)
@@ -145,11 +165,33 @@ def collect(config: dict, api: Api) -> Data:
         name = r["name"]
         wf = api.try_get(f"/repos/{owner}/{name}/actions/workflows", {"workflows": []})
         data.workflows[name] = pick_ci_workflow(wf.get("workflows", []))
-        data.releases[name] = summarize_release(api.try_get(f"/repos/{owner}/{name}/releases?per_page=5", []))
+        rels = api.try_get(f"/repos/{owner}/{name}/releases?per_page=30", [])
+        data.releases[name] = summarize_release(rels)
+        data.release_dates += [(x.get("published_at") or "")[:10] for x in rels if not x.get("draft") and (x.get("published_at") or "") >= since]
         data.languages[name] = api.try_get(f"/repos/{owner}/{name}/languages", {})
+        for page in (1, 2, 3):  # my commits in the last year: feeds the activity chart and the "now" list
+            batch = api.try_get(f"/repos/{owner}/{name}/commits?author={owner}&since={since}&per_page=100&page={page}", [])
+            data.commits += [{"date": c["commit"]["author"]["date"], "repo": name, "sha": c["sha"], "msg": c["commit"]["message"].split("\n")[0]} for c in batch]
+            if len(batch) < 100:
+                break
     for shot in config.get("screenshots", []):
         if api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None:
             data.images.add((shot["repo"], shot["path"]))
+    for item in config["featured"]:  # card thumbnails: only images that are not far older than the app
+        if not item.get("image"):
+            continue
+        hist = api.try_get(f"/repos/{owner}/{item['repo']}/commits?path={item['image']}&per_page=1", [])
+        if not hist:
+            print(f"::warning::thumbnail {item['repo']}/{item['image']} not found; card gets a placeholder", file=sys.stderr)
+            continue
+        rel = data.releases.get(item["repo"])
+        app = rel["published"] if rel else next((r.get("pushed_at") for r in repos if r["name"] == item["repo"]), None)
+        if app and is_stale_image(hist[0]["commit"]["committer"]["date"], app):
+            print(f"::warning::thumbnail {item['repo']}/{item['image']} is older than the app; card gets a placeholder", file=sys.stderr)
+            continue
+        data.thumbs[item["repo"]] = item["image"]
+    found = api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
+    data.contribs = [{"repo": i["repository_url"].rsplit("/repos/", 1)[-1], "title": i["title"], "url": i["html_url"], "date": (i.get("closed_at") or "")[:10]} for i in found.get("items", [])]
     return data
 
 
@@ -263,6 +305,92 @@ def render_shots(config: dict, data: Data, lang: str = "en") -> str:
             f'    <img width="{width}" src="img/screens-light.png" alt="{alt}" />\n  </picture>\n  <br />\n  <sub>{links}</sub>\n</div>')
 
 
+def _md_text(text: str, limit: int = 80) -> str:
+    text = " ".join(text.split())
+    text = text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
+    return text.replace("[", "\\[").replace("]", "\\]").replace("|", "\\|")
+
+
+def render_now(config: dict, lang: str, data: Data) -> str:
+    """The newest commit of each of the five most recently worked-on repos."""
+    owner, latest = config["owner"], {}
+    listed = {r["name"] for r in listed_repos(config, data)}
+    for c in sorted(data.commits, key=lambda c: c["date"], reverse=True):
+        if c["repo"] in listed and c["repo"] not in latest and not c["msg"].startswith("Merge "):
+            latest[c["repo"]] = c
+    rows = list(latest.values())[: config.get("now_count", 5)]
+    return "\n".join(f"- 🔧 [**{c['repo']}**](https://github.com/{owner}/{c['repo']}/commit/{c['sha']}) - {_md_text(c['msg'])} ({c['date'][:10]})" for c in rows) or "-"
+
+
+def render_contrib(config: dict, lang: str, data: Data) -> str:
+    if not data.contribs:
+        return ""
+    lines = [f"### 🤝 {LABELS[lang]['contrib']}", ""]
+    lines += [f"- [{_md_text(c['title'], 90)}]({c['url']}) - {c['repo']} ({c['date']})" for c in data.contribs]
+    return "\n".join(lines)
+
+
+def week_index(today: date) -> int:
+    iso = today.isocalendar()
+    return iso[0] * 53 + iso[1]
+
+
+def render_spotlight(config: dict, lang: str, data: Data, today: date) -> str:
+    """One featured project at a time, rotating weekly; prefers projects that have a fresh image."""
+    owner = config["owner"]
+    existing = {r["name"].lower() for r in listed_repos(config, data)}
+    pool = [i for i in config["featured"] if i["repo"].lower() in existing]
+    with_image = [i for i in pool if i["repo"] in data.thumbs]
+    pool = with_image or pool
+    if not pool:
+        return ""
+    item = pool[week_index(today) % len(pool)]
+    repo, rel = item["repo"], data.releases.get(item["repo"])
+    branch = next((r.get("default_branch", "main") for r in data.repos if r["name"] == repo), "main")
+    links = [f'<a href="https://github.com/{owner}/{repo}">GitHub</a>']
+    if rel:
+        links.append(f'<a href="{rel["url"]}">{escape(rel["tag"])}</a>')
+        asset = pick_asset(rel["assets"], item.get("asset"))
+        if asset:
+            links.append(f'<a href="{asset["url"]}">{escape(asset["name"].rsplit(".", 1)[-1].upper())}</a>')
+    image = ""
+    if repo in data.thumbs:
+        src = f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{item['image']}"
+        image = f'<td width="240" align="center" valign="middle"><a href="https://github.com/{owner}/{repo}"><img src="{src}" height="320" alt="{escape(item["name"])}" /></a></td>'
+    text = escape(pick_text(item, "text", lang))
+    # keep inline markdown (*emphasis*, [links](...)) readable: the text is rendered as HTML here, so convert the two common forms
+    text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', text)
+    text = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", text)
+    body = f'<td valign="middle"><h3>{escape(item["name"])}</h3><p>{text}</p><p><sub>{escape(item["stack"])}</sub></p><p>{" · ".join(links)}</p></td>'
+    return f"<table>\n<tr>{image}{body}</tr>\n</table>"
+
+
+def render_cards(config: dict, lang: str, data: Data) -> str:
+    """Two-column grid of card images (img/cards/<lang>/<repo>.svg) with release, download and CI links below."""
+    owner = config["owner"]
+    existing = {r["name"].lower() for r in listed_repos(config, data)}
+    cells = []
+    for item in config["featured"]:
+        repo = item["repo"]
+        if repo.lower() not in existing:
+            continue
+        rel = data.releases.get(repo)
+        links = []
+        if rel:
+            links.append(f'<a href="{rel["url"]}">{escape(rel["tag"])}</a>')
+            asset = pick_asset(rel["assets"], item.get("asset"))
+            if asset:
+                links.append(f'<a href="{asset["url"]}">{escape(asset["name"].rsplit(".", 1)[-1].upper())}</a>')
+        ci = item["ci"] if "ci" in item else data.workflows.get(repo)
+        if ci:
+            url = f"https://github.com/{owner}/{repo}/actions/workflows/{ci}"
+            links.append(f'<a href="{url}"><img src="{url}/badge.svg?branch=main" alt="CI" height="16" /></a>')
+        sub = f"<br /><sub>{' · '.join(links)}</sub>" if links else ""
+        cells.append(f'<td align="center" valign="top"><a href="https://github.com/{owner}/{repo}"><img src="img/cards/{lang}/{repo}.svg" width="400" alt="{escape(item["name"])}" /></a>{sub}</td>')
+    rows = ["<tr>" + "".join(cells[i:i + 2]) + ("<td></td>" if len(cells[i:i + 2]) == 1 else "") + "</tr>" for i in range(0, len(cells), 2)]
+    return "<table>\n" + "\n".join(rows) + "\n</table>"
+
+
 def language_shares(config: dict, data: Data, top: int = 6) -> list[tuple[str, float]]:
     totals: dict[str, int] = {}
     for repo in listed_repos(config, data):
@@ -324,13 +452,61 @@ def fill_block(template: str, name: str, content: str) -> str:
     return pattern.sub(lambda m: m.group(1) + content + "\n" + m.group(2), template, count=1)
 
 
-def build(config: dict, lang: str, template: str, data: Data) -> str:
+def build(config: dict, lang: str, template: str, data: Data, today: date | None = None) -> str:
     out = template
-    blocks = {"LATEST": render_latest(config, lang, data), "SHOTS": render_shots(config, data, lang), "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
+    today = today or datetime.now(timezone.utc).date()
+    blocks = {"LATEST": render_latest(config, lang, data), "NOW": render_now(config, lang, data), "SHOTS": render_shots(config, data, lang),
+              "SPOTLIGHT": render_spotlight(config, lang, data, today), "CARDS": render_cards(config, lang, data), "CONTRIB": render_contrib(config, lang, data),
+              "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
     for name, content in blocks.items():
         if f"<!-- {name}:START -->" in out:  # a template may omit a block
             out = fill_block(out, name, content)
     return out
+
+
+# ── generated artwork ───────────────────────────────────────────────────────
+def load_thumbs(config: dict, data: Data) -> dict[str, tuple[str, str]]:
+    """Download and shrink the fresh thumbnails (needs Pillow; without it cards get a placeholder banner)."""
+    import build_art
+
+    owner, out = config["owner"], {}
+    for item in config["featured"]:
+        repo = item["repo"]
+        if repo not in data.thumbs:
+            continue
+        branch = next((r.get("default_branch", "main") for r in data.repos if r["name"] == repo), "main")
+        raw = build_art.fetch_bytes(f"https://raw.githubusercontent.com/{owner}/{repo}/{branch}/{item['image']}")
+        thumb = build_art.thumbnail(raw) if raw else None
+        if thumb:
+            out[repo] = thumb
+    return out
+
+
+def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date) -> dict[str, str]:
+    """Every generated SVG, keyed by repo-relative path."""
+    import build_art
+
+    files: dict[str, str] = {}
+    listed = listed_repos(config, data)
+    existing = {r["name"].lower() for r in listed}
+    pushed = {r["name"]: r.get("pushed_at") for r in data.repos}
+    for out in config["outputs"]:
+        lang, lab = out["lang"], LABELS[out["lang"]]
+        for item in config["featured"]:
+            if item["repo"].lower() in existing:
+                files[f"img/cards/{lang}/{item['repo']}.svg"] = build_art.card_svg(item["name"], pick_text(item, "text", lang), item["stack"], data.releases.get(item["repo"]), pushed.get(item["repo"]), thumbs.get(item["repo"]), lab["updated"], lab["no_release"])
+        if out.get("activity"):
+            files[out["activity"]] = build_art.activity_svg([c["date"] for c in data.commits], data.release_dates, today, lab["activity"], lab["commits"], lab["releases"])
+    roles = config.get("roles") or ["Kotlin dev", "Linux tinkerer", "Claude pair-programmer"]
+    files["img/tagline.svg"] = build_art.tagline_svg(roles)
+    released = sorted(((rel["published"], name, rel["tag"]) for name, rel in data.releases.items() if rel), reverse=True)
+    last = max((c["date"] for c in data.commits), default=None) or max((p for p in pushed.values() if p), default=None)
+    facts = dict(repos=len(listed), released=len(released), latest=f"{released[0][1]} {released[0][2]}" if released else "-", last_push=build_art.relative_days(last, today) if last else "-")
+    for kind, name in (("wide", "terminal"), ("compact", "terminal-compact")):
+        tpl = root / "img" / f"{name}.tpl.svg"
+        if tpl.exists():
+            files[f"img/{name}.svg"] = build_art.fill_terminal(tpl.read_text(encoding="utf-8"), kind, **facts)
+    return files
 
 
 # ── CLI ─────────────────────────────────────────────────────────────────────
@@ -346,22 +522,30 @@ def main() -> int:
     root = Path(args.root)
     config = json.loads((root / "profile.config.json").read_text(encoding="utf-8"))
     data = collect(config, Api(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")))
+    today = datetime.now(timezone.utc).date()
+    try:
+        thumbs = load_thumbs(config, data)
+    except ImportError:
+        thumbs = {}
 
     stale = False
+    files: dict[str, str] = {}
     for out in config["outputs"]:
         lang = out["lang"]
         template = read_text(root / out["template"])
         newline = "\r\n" if "\r\n" in template else "\n"
-        files = {out["target"]: build(config, lang, template.replace("\r\n", "\n"), data).replace("\n", newline), out["stats"]: render_stats_svg(config, lang, data)}
-        for rel, content in files.items():
-            target = root / rel
-            if content == read_text(target):
-                continue
-            stale = True
-            if not args.check:
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(content.encode("utf-8"))
-            print(f"{rel} {'is out of date' if args.check else 'updated'}")
+        files[out["target"]] = build(config, lang, template.replace("\r\n", "\n"), data, today).replace("\n", newline)
+        files[out["stats"]] = render_stats_svg(config, lang, data)
+    files.update(art_files(config, data, root, thumbs, today))
+    for rel, content in files.items():
+        target = root / rel
+        if content == read_text(target):
+            continue
+        stale = True
+        if not args.check:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content.encode("utf-8"))
+        print(f"{rel} {'is out of date' if args.check else 'updated'}")
     if not stale:
         print("everything is up to date")
     return 1 if (stale and args.check) else 0
