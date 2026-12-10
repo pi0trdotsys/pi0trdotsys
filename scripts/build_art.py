@@ -265,6 +265,72 @@ def activity_svg(commit_dates: list[str], release_dates: list[str], today: date,
     return "\n".join(out) + "\n"
 
 
+# ── DevOps: CI health tiles and the delivery / self-hosting diagram ─────────
+def ci_health_svg(title: str, tiles: list[tuple[str, str, str]]) -> str:
+    """tiles: (value, caption, colour). One row of big numbers."""
+    n = max(len(tiles), 1)
+    w = 700
+    inner = (w - 48) / n
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="150" viewBox="0 0 {w} 150" role="img" aria-labelledby="t">',
+           f'<title id="t">{q(title)}</title>', f'<style>text{{font-family:{FONT}}}</style>',
+           f'<rect x="1" y="1" width="{w - 2}" height="148" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+           f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>']
+    for i, (value, caption, colour) in enumerate(tiles):
+        cx = 24 + inner * i + inner / 2
+        out.append(f'<text x="{cx:.0f}" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="{colour}">{q(value)}</text>')
+        for j, line in enumerate(wrap(caption, 16, 2)):
+            out.append(f'<text x="{cx:.0f}" y="{111 + j * 15}" text-anchor="middle" font-size="12" fill="{DIM}">{q(line)}</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
+def _box(x: float, y: float, w: float, h: float, title: str, sub: str, colour: str) -> list[str]:
+    out = [f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="10" fill="{EDGE}" stroke="{colour}" stroke-width="1.5"/>',
+           f'<text x="{x + w / 2:.0f}" y="{y + 26:.0f}" text-anchor="middle" font-size="14" font-weight="700" fill="{colour}">{q(title)}</text>']
+    for j, line in enumerate(wrap(sub, max(10, int(w / 7.2)), 3)):
+        out.append(f'<text x="{x + w / 2:.0f}" y="{y + 46 + j * 15:.0f}" text-anchor="middle" font-size="12" fill="{TEXT}">{q(line)}</text>')
+    return out
+
+
+def _arrow(x1: float, x2: float, y: float) -> str:
+    return (f'<path d="M{x1:.0f} {y:.0f} H{x2 - 3:.0f}" stroke="{DIM}" stroke-width="2" fill="none"/>'
+            f'<path d="M{x2 - 9:.0f} {y - 5:.0f} L{x2:.0f} {y:.0f} L{x2 - 9:.0f} {y + 5:.0f}" stroke="{DIM}" stroke-width="2" fill="none"/>')
+
+
+def infra_svg(title: str, pipeline_title: str, pipeline: list[tuple[str, str]], stack_title: str, stack: list[tuple[str, str]], chips: list[str]) -> str:
+    """Two lanes: how code gets from commit to a release, and how traffic reaches the self-hosted services."""
+    w = 700
+    colours = [ORANGE, YELLOW, GREEN, ORANGE, YELLOW, GREEN]
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="320" viewBox="0 0 {w} 320" role="img" aria-labelledby="t">',
+           f'<title id="t">{q(title)}</title>', f'<style>text{{font-family:{FONT}}}</style>',
+           f'<rect x="1" y="1" width="{w - 2}" height="318" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+           f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>',
+           f'<text x="24" y="62" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="1.5">{q(pipeline_title.upper())}</text>']
+    n = max(len(pipeline), 1)
+    gap = 22
+    bw = (w - 48 - gap * (n - 1)) / n
+    for i, (name, sub) in enumerate(pipeline):
+        x = 24 + i * (bw + gap)
+        out += _box(x, 72, bw, 82, name, sub, colours[i % len(colours)])
+        if i < n - 1:
+            out.append(_arrow(x + bw + 2, x + bw + gap, 113))
+    out.append(f'<text x="24" y="188" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="1.5">{q(stack_title.upper())}</text>')
+    m = max(len(stack), 1)
+    sw = (w - 48 - gap * (m - 1)) / m
+    for i, (name, sub) in enumerate(stack):
+        x = 24 + i * (sw + gap)
+        out += _box(x, 198, sw, 70, name, sub, [GREEN, YELLOW, ORANGE][i % 3])
+        if i < m - 1:
+            out.append(_arrow(x + sw + 2, x + sw + gap, 233))
+    cx = 24
+    for chip in chips:
+        cw = 8 * len(chip) * 0.8 + 20
+        out.append(f'<rect x="{cx:.0f}" y="282" width="{cw:.0f}" height="22" rx="11" fill="none" stroke="{GREEN}" stroke-width="1.3"/><text x="{cx + cw / 2:.0f}" y="297" text-anchor="middle" font-size="12" fill="{GREEN}">{q(chip)}</text>')
+        cx += cw + 8
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def write_if_changed(path: Path, content: str) -> bool:
     data = content.encode("utf-8")
     if path.exists() and path.read_bytes() == data:

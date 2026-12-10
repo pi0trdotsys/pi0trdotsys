@@ -51,11 +51,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/36ba67bb744d0ff265caf7955c1479430d474331) - Rewrite README so others can run their own copy, and make it honest about timing (2026-12-10)
+- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/77deb3bddb99b74ab5ccea867f254ae599e9434c) - Release 4.29.0-piterfy.49 (2026-12-10)
+- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/45e1c1dc8aeed83b04d2487be7bf86def93dab04) - ci: fix Dependabot auto-merge startup failure (#7) (2026-12-10)
+- 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/71af78041eeb3d2e5697d9adddc76a55c79b6d86) - Let health messages go to a different chat than the releases (2026-12-10)
 - 🔧 [**FreeRTOS-STM32**](https://github.com/pi0trdotsys/FreeRTOS-STM32/commit/4b9340e1b67cf038f64c04caa837030e6fbe3c13) - docs: add MIT license and document third-party licenses (#2) (2026-12-10)
 - 🔧 [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer/commit/620952466edf7ba96677aa006bb4959c894d5c83) - README: location question timer, run-your-own section (2026-12-10)
-- 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/3cbe32c12f1bd47939baaf94572996d5eceaa61e) - README: explain what the project is for, with a gallery of profiles; fix the pr… (2026-12-10)
-- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/2489774d1c82e62ad39d2e82581dba277ca963ab) - docs: add MIT license (#2) (2026-12-10)
 <!-- NOW:END -->
 
 </details>
@@ -119,6 +119,16 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 <!-- CONTRIB:START -->
 
 <!-- CONTRIB:END -->
+
+---
+
+## ⚙️ DevOps
+
+<div align="center">
+  <img width="700" src="img/infra-pl.svg" alt="Droga kodu od commita do wydania oraz własny stos za Tailscale" />
+  <br />
+  <img width="700" src="img/ci-health-pl.svg" alt="Kondycja CI z ostatnich 30 dni: odsetek zielonych, mediana czasu builda, czerwone repo, otwarte PR od Dependabota" />
+</div>
 
 ---
 
