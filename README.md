@@ -51,11 +51,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/2489774d1c82e62ad39d2e82581dba277ca963ab) - docs: add MIT license (#2) (2026-12-10)
+- 🔧 [**WearOS-Nine-Eleven-Mockups**](https://github.com/pi0trdotsys/WearOS-Nine-Eleven-Mockups/commit/86e04b48d1907f19c7cc273f21365a60417264a4) - docs: add MIT license (#2) (2026-12-10)
+- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/72bb4aeee663b20dd0dfea7441f63c942345b6a1) - README: showcase with real device screenshots and a 15-theme gallery (2026-12-10)
 - 🔧 [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter/commit/036ee8ea46eb2b10063e2888503a8d662ed1b0b9) - Add about 130 new lines per language, with prompting, command and security tips… (2026-12-10)
 - 🔧 [**macropad-profiles**](https://github.com/pi0trdotsys/macropad-profiles/commit/98a6a3f4526d9eaa5ea469b945635dba62f560f6) - Version 1.5.1 (2026-12-10)
-- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/63b3e507546047b2b23bbfdb0b5cd3c0c60a725e) - Add docs/CONTENT.md with theme and sound inventory and device screenshots (2026-12-10)
-- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/959643ebd3f9d993b711d33c613be7573154b036) - ci: cache Robolectric android-all jars to survive Maven Central 429 (#6) (2026-12-10)
-- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/24bca14038b8e762cf341d6c2dcbe26dfa899383) - Tests: remove old core.test.ts, split per module (phase 1) (2026-12-09)
 <!-- NOW:END -->
 
 </details>
