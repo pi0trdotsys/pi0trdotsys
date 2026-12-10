@@ -72,5 +72,12 @@ jobs:
             echo "README.md is up to date"
           else
             git commit -m "chore: refresh generated README sections"
-            git push
+            # main can move while this job runs (merges, other refreshes): rebase onto it and retry.
+            # -X theirs keeps the freshly generated files if both sides touched them.
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs origin "$GITHUB_REF_NAME" && git push && break
+              echo "push attempt $attempt failed, retrying"
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
           fi
