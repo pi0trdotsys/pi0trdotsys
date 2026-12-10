@@ -197,7 +197,6 @@
   ],
   "uncategorised_title_pl": "Nowe i bez kategorii",
   "latest_count": 5,
-  "screenshot_height": 280,
   "screenshots": [
     {
       "repo": "pioogle-discover",
@@ -238,5 +237,6 @@
       "target": "README.pl.md",
       "stats": "img/stats-pl.svg"
     }
-  ]
+  ],
+  "screenshot_width": 860
 }

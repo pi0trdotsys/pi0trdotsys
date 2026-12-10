@@ -34,12 +34,12 @@ API = "https://api.github.com"
 LABELS = {
     "en": {
         "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI",
-        "stats_title": "Languages by code size", "other": "Other",
+        "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
-        "stats_title": "Języki wg wielkości kodu", "other": "Inne",
+        "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
     },
 }
@@ -174,9 +174,9 @@ def ci_badge(owner: str, repo: str, workflow: str | None) -> str:
     return f"[![CI]({url}/badge.svg?branch=main)]({url})"
 
 
-def latest_cell(item: dict, release: dict | None) -> str:
-    if not release:
-        return "-"
+def latest_cell(item: dict, release: dict | None, pushed: str | None = None, lang: str = "en") -> str:
+    if not release:  # no release: show when the repo last moved, so the table tells which projects are alive
+        return f"{LABELS[lang]['updated']} {pushed[:10]}" if pushed else "-"
     cell = f"[{release['tag']}]({release['url']})"
     asset = pick_asset(release["assets"], item.get("asset"))
     if asset:
@@ -192,6 +192,7 @@ def pick_text(item: dict, key: str, lang: str) -> str:
 def render_featured(config: dict, lang: str, data: Data) -> str:
     owner, lab = config["owner"], LABELS[lang]
     existing = {r["name"].lower() for r in listed_repos(config, data)}
+    pushed = {r["name"].lower(): r.get("pushed_at") for r in data.repos}
     rows = [f"| {lab['project']} | {lab['what']} | {lab['stack']} | {lab['latest']} | {lab['ci']} |", "| :-- | :-- | :-- | :-- | :-- |"]
     for item in config["featured"]:
         repo = item["repo"]
@@ -200,7 +201,7 @@ def render_featured(config: dict, lang: str, data: Data) -> str:
             continue
         link = f"[**{item['name']}**](https://github.com/{owner}/{repo})"
         ci = item["ci"] if "ci" in item else data.workflows.get(repo)
-        rows.append(f"| {link} | {pick_text(item, 'text', lang)} | {item['stack']} | {latest_cell(item, data.releases.get(repo))} | {ci_badge(owner, repo, ci or None)} |")
+        rows.append(f"| {link} | {pick_text(item, 'text', lang)} | {item['stack']} | {latest_cell(item, data.releases.get(repo), pushed.get(repo.lower()), lang)} | {ci_badge(owner, repo, ci or None)} |")
     return "\n".join(rows)
 
 
@@ -244,18 +245,22 @@ def render_latest(config: dict, lang: str, data: Data) -> str:
     return "\n".join(lines) if lines else "-"
 
 
-def render_shots(config: dict, data: Data) -> str:
-    owner, height = config["owner"], config.get("screenshot_height", 260)
-    default_branch = {r["name"]: r.get("default_branch", "main") for r in data.repos}
-    imgs = []
+def render_shots(config: dict, data: Data, lang: str = "en") -> str:
+    """One composed image (scripts/build_screens.py) plus a caption with a link to every app."""
+    owner = config["owner"]
+    shown = []
     for shot in config.get("screenshots", []):
-        if (shot["repo"], shot["path"]) not in data.images:
+        if (shot["repo"], shot["path"]) in data.images:
+            shown.append(shot)
+        else:
             print(f"::warning::screenshot {shot['repo']}/{shot['path']} not found; skipped", file=sys.stderr)
-            continue
-        branch = default_branch.get(shot["repo"], "main")
-        src = f"https://raw.githubusercontent.com/{owner}/{shot['repo']}/{branch}/{shot['path']}"
-        imgs.append(f'  <a href="https://github.com/{owner}/{shot["repo"]}"><img height="{height}" src="{src}" alt="{escape(shot["alt"], {chr(34): "&quot;"})}" /></a>')
-    return '<div align="center">\n' + "\n".join(imgs) + "\n</div>" if imgs else ""
+    if not shown:
+        return ""
+    alt = escape(LABELS[lang]["shots"] + ": " + ", ".join(s["alt"] for s in shown), {chr(34): "&quot;"})
+    links = " · ".join(f'<a href="https://github.com/{owner}/{s["repo"]}">{escape(s["repo"])}</a>' for s in shown)
+    width = config.get("screenshot_width", 860)
+    return (f'<div align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />\n'
+            f'    <img width="{width}" src="img/screens-light.png" alt="{alt}" />\n  </picture>\n  <br />\n  <sub>{links}</sub>\n</div>')
 
 
 def language_shares(config: dict, data: Data, top: int = 6) -> list[tuple[str, float]]:
@@ -321,7 +326,7 @@ def fill_block(template: str, name: str, content: str) -> str:
 
 def build(config: dict, lang: str, template: str, data: Data) -> str:
     out = template
-    blocks = {"LATEST": render_latest(config, lang, data), "SHOTS": render_shots(config, data), "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
+    blocks = {"LATEST": render_latest(config, lang, data), "SHOTS": render_shots(config, data, lang), "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
     for name, content in blocks.items():
         if f"<!-- {name}:START -->" in out:  # a template may omit a block
             out = fill_block(out, name, content)
