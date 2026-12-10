@@ -313,7 +313,7 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
         if len(found.get("items", [])) < 100:
             break
     listed = [r for r in repos if is_listed(r, exclude)]
-    with ThreadPoolExecutor(max_workers=8) as pool:  # about 150 small requests: parallel, or the daily run gets noticeably slower
+    with ThreadPoolExecutor(max_workers=8) as pool:  # about 150 small requests: parallel, or the 3-hourly run gets noticeably slower
         for r, result in zip(listed, pool.map(lambda r: scan_security(owner, r, api), listed)):
             data.security[r["name"]] = result
     for shot in config.get("screenshots", []):

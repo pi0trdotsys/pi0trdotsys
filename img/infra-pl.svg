@@ -27,9 +27,9 @@
 <path d="M543 113 H560" stroke="#a89984" stroke-width="2" fill="none"/><path d="M554 108 L563 113 L554 118" stroke="#a89984" stroke-width="2" fill="none"/>
 <rect x="563" y="72" width="113" height="82" rx="10" fill="#3c3836" stroke="#fabd2f" stroke-width="1.5"/>
 <text x="620" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#fabd2f">Profil</text>
-<text x="620" y="118" text-anchor="middle" font-size="12" fill="#ebdbb2">odświeżany</text>
-<text x="620" y="133" text-anchor="middle" font-size="12" fill="#ebdbb2">codziennie,</text>
-<text x="620" y="148" text-anchor="middle" font-size="12" fill="#ebdbb2">linki…</text>
+<text x="620" y="118" text-anchor="middle" font-size="12" fill="#ebdbb2">odświeżany co 3</text>
+<text x="620" y="133" text-anchor="middle" font-size="12" fill="#ebdbb2">godziny, linki</text>
+<text x="620" y="148" text-anchor="middle" font-size="12" fill="#ebdbb2">sprawdzane</text>
 <text x="24" y="188" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">WŁASNY STOS</text>
 <rect x="24" y="198" width="203" height="70" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.5"/>
 <text x="125" y="224" text-anchor="middle" font-size="14" font-weight="700" fill="#b8bb26">Klienci</text>
