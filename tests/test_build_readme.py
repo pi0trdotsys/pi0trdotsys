@@ -76,6 +76,8 @@ def test_latest_cell_links_release_and_prefers_the_release_apk():
     cell = b.latest_cell({}, REL)
     assert cell == "[v1.2](https://github.com/me/Alpha/releases/tag/v1.2) · [APK](https://x/release.apk)"
     assert b.latest_cell({}, None) == "-"
+    assert b.latest_cell({}, None, "2026-12-05T10:00:00Z") == "updated 2026-12-05"
+    assert b.latest_cell({}, None, "2026-12-05T10:00:00Z", "pl") == "akt. 2026-12-05"
     assert b.latest_cell({}, {**REL, "assets": []}).endswith("(https://github.com/me/Alpha/releases/tag/v1.2)")
 
 
@@ -99,7 +101,7 @@ def test_latest_section_lists_newest_first_and_respects_the_limit():
 def test_screenshots_are_one_image_with_links_and_skip_missing_files(capsys):
     config = {**CONFIG, "screenshots": [{"repo": "Alpha", "path": "a.png", "alt": 'A "x"'}, {"repo": "Beta", "path": "nope.png", "alt": "n"}]}
     html = b.render_shots(config, make_data())
-    assert html.count("<img") == 1 and 'src="img/screens.png"' in html and "&quot;" in html
+    assert html.count("<img") == 1 and 'srcset="img/screens.png"' in html and 'src="img/screens-light.png"' in html and "&quot;" in html
     assert '<a href="https://github.com/me/Alpha">Alpha</a>' in html
     assert "Beta" not in html and "nope.png" in capsys.readouterr().err
 

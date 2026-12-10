@@ -34,12 +34,12 @@ API = "https://api.github.com"
 LABELS = {
     "en": {
         "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI",
-        "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots",
+        "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
-        "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu",
+        "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
     },
 }
@@ -174,9 +174,9 @@ def ci_badge(owner: str, repo: str, workflow: str | None) -> str:
     return f"[![CI]({url}/badge.svg?branch=main)]({url})"
 
 
-def latest_cell(item: dict, release: dict | None) -> str:
-    if not release:
-        return "-"
+def latest_cell(item: dict, release: dict | None, pushed: str | None = None, lang: str = "en") -> str:
+    if not release:  # no release: show when the repo last moved, so the table tells which projects are alive
+        return f"{LABELS[lang]['updated']} {pushed[:10]}" if pushed else "-"
     cell = f"[{release['tag']}]({release['url']})"
     asset = pick_asset(release["assets"], item.get("asset"))
     if asset:
@@ -192,6 +192,7 @@ def pick_text(item: dict, key: str, lang: str) -> str:
 def render_featured(config: dict, lang: str, data: Data) -> str:
     owner, lab = config["owner"], LABELS[lang]
     existing = {r["name"].lower() for r in listed_repos(config, data)}
+    pushed = {r["name"].lower(): r.get("pushed_at") for r in data.repos}
     rows = [f"| {lab['project']} | {lab['what']} | {lab['stack']} | {lab['latest']} | {lab['ci']} |", "| :-- | :-- | :-- | :-- | :-- |"]
     for item in config["featured"]:
         repo = item["repo"]
@@ -200,7 +201,7 @@ def render_featured(config: dict, lang: str, data: Data) -> str:
             continue
         link = f"[**{item['name']}**](https://github.com/{owner}/{repo})"
         ci = item["ci"] if "ci" in item else data.workflows.get(repo)
-        rows.append(f"| {link} | {pick_text(item, 'text', lang)} | {item['stack']} | {latest_cell(item, data.releases.get(repo))} | {ci_badge(owner, repo, ci or None)} |")
+        rows.append(f"| {link} | {pick_text(item, 'text', lang)} | {item['stack']} | {latest_cell(item, data.releases.get(repo), pushed.get(repo.lower()), lang)} | {ci_badge(owner, repo, ci or None)} |")
     return "\n".join(rows)
 
 
@@ -257,7 +258,9 @@ def render_shots(config: dict, data: Data, lang: str = "en") -> str:
         return ""
     alt = escape(LABELS[lang]["shots"] + ": " + ", ".join(s["alt"] for s in shown), {chr(34): "&quot;"})
     links = " · ".join(f'<a href="https://github.com/{owner}/{s["repo"]}">{escape(s["repo"])}</a>' for s in shown)
-    return f'<div align="center">\n  <img width="{config.get("screenshot_width", 860)}" src="img/screens.png" alt="{alt}" />\n  <br />\n  <sub>{links}</sub>\n</div>'
+    width = config.get("screenshot_width", 860)
+    return (f'<div align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />\n'
+            f'    <img width="{width}" src="img/screens-light.png" alt="{alt}" />\n  </picture>\n  <br />\n  <sub>{links}</sub>\n</div>')
 
 
 def language_shares(config: dict, data: Data, top: int = 6) -> list[tuple[str, float]]:
