@@ -51,9 +51,9 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
+- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/69221a366e32c190bf4f8ad9a853999e68a7148f) - ci: pin GitHub Actions to commit SHAs (#19) (2026-12-10)
+- 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/374ebfe65bef73f7f86b5d883dd5fd9ecaaebb61) - ci: add Dependabot and CodeQL (#1) (2026-12-10)
 - 🔧 [**UART-STM32**](https://github.com/pi0trdotsys/UART-STM32/commit/67c9e52520541b209a32afc305ac79d793f93d87) - ci: pin GitHub Actions to commit SHAs (#3) (2026-12-10)
-- 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/587c40aa9e2bb8f802c0eb8aea3aff3a95d1d05c) - ci: fix the Python syntax job on pull requests (#3) (2026-12-10)
-- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/f6c9fe97f389ca575c5538b00e28d0dc8a0ca494) - ci: fix shellcheck SC2001 in the change filter (#17) (2026-12-10)
 - 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/defb5615f478e6e0c63c3e387b0d2a3c1e1c631c) - Use the shared dependabot-automerge workflow from ci-workflows (#8) (2026-12-10)
 - 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/59b0c21a89797825910bb06305a48e0b06dd8f0a) - ci: release-please for automatic versions, changelog and tags (#6) (2026-12-10)
 <!-- NOW:END -->
