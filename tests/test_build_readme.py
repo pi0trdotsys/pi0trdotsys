@@ -301,3 +301,51 @@ def test_devops_images_are_generated_when_configured():
     files = b.art_files({**CONFIG, "infra": spec, "outputs": outputs}, make_data(ci_runs={"Alpha": [_run(True, 60)]}), Path("."), {}, TODAY)
     assert {"img/ci-en.svg", "img/ci-pl.svg", "img/infra-en.svg", "img/infra-pl.svg"} <= set(files)
     assert "100%" in files["img/ci-en.svg"] and "Tailscale" in files["img/infra-en.svg"]
+
+
+SHA = "a" * 40
+
+
+def test_analyze_workflows_counts_pinned_and_finds_codeql():
+    flow = f"""jobs:
+  a:
+    steps:
+      - uses: actions/checkout@{SHA}  # v5
+      - uses: actions/setup-python@v6
+      - uses: ./local-action
+      - uses: docker://alpine:3
+      - uses: github/codeql-action/analyze@{SHA}
+"""
+    r = b.analyze_workflows([flow, "name: x"])
+    assert r == {"codeql": True, "uses": 3, "pinned": 2}
+    assert b.analyze_workflows([]) == {"codeql": False, "uses": 0, "pinned": 0}
+
+
+def test_posture_counts_only_fully_pinned_repos_with_workflows():
+    sec = {"A": {"dependabot": True, "codeql": True, "workflows": 2, "uses": 3, "pinned": 3},
+           "B": {"dependabot": True, "codeql": False, "workflows": 1, "uses": 2, "pinned": 1},
+           "C": {"dependabot": False, "codeql": False, "workflows": 0, "uses": 0, "pinned": 0}}
+    repos = [{"name": "A", "license": {"key": "mit"}}, {"name": "B"}, {"name": "C", "license": {"key": "mit"}}, {"name": "Other", "license": {"key": "mit"}}]
+    assert b.posture(sec, repos) == {"repos": 3, "dependabot": 2, "codeql": 1, "pinned": 1, "with_flows": 2, "license": 2}
+
+
+def test_delivery_metrics():
+    today = date(2026, 12, 10)
+    d = b.delivery(["2026-12-01", "2026-11-20", "2026-10-15", "2026-06-01"], [1.0, 3.0, 100.0], {"A": [{"ok": True, "secs": 1}, {"ok": False, "secs": 1}]}, today)
+    assert d == {"releases_per_month": 1.0, "pr_median_hours": 3.0, "prs": 3, "fail_pct": 50}
+    empty = b.delivery([], [], {}, today)
+    assert empty["pr_median_hours"] is None and empty["fail_pct"] is None and empty["releases_per_month"] == 0
+
+
+def test_format_hours():
+    assert b.format_hours(None) == "-" and b.format_hours(0.5) == "30m" and b.format_hours(5.25) == "5.2h" and b.format_hours(72) == "3.0d"
+
+
+def test_dora_and_security_images_are_generated_when_configured():
+    outputs = [{"lang": lang, "dora": f"img/dora-{lang}.svg", "security": f"img/sec-{lang}.svg"} for lang in ("en", "pl")]
+    data = make_data(pr_hours=[2.0], security={"Alpha": {"dependabot": True, "codeql": False, "workflows": 1, "uses": 1, "pinned": 0}})
+    files = b.art_files({**CONFIG, "outputs": outputs}, data, Path("."), {}, TODAY)
+    assert {"img/dora-en.svg", "img/dora-pl.svg", "img/sec-en.svg", "img/sec-pl.svg"} <= set(files)
+    assert "1/1" in files["img/sec-en.svg"] and "2.0h" in files["img/dora-en.svg"]
+    no_sec = b.art_files({**CONFIG, "outputs": outputs}, make_data(), Path("."), {}, TODAY)
+    assert "img/sec-en.svg" not in no_sec  # nothing scanned: no misleading 0/0 tiles

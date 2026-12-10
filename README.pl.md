@@ -42,20 +42,20 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <!-- LATEST:START -->
 - 📦 [**pioogle-discover** v0.19.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.19.0-beta) - 2026-12-10
 - 📦 [**macropad-profiles** v1.5.1](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.5.1) - 2026-12-10
-- 📦 [**cyborgboard** v0.5.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.5.3) - 2026-12-10
+- 📦 [**cyborgboard** v0.6.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.0) - 2026-12-10
 - 📦 [**clawd-claw-meter** v0.11.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.11.0) - 2026-12-10
-- 📦 [**Homebrew-Weather** v0.6.0-beta.23](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.23) - 2026-12-08
+- 📦 [**Piterfy-Android** v4.29.0-piterfy.49](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.49) - 2026-12-10
 <!-- LATEST:END -->
 
 <details>
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/843639ddd3167013a2407ee883372e5e273b4f47) - feat: powiadomienia ntfy (hook xar), wznawianie w klientach CLI (sh i PowerShel… (2026-12-10)
-- 🔧 [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter/commit/ef41abb3ed483eb931832026d975bf4af5a366e3) - Keep the installer note under the 0.11.0 changelog entry so the version check p… (2026-12-10)
-- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/77deb3bddb99b74ab5ccea867f254ae599e9434c) - Release 4.29.0-piterfy.49 (2026-12-10)
-- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/45e1c1dc8aeed83b04d2487be7bf86def93dab04) - ci: fix Dependabot auto-merge startup failure (#7) (2026-12-10)
-- 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/71af78041eeb3d2e5697d9adddc76a55c79b6d86) - Let health messages go to a different chat than the releases (2026-12-10)
+- 🔧 [**apple-watch-3d-prints**](https://github.com/pi0trdotsys/apple-watch-3d-prints/commit/eafef9af63d67423a6e7977cb2a12ff8d18dd2ee) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
+- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/1930eabf1d3b83d8a59c98083428606463cf1c67) - Bump version to 0.6.0 (2026-12-10)
+- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/2386181c119d0b06022b01da12625be54a0a6eb8) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
+- 🔧 [**GLITCHLAB**](https://github.com/pi0trdotsys/GLITCHLAB/commit/348e58514c894b36a10280a270c028208e0be465) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
+- 🔧 [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget/commit/1cb096c43fa4ede398998da7822ec2da9144a774) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
 <!-- NOW:END -->
 
 </details>
@@ -85,7 +85,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 <!-- FEATURED:START -->
 | Projekt | Co to jest | Stos | Wersja | CI |
 | :-- | :-- | :-- | :-- | :-- |
-| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.48](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.48) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.48/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) |
+| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.49](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.49) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.49/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) |
 | [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-10 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions. | Python · CI | akt. 2026-12-10 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) |
 | [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.0](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.0) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.0/kropi-hydration-v1.17.0.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) |
@@ -96,7 +96,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 | [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Rejestrator chrapania i analiza snu. | Kotlin | [v1.10.0](https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0) · [APK](https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk) | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml) |
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) |
 | [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia. | JavaScript | [v0.11.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.11.0) · [ZIP](https://github.com/pi0trdotsys/clawd-claw-meter/releases/download/v0.11.0/Install-ClawMeter-macOS.zip) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) |
-| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania. | Kotlin | [v0.5.3](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.5.3) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.5.3/CyborgBoard-0.5.3.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
+| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania. | Kotlin | [v0.6.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.0) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.6.0/CyborgBoard-0.6.0.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
 | [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.19.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.19.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.19.0-beta/pioogle-discover-v0.19.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
 
@@ -128,6 +128,10 @@ Co naprawdę buduję, uruchamiam i obserwuję:
   <img width="700" src="img/infra-pl.svg" alt="Droga kodu od commita do wydania oraz własny stos za Tailscale" />
   <br />
   <img width="700" src="img/ci-health-pl.svg" alt="Kondycja CI z ostatnich 30 dni: odsetek zielonych, mediana czasu builda, czerwone repo, otwarte PR od Dependabota" />
+  <br />
+  <img width="700" src="img/dora-pl.svg" alt="Metryki dostarczania z ostatnich 90 dni: wydania na miesiąc, czas od otwarcia PR do merge, zmergowane PR, nieudane przebiegi na main" />
+  <br />
+  <img width="700" src="img/security-pl.svg" alt="Bezpieczeństwo łańcucha dostaw: repo z Dependabotem, CodeQL, akcjami przypiętymi do SHA i licencją" />
 </div>
 
 ---

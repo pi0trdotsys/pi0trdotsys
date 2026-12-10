@@ -242,7 +242,9 @@
       "stats": "img/stats.svg",
       "activity": "img/activity.svg",
       "ci_health": "img/ci-health.svg",
-      "infra": "img/infra.svg"
+      "infra": "img/infra.svg",
+      "dora": "img/dora.svg",
+      "security": "img/security.svg"
     },
     {
       "lang": "pl",
@@ -251,7 +253,9 @@
       "stats": "img/stats-pl.svg",
       "activity": "img/activity-pl.svg",
       "ci_health": "img/ci-health-pl.svg",
-      "infra": "img/infra-pl.svg"
+      "infra": "img/infra-pl.svg",
+      "dora": "img/dora-pl.svg",
+      "security": "img/security-pl.svg"
     }
   ],
   "screenshot_width": 860,
