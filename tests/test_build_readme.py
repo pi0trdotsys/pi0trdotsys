@@ -332,7 +332,10 @@ def test_posture_counts_only_fully_pinned_repos_with_workflows():
 def test_delivery_metrics():
     today = date(2026, 12, 10)
     d = b.delivery(["2026-12-01", "2026-11-20", "2026-10-15", "2026-06-01"], [1.0, 3.0, 100.0], {"A": [{"ok": True, "secs": 1}, {"ok": False, "secs": 1}]}, today)
-    assert d == {"releases_per_month": 1.0, "pr_median_hours": 3.0, "prs": 3, "fail_pct": 50}
+    assert d == {"releases_per_month": 1.0, "prereleases_per_month": 0.0, "pr_median_hours": 3.0, "prs": 3, "fail_pct": 50}
+    # pre-releases are subtracted from the stable count and reported separately; old ones do not matter
+    d = b.delivery(["2026-12-01", "2026-11-20", "2026-10-15", "2026-06-01"], [], {}, today, ["2026-11-20", "2026-10-15", "2026-06-01"])
+    assert d["releases_per_month"] == 0.3 and d["prereleases_per_month"] == 0.7
     empty = b.delivery([], [], {}, today)
     assert empty["pr_median_hours"] is None and empty["fail_pct"] is None and empty["releases_per_month"] == 0
 
@@ -346,6 +349,6 @@ def test_dora_and_security_images_are_generated_when_configured():
     data = make_data(pr_hours=[2.0], security={"Alpha": {"dependabot": True, "codeql": False, "workflows": 1, "uses": 1, "pinned": 0}})
     files = b.art_files({**CONFIG, "outputs": outputs}, data, Path("."), {}, TODAY)
     assert {"img/dora-en.svg", "img/dora-pl.svg", "img/sec-en.svg", "img/sec-pl.svg"} <= set(files)
-    assert "1/1" in files["img/sec-en.svg"] and "2.0h" in files["img/dora-en.svg"]
+    assert "1/1" in files["img/sec-en.svg"] and "2.0h" in files["img/dora-en.svg"] and "pre-releases" in files["img/dora-en.svg"]
     no_sec = b.art_files({**CONFIG, "outputs": outputs}, make_data(), Path("."), {}, TODAY)
     assert "img/sec-en.svg" not in no_sec  # nothing scanned: no misleading 0/0 tiles

@@ -44,7 +44,7 @@ LABELS = {
         "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated", "no_release": "no release", "contrib": "Open-source contributions", "activity": "Commits and releases, last 12 months", "commits": "commits", "releases": "releases",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
         "ci_title": "CI health, last 30 days", "ci_green": "green runs on main", "ci_median": "median build time", "ci_runs": "runs analysed", "ci_red": "repos red right now", "ci_dependabot": "open Dependabot PRs", "infra": "How it ships",
-        "dora_title": "Delivery, last 90 days", "dora_releases": "releases per month", "dora_pr": "median PR open to merge", "dora_prs": "PRs merged", "dora_fail": "failed runs on main (30 d)",
+        "dora_title": "Delivery, last 90 days", "dora_releases": "stable releases per month", "dora_pre": "pre-releases per month", "dora_pr": "median PR open to merge", "dora_prs": "PRs merged", "dora_fail": "failed runs on main (30 d)",
         "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
     },
     "pl": {
@@ -52,7 +52,7 @@ LABELS = {
         "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.", "no_release": "brak wydania", "contrib": "Wkład w cudze projekty", "activity": "Commity i wydania, ostatnie 12 miesięcy", "commits": "commitów", "releases": "wydań",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
         "ci_title": "Kondycja CI, ostatnie 30 dni", "ci_green": "zielonych przebiegów na main", "ci_median": "mediana czasu builda", "ci_runs": "przeanalizowanych przebiegów", "ci_red": "repo czerwonych teraz", "ci_dependabot": "otwartych PR od Dependabota", "infra": "Jak to jest dostarczane",
-        "dora_title": "Dostarczanie, ostatnie 90 dni", "dora_releases": "wydań na miesiąc", "dora_pr": "mediana od otwarcia PR do merge", "dora_prs": "zmergowanych PR", "dora_fail": "nieudanych przebiegów na main (30 d)",
+        "dora_title": "Dostarczanie, ostatnie 90 dni", "dora_releases": "stabilnych wydań na miesiąc", "dora_pre": "pre-release'ów na miesiąc", "dora_pr": "mediana od otwarcia PR do merge", "dora_prs": "zmergowanych PR", "dora_fail": "nieudanych przebiegów na main (30 d)",
         "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
     },
 }
@@ -119,6 +119,7 @@ class Data:
     images: set[tuple[str, str]] = field(default_factory=set)        # (repo, path) that exist
     commits: list[dict] = field(default_factory=list)                # my commits in the last year: date, repo, sha, msg
     release_dates: list[str] = field(default_factory=list)           # publish dates of all releases in the last year
+    prerelease_dates: list[str] = field(default_factory=list)        # the subset of release_dates that are pre-releases
     thumbs: dict[str, str] = field(default_factory=dict)             # repo -> fresh thumbnail path (config featured[].image)
     contribs: list[dict] = field(default_factory=list)               # merged PRs to other people's repos
     ci_runs: dict[str, list[dict]] = field(default_factory=dict)     # repo -> finished default-branch CI runs of the last 30 days, newest first: ok, secs
@@ -250,12 +251,14 @@ def posture(security: dict[str, dict], repos: list[dict]) -> dict:
     }
 
 
-def delivery(release_dates: list[str], pr_hours: list[float], ci_runs: dict[str, list[dict]], today: date) -> dict:
+def delivery(release_dates: list[str], pr_hours: list[float], ci_runs: dict[str, list[dict]], today: date, prerelease_dates: list[str] | None = None) -> dict:
     cut = (today - timedelta(days=90)).isoformat()
     runs = [r for rs in ci_runs.values() for r in rs]
     hours = sorted(pr_hours)
+    pre = sum(1 for d in (prerelease_dates or []) if d >= cut)
     return {
-        "releases_per_month": round(sum(1 for d in release_dates if d >= cut) / 3, 1),
+        "releases_per_month": round((sum(1 for d in release_dates if d >= cut) - pre) / 3, 1),  # stable only: automated pre-releases would drown the signal
+        "prereleases_per_month": round(pre / 3, 1),
         "pr_median_hours": hours[len(hours) // 2] if hours else None,
         "prs": len(hours),
         "fail_pct": round(100 * sum(not r["ok"] for r in runs) / len(runs)) if runs else None,
@@ -283,9 +286,11 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
         name = r["name"]
         wf = api.try_get(f"/repos/{owner}/{name}/actions/workflows", {"workflows": []})
         data.workflows[name] = pick_ci_workflow(wf.get("workflows", []))
-        rels = api.try_get(f"/repos/{owner}/{name}/releases?per_page=30", [])
+        rels = api.try_get(f"/repos/{owner}/{name}/releases?per_page=100", [])
         data.releases[name] = summarize_release(rels)
-        data.release_dates += [(x.get("published_at") or "")[:10] for x in rels if not x.get("draft") and (x.get("published_at") or "") >= since]
+        year = [x for x in rels if not x.get("draft") and (x.get("published_at") or "") >= since]
+        data.release_dates += [(x.get("published_at") or "")[:10] for x in year]
+        data.prerelease_dates += [(x.get("published_at") or "")[:10] for x in year if x.get("prerelease")]
         data.languages[name] = api.try_get(f"/repos/{owner}/{name}/languages", {})
         for page in (1, 2, 3):  # my commits in the last year: feeds the activity chart and the "now" list
             batch = api.try_get(f"/repos/{owner}/{name}/commits?author={owner}&since={since}&per_page=100&page={page}", [])
@@ -644,8 +649,8 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
                      (str(m["runs"]), lab["ci_runs"], "#ebdbb2"), (str(red), lab["ci_red"], "#b8bb26" if red == 0 else "#fb4934"), (str(m["dependabot"]), lab["ci_dependabot"], "#fe8019")]
             files[out["ci_health"]] = build_art.ci_health_svg(lab["ci_title"], tiles)
         if out.get("dora"):
-            d = delivery(data.release_dates, data.pr_hours, data.ci_runs, today)
-            tiles = [(str(d["releases_per_month"]), lab["dora_releases"], "#b8bb26"), (format_hours(d["pr_median_hours"]), lab["dora_pr"], "#fabd2f"),
+            d = delivery(data.release_dates, data.pr_hours, data.ci_runs, today, data.prerelease_dates)
+            tiles = [(str(d["releases_per_month"]), lab["dora_releases"], "#b8bb26"), (str(d["prereleases_per_month"]), lab["dora_pre"], "#a89984"), (format_hours(d["pr_median_hours"]), lab["dora_pr"], "#fabd2f"),
                      (str(d["prs"]), lab["dora_prs"], "#ebdbb2"), (f"{d['fail_pct']}%" if d["fail_pct"] is not None else "-", lab["dora_fail"], "#fe8019")]
             files[out["dora"]] = build_art.ci_health_svg(lab["dora_title"], tiles)
         if out.get("security") and data.security:
