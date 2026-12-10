@@ -70,16 +70,8 @@ What I actually build, run and keep starring:
 
 ### All featured projects
 
-<!-- CARDS:START -->
-<!-- CARDS:END -->
-
-<details>
-<summary>Table view with CI badges</summary>
-
 <!-- FEATURED:START -->
 <!-- FEATURED:END -->
-
-</details>
 
 <details>
 <summary>More: widgets, trackers, embedded & experiments</summary>

@@ -93,27 +93,6 @@ What I actually build, run and keep starring:
 
 ### All featured projects
 
-<!-- CARDS:START -->
-<div align="center">
-  <a href="https://github.com/pi0trdotsys/Piterfy-Android"><img src="img/cards/en/Piterfy-Android.svg" width="49%" alt="Piterfy" /></a>
-  <a href="https://github.com/pi0trdotsys/PiterDrop"><img src="img/cards/en/PiterDrop.svg" width="49%" alt="PiterDrop" /></a>
-  <a href="https://github.com/pi0trdotsys/iBetaBot"><img src="img/cards/en/iBetaBot.svg" width="49%" alt="iBetaBot" /></a>
-  <a href="https://github.com/pi0trdotsys/Hydration-Buddy"><img src="img/cards/en/Hydration-Buddy.svg" width="49%" alt="Hydration-Buddy" /></a>
-  <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget"><img src="img/cards/en/Glow-Habit-Widget.svg" width="49%" alt="Glow-Habit-Widget" /></a>
-  <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio"><img src="img/cards/en/Retro-Stamp-Studio.svg" width="49%" alt="Retro-Stamp-Studio" /></a>
-  <a href="https://github.com/pi0trdotsys/Intercity-Sniffer"><img src="img/cards/en/Intercity-Sniffer.svg" width="49%" alt="Intercity-Sniffer" /></a>
-  <a href="https://github.com/pi0trdotsys/Homebrew-Weather"><img src="img/cards/en/Homebrew-Weather.svg" width="49%" alt="Homebrew-Weather" /></a>
-  <a href="https://github.com/pi0trdotsys/Chrapak"><img src="img/cards/en/Chrapak.svg" width="49%" alt="Chrapak" /></a>
-  <a href="https://github.com/pi0trdotsys/voidwalker"><img src="img/cards/en/voidwalker.svg" width="49%" alt="voidwalker" /></a>
-  <a href="https://github.com/pi0trdotsys/clawd-claw-meter"><img src="img/cards/en/clawd-claw-meter.svg" width="49%" alt="clawd-claw-meter" /></a>
-  <a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/cards/en/cyborgboard.svg" width="49%" alt="cyborgboard" /></a>
-  <a href="https://github.com/pi0trdotsys/pioogle-discover"><img src="img/cards/en/pioogle-discover.svg" width="49%" alt="pioogle-discover" /></a>
-</div>
-<!-- CARDS:END -->
-
-<details>
-<summary>Table view with CI badges</summary>
-
 <!-- FEATURED:START -->
 | Project | What it is | Stack | Latest | CI |
 | :-- | :-- | :-- | :-- | :-- |
@@ -131,8 +110,6 @@ What I actually build, run and keep starring:
 | [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.4.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) |
 | [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.18.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.18.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.18.0-beta/pioogle-discover-v0.18.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) |
 <!-- FEATURED:END -->
-
-</details>
 
 <details>
 <summary>More: widgets, trackers, embedded & experiments</summary>
