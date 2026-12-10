@@ -44,18 +44,18 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 - 📦 [**macropad-profiles** v1.5.1](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.5.1) - 2026-12-10
 - 📦 [**cyborgboard** v0.6.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.0) - 2026-12-10
 - 📦 [**clawd-claw-meter** v0.11.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.11.0) - 2026-12-10
-- 📦 [**Piterfy-Android** v4.29.0-piterfy.49](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.49) - 2026-12-10
+- 📦 [**ci-workflows** v1.0.0](https://github.com/pi0trdotsys/ci-workflows/releases/tag/v1.0.0) - 2026-12-10
 <!-- LATEST:END -->
 
 <details>
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**ci-workflows**](https://github.com/pi0trdotsys/ci-workflows/commit/766baaae79104239e216a3814e7a96cc572983f5) - Add reusable workflows: dependabot-automerge, lint-workflows, links (2026-12-10)
 - 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/8930c7087a48379f4d2bd6514996ca6ee2782cd9) - fix: pi-update.sh - wymus odtworzenie kontenera (bind-mount pojedynczego pliku… (2026-12-10)
 - 🔧 [**apple-watch-3d-prints**](https://github.com/pi0trdotsys/apple-watch-3d-prints/commit/eafef9af63d67423a6e7977cb2a12ff8d18dd2ee) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
 - 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/1930eabf1d3b83d8a59c98083428606463cf1c67) - Bump version to 0.6.0 (2026-12-10)
 - 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/2386181c119d0b06022b01da12625be54a0a6eb8) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
-- 🔧 [**GLITCHLAB**](https://github.com/pi0trdotsys/GLITCHLAB/commit/348e58514c894b36a10280a270c028208e0be465) - ci: run Dependabot auto-merge on pull_request (pull_request_target is restricte… (2026-12-10)
 <!-- NOW:END -->
 
 </details>
@@ -110,7 +110,7 @@ What I actually build, run and keep starring:
 - **Scripts & converters** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Apps & games** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
 - **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
-- **New and uncategorised** - [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles)
+- **New and uncategorised** - [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles)
 <!-- MORE:END -->
 
 </details>

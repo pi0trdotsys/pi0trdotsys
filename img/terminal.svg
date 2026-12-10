@@ -64,7 +64,7 @@
     <text x="230" y="198"><tspan class="grn b">Langs     </tspan><tspan class="fg">Kotlin, Python, TypeScript, C, VHDL</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.3s">
-    <text x="230" y="218"><tspan class="grn b">Repos     </tspan><tspan class="fg">52 public, 25 with releases</tspan></text>
+    <text x="230" y="218"><tspan class="grn b">Repos     </tspan><tspan class="fg">53 public, 26 with releases</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.6s">
     <text x="230" y="238"><tspan class="grn b">Latest    </tspan><tspan class="org b">pioogle-discover v0.19.0-beta</tspan></text>

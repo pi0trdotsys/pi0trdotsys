@@ -3,14 +3,14 @@
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
 <rect x="1" y="1" width="698" height="148" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Bezpieczeństwo łańcucha dostaw</text>
-<text x="106" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">22/52</text>
+<text x="106" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">22/53</text>
 <text x="106" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo z</text>
 <text x="106" y="126" text-anchor="middle" font-size="12" fill="#a89984">Dependabotem</text>
-<text x="268" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#a89984">0/52</text>
+<text x="268" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#a89984">0/53</text>
 <text x="268" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo z CodeQL</text>
-<text x="432" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#a89984">0/52</text>
+<text x="432" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">1/53</text>
 <text x="432" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo z</text>
 <text x="432" y="126" text-anchor="middle" font-size="12" fill="#a89984">przypiętymi…</text>
-<text x="594" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">52/52</text>
+<text x="594" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">53/53</text>
 <text x="594" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo z licencją</text>
 </svg>
