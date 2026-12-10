@@ -81,18 +81,6 @@ What I actually build, run and keep starring:
 ---
 ## 🚀 Featured projects
 
-### ⭐ Project of the week
-
-<!-- SPOTLIGHT:START -->
-<div align="center">
-  <a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/spotlight-en.svg" width="100%" alt="cyborgboard" /></a>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/cyborgboard">GitHub</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a></sub>
-</div>
-<!-- SPOTLIGHT:END -->
-
-### All featured projects
-
 <!-- FEATURED:START -->
 | Project | What it is | Stack | Latest | CI |
 | :-- | :-- | :-- | :-- | :-- |

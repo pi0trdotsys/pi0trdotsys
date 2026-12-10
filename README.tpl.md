@@ -63,13 +63,6 @@ What I actually build, run and keep starring:
 ---
 ## 🚀 Featured projects
 
-### ⭐ Project of the week
-
-<!-- SPOTLIGHT:START -->
-<!-- SPOTLIGHT:END -->
-
-### All featured projects
-
 <!-- FEATURED:START -->
 <!-- FEATURED:END -->
 

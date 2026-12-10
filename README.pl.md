@@ -82,18 +82,6 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 
 ## 🚀 Wyróżnione projekty
 
-### ⭐ Projekt tygodnia
-
-<!-- SPOTLIGHT:START -->
-<div align="center">
-  <a href="https://github.com/pi0trdotsys/cyborgboard"><img src="img/spotlight-pl.svg" width="100%" alt="cyborgboard" /></a>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/cyborgboard">GitHub</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.4.0">v0.4.0</a> · <a href="https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.4.0/CyborgBoard-0.4.0.apk">APK</a></sub>
-</div>
-<!-- SPOTLIGHT:END -->
-
-### Wszystkie wyróżnione projekty
-
 <!-- FEATURED:START -->
 | Projekt | Co to jest | Stos | Wersja | CI |
 | :-- | :-- | :-- | :-- | :-- |

@@ -64,13 +64,6 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 
 ## 🚀 Wyróżnione projekty
 
-### ⭐ Projekt tygodnia
-
-<!-- SPOTLIGHT:START -->
-<!-- SPOTLIGHT:END -->
-
-### Wszystkie wyróżnione projekty
-
 <!-- FEATURED:START -->
 <!-- FEATURED:END -->
 

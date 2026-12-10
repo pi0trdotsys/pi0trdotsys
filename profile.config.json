@@ -257,5 +257,6 @@
     "Claude pair-programmer",
     "Raspberry Pi hacker"
   ],
-  "cards": false
+  "cards": false,
+  "spotlight": false
 }
