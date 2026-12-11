@@ -119,6 +119,18 @@ def test_extra_strips_get_their_own_numbered_images_alt_and_links():
     assert b.strip_files(1) == ("img/screens.png", "img/screens-light.png")
 
 
+def test_strip_links_are_deduplicated_per_app_in_both_languages():
+    shots = [{"repo": "Alpha", "path": "a.png", "alt": "1"}, {"repo": "Beta", "path": "b.png", "alt": "2"}, {"repo": "Alpha", "path": "a2.png", "alt": "3"}]
+    links = b.strip_links("me", shots)
+    assert links.count("Alpha</a>") == 1 and links.count("Beta</a>") == 1
+    assert links.index("Alpha") < links.index("Beta") and " · " in links
+    data = make_data()
+    data.images.add(("Alpha", "a2.png"))
+    for lang in ("en", "pl"):
+        html = b.render_shots({**CONFIG, "screenshots": [shots[0], shots[2]]}, data, lang)
+        assert html.count("<a href") == 1
+
+
 def test_no_screenshots_renders_nothing():
     assert b.render_shots({**CONFIG, "screenshots": []}, make_data()) == ""
 

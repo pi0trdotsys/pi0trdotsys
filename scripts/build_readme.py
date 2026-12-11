@@ -713,6 +713,12 @@ def strip_files(number: int) -> tuple[str, str]:
     return f"img/screens{suffix}.png", f"img/screens{suffix}-light.png"
 
 
+def strip_links(owner: str, shots: list[dict]) -> str:
+    """One link per app, in order of first appearance (two screenshots of the same app share a link)."""
+    repos = list(dict.fromkeys(s["repo"] for s in shots))
+    return " · ".join(f'<a href="https://github.com/{owner}/{r}">{escape(r)}</a>' for r in repos)
+
+
 def render_shots(config: dict, data: Data, lang: str = "en") -> str:
     """The composed strips (scripts/build_screens.py), each with a caption linking every app."""
     owner = config["owner"]
@@ -729,7 +735,7 @@ def render_shots(config: dict, data: Data, lang: str = "en") -> str:
             continue
         dark, light = strip_files(number)
         alt = escape(LABELS[lang]["shots"] + ": " + ", ".join(s["alt"] for s in shown), {chr(34): "&quot;"})
-        links = " · ".join(f'<a href="https://github.com/{owner}/{s["repo"]}">{escape(s["repo"])}</a>' for s in shown)
+        links = strip_links(owner, shown)
         blocks.append(f'<div align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="{dark}" />\n'
                       f'    <img width="{width}" src="{light}" alt="{alt}" />\n  </picture>\n  <br />\n  <sub>{links}</sub>\n</div>')
     return "\n\n".join(blocks)
