@@ -1,0 +1,5 @@
+# Accepted zizmor findings. Everything else is checked by the lint-workflows job.
+rules:
+  dangerous-triggers:
+    ignore:
+      - readme-watchdog.yml:8:3 # workflow_run only reads the conclusion of a run and opens or closes an issue; it checks out and runs no code from the triggering run
