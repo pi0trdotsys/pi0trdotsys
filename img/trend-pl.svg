@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="230" viewBox="0 0 700 230" role="img" aria-labelledby="t d">
+<title id="t">Trend w czasie</title>
+<desc id="d">Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie. pokrycie łańcucha dostaw 93.1%; zielone przebiegi na main 88%.</desc>
+<style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
+<rect x="1" y="1" width="698" height="228" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Trend w czasie</text>
+<line x1="56" y1="186.0" x2="550" y2="186.0" stroke="#3c3836" stroke-width="1"/>
+<text x="48" y="190.0" text-anchor="end" font-size="11" fill="#a89984">0%</text>
+<line x1="56" y1="119.0" x2="550" y2="119.0" stroke="#3c3836" stroke-width="1"/>
+<text x="48" y="123.0" text-anchor="end" font-size="11" fill="#a89984">50%</text>
+<line x1="56" y1="52.0" x2="550" y2="52.0" stroke="#3c3836" stroke-width="1"/>
+<text x="48" y="56.0" text-anchor="end" font-size="11" fill="#a89984">100%</text>
+<text x="56" y="204" font-size="11" fill="#a89984">2026-11-17</text>
+<text x="550" y="204" text-anchor="end" font-size="11" fill="#a89984">2026-12-11</text>
+<circle cx="550.0" cy="61.2" r="3.2" fill="#b8bb26" stroke="#b8bb26" stroke-width="1.5"/>
+<text x="562" y="78" font-size="22" font-weight="700" fill="#b8bb26">93.1%</text>
+<text x="562" y="95" font-size="11" fill="#a89984">pokrycie łańcucha</text>
+<text x="562" y="109" font-size="11" fill="#a89984">dostaw</text>
+<line x1="56.0" y1="52.0" x2="76.6" y2="52.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="76.6" y1="52.0" x2="97.2" y2="52.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="97.2" y1="52.0" x2="117.8" y2="52.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="117.8" y1="52.0" x2="282.4" y2="52.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="282.4" y1="52.0" x2="303.0" y2="186.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="303.0" y1="186.0" x2="405.9" y2="90.9" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="405.9" y1="90.9" x2="426.5" y2="65.4" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="426.5" y1="65.4" x2="447.1" y2="52.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="447.1" y1="52.0" x2="467.7" y2="64.1" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="467.7" y1="64.1" x2="488.2" y2="124.4" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="488.2" y1="124.4" x2="508.8" y2="147.1" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="508.8" y1="147.1" x2="529.4" y2="60.0" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="529.4" y1="60.0" x2="550.0" y2="68.1" stroke="#fabd2f" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<circle cx="56.0" cy="52.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="76.6" cy="52.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="97.2" cy="52.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="117.8" cy="52.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="282.4" cy="52.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="303.0" cy="186.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="405.9" cy="90.9" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="426.5" cy="65.4" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="447.1" cy="52.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="467.7" cy="64.1" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="488.2" cy="124.4" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="508.8" cy="147.1" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="529.4" cy="60.0" r="2" fill="#282828" stroke="#fabd2f" stroke-width="1.5"/>
+<circle cx="550.0" cy="68.1" r="3.2" fill="#fabd2f" stroke="#fabd2f" stroke-width="1.5"/>
+<text x="562" y="144" font-size="22" font-weight="700" fill="#fabd2f">88%</text>
+<text x="562" y="161" font-size="11" fill="#a89984">zielone przebiegi na</text>
+<text x="562" y="175" font-size="11" fill="#a89984">main</text>
+<text x="676" y="218" text-anchor="end" font-size="11" fill="#a89984">linia przerywana = odtworzone z historii przebiegów</text>
+</svg>

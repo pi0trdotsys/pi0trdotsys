@@ -1,0 +1,79 @@
+[
+ {
+  "backfilled": true,
+  "ci_green": 100,
+  "date": "2026-11-17"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 100,
+  "date": "2026-11-18"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 100,
+  "date": "2026-11-19"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 100,
+  "date": "2026-11-20"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 100,
+  "date": "2026-11-28"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 0,
+  "date": "2026-11-29"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 71,
+  "date": "2026-12-04"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 90,
+  "date": "2026-12-05"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 100,
+  "date": "2026-12-06"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 91,
+  "date": "2026-12-07"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 46,
+  "date": "2026-12-08"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 29,
+  "date": "2026-12-09"
+ },
+ {
+  "backfilled": true,
+  "ci_green": 94,
+  "date": "2026-12-10"
+ },
+ {
+  "ci_green": 88,
+  "ci_median_secs": 30,
+  "codeql": 42,
+  "date": "2026-12-11",
+  "dependabot": 53,
+  "dependabot_open": 85,
+  "license": 53,
+  "pinned": 53,
+  "repos": 53,
+  "with_flows": 53
+ }
+]

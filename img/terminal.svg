@@ -58,7 +58,7 @@
     <text x="230" y="158"><tspan class="grn b">Host      </tspan><tspan class="fg">Raspberry Pi 4, Lenovo Yoga 11e, ThinkPad</tspan></text>
   </g>
   <g class="fd" style="animation-delay:2.7s">
-    <text x="230" y="178"><tspan class="grn b">Uptime    </tspan><tspan class="fg">last push yesterday</tspan></text>
+    <text x="230" y="178"><tspan class="grn b">Uptime    </tspan><tspan class="fg">last push today</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.0s">
     <text x="230" y="198"><tspan class="grn b">Langs     </tspan><tspan class="fg">Kotlin, Python, TypeScript, C, VHDL</tspan></text>
