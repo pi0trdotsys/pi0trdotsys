@@ -93,13 +93,7 @@ What I actually build, run and keep starring:
   <br />
   <img width="700" src="img/trend.svg" alt="Trend over time: supply-chain coverage and green CI runs on main" />
   <br />
-  <img width="700" src="img/uptime.svg" alt="Uptime of my public apps: current status, response time and 30-day availability" />
-</div>
-
-**🏠 Self-hosted / Homelab**
-
-<div align="center">
-  <img width="700" src="img/homelab.svg" alt="Self-hosted services: what I run on my home server and which of them are public" />
+  <img width="700" src="img/homelab.svg" alt="Self-hosted at home: public services with live status, apps hosted elsewhere, private services by name" />
 </div>
 
 <!-- HOMELAB:START -->

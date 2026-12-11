@@ -665,50 +665,15 @@ def test_latency_band_is_coarse():
     assert [b.latency_band(x) for x in (None, 120, 700, 1500, 5000)] == ["-", "<0.5 s", "<1 s", "<3 s", ">3 s"]
 
 
-UP_SITES = [{"name": "Alpha", "url": "https://a"}, {"name": "Beta", "url": "https://b"}, {"name": "Gamma & Co", "url": "https://c"}]
-
-
-def test_uptime_tile_shows_status_latency_and_availability_in_both_languages():
-    probes = {"Alpha": {"ok": True, "ms": 120}, "Beta": {"ok": False, "ms": 40}, "Gamma & Co": {"ok": None, "ms": None}}
-    hist = [{"date": "2026-12-10", "uptime": {"Alpha": 120, "Beta": 0}}]
-    en = b.uptime_tile(UP_SITES, probes, hist, b.LABELS["en"], TODAY)
-    assert "up, answers in under 0.5 s, 1 day of data collected" in en and "down, 1 day of data collected" in en and ">unknown<" in en and "Gamma &amp; Co" in en
-    assert "100% / 30 d" not in en and "0% / 30 d" not in en  # one sample is not 30-day availability
-    assert "#b8bb26" in en and "#fb4934" in en and en.count("<circle") == 3 and "<svg" in en and "—" not in en
-    pl = b.uptime_tile(UP_SITES, probes, hist, b.LABELS["pl"], TODAY)
-    assert "działa" in pl and "nie działa" in pl and "brak danych" in pl and "Dostępność" in pl and "odpowiada w mniej niż 0.5 s, 1 dzień zbierania danych" in pl
-    assert b.uptime_tile(UP_SITES, probes, hist, b.LABELS["en"], TODAY) == en  # deterministic
-    assert "green = up, red = down, grey = unknown" in en and "after 7 days" in en and "kropka" not in en.lower()  # legend explains dots and the 7-day rule
-    assert "Kropka: zielona = działa" in pl and "po 7 dniach" in pl
-
-
-def test_uptime_tile_shows_availability_from_seven_samples_and_stays_compact_for_few_sites():
-    sites = UP_SITES[:2]
-    probes = {"Alpha": {"ok": True, "ms": 120}, "Beta": {"ok": True, "ms": 700}}
-    hist = [{"date": f"2026-12-{d:02d}", "uptime": {"Alpha": 100, "Beta": 0 if d == 3 else 100}} for d in range(1, 8)]
-    en = b.uptime_tile(sites, probes, hist, b.LABELS["en"], TODAY)
-    assert "up, answers in under 0.5 s, 100% available over 30 days" in en and "up, answers in under 1 s, 86% available over 30 days" in en and "of data collected" not in en
-    assert 'height="146"' in en and en.count("<circle") == 2  # one line per site, short tile
-    assert "zbierania danych" not in b.uptime_tile(sites, probes, hist, b.LABELS["pl"], TODAY)
-    many = b.uptime_tile(UP_SITES + [{"name": "D", "url": "https://d"}], {}, [], b.LABELS["en"], TODAY)
-    assert many.count("<circle") == 4 and 'height="180"' in many  # two columns again from four sites
-
-
-def test_uptime_images_need_config_outputs_and_probes():
-    cfg = {**CONFIG, "uptime": {"sites": UP_SITES}, "outputs": [{"lang": "en", "uptime": "img/uptime.svg"}]}
-    probes = {s["name"]: {"ok": True, "ms": 10} for s in UP_SITES}
-    assert "img/uptime.svg" in b.art_files(cfg, make_data(), Path("."), {}, TODAY, None, [], probes)
-    assert "img/uptime.svg" not in b.art_files(cfg, make_data(), Path("."), {}, TODAY, None, [], None)
-    assert "img/uptime.svg" not in b.art_files({**cfg, "uptime": None}, make_data(), Path("."), {}, TODAY, None, [], probes)
-
-
 # ── homelab section ─────────────────────────────────────────────────────────
 HOMELAB = {"homelab": {"services": [
-    {"name": "Alpha", "kind": "public", "text": "Music server", "text_pl": "Serwer muzyki", "stack": "Navidrome", "repo": "Alpha-Docs"},
+    {"name": "Alpha", "kind": "public", "text": "Music server", "text_pl": "Serwer muzyki", "stack": "Navidrome", "repo": "Alpha-Docs", "probe_url": "https://a.example"},
     {"name": "Beta & Co", "kind": "public", "text": "Media server", "stack": "Jellyfin"},
     {"name": "Gamma", "kind": "private", "text": "SECRET DETAIL", "stack": "SECRET STACK"},
     {"name": "Delta", "kind": "private"},
-]}}
+], "elsewhere": [{"name": "Eps", "probe_url": "https://e.example"}, {"name": "Zeta"}]}}
+PROBES = {"Alpha": {"ok": True, "ms": 120}, "Eps": {"ok": False, "ms": 40}}
+UP_HIST = [{"date": "2026-12-10", "uptime": {"Alpha": 120, "Eps": 0}}]
 
 
 def test_homelab_counts_and_summary_come_from_the_config():
@@ -723,9 +688,38 @@ def test_homelab_tile_describes_public_services_and_shows_private_ones_by_name_o
     assert "Music server" in en and "Navidrome" in en and "Beta &amp; Co" in en and "Gamma" in en and "Delta" in en
     assert "SECRET" not in en and "SECRET" not in b.homelab_tile(HOMELAB, "pl")  # a private service never leaks text or stack
     assert "4 services on one home server" in en and "—" not in en and en.startswith("<svg")
+    assert en.count("4 services on one home server") == 2  # subtitle and the accessible description, once each
     pl = b.homelab_tile(HOMELAB, "pl")
     assert "Serwer muzyki" in pl and "Media server" in pl and "publiczna" in pl  # falls back to the English text
     assert b.homelab_tile(HOMELAB, "en") == en and b.homelab_tile({}, "en") is None
+
+
+def test_probed_service_shows_live_status_on_its_card_and_the_rest_stays_grey():
+    en = b.homelab_tile(HOMELAB, "en", PROBES, UP_HIST, TODAY)
+    assert "up, under 0.5 s" in en and "1 day of data collected" in en and "#b8bb26" in en
+    assert en.count("#b8bb26") >= 3 and "100% available" not in en  # one sample is not 30-day availability
+    assert "Hosted elsewhere".upper() in en.upper() and "Eps" in en and "down, 1 day of data collected" in en and "#fb4934" in en
+    assert "Zeta" in en and "not monitored" not in en  # no probe: grey dot, no status text, never a fake green
+
+    plain = b.homelab_tile(HOMELAB, "en", {}, [], TODAY)  # probes failed or missing: unknown, never a failed build
+    assert "#b8bb26" not in plain and "no data" in plain and "up, under" not in plain
+    pl = b.homelab_tile(HOMELAB, "pl", PROBES, UP_HIST, TODAY)
+    assert "działa, poniżej 0.5 s" in pl and "1 dzień zbierania danych" in pl and "Hostowane gdzie indziej".upper() in pl.upper() and "Kropka: zielona" in pl
+    assert "green = up, red = down, grey = no data" in en and "after 7 days" in en
+
+
+def test_probe_status_shows_availability_from_seven_samples_only():
+    lab = b.LABELS["en"]
+    hist = [{"date": f"2026-12-{d:02d}", "uptime": {"Alpha": 700 if d != 3 else 0}} for d in range(1, 8)]
+    assert b.probe_status("Alpha", PROBES, hist, lab, TODAY)[1:] == ("up, under 0.5 s", "86% available over 30 days", "ok")
+    assert b.probe_status("Alpha", PROBES, hist[:6], lab, TODAY)[2] == "6 days of data collected"
+    assert b.probe_status("Nope", {}, [], lab, TODAY) == ("#a89984", "no data", "", "?")
+    assert b.probe_status("Alpha", PROBES, hist, b.LABELS["pl"], TODAY)[1:3] == ("działa, poniżej 0.5 s", "86% dostępności przez 30 dni")
+
+
+def test_probe_targets_come_from_the_service_entries():
+    assert b.probe_targets(HOMELAB) == [{"name": "Alpha", "url": "https://a.example"}, {"name": "Eps", "url": "https://e.example"}]
+    assert b.probe_targets({}) == [] and b.homelab_counts(HOMELAB) == (4, 2)  # elsewhere apps are not counted as home services
 
 
 def test_homelab_tile_has_no_private_section_when_everything_is_public():
@@ -737,9 +731,10 @@ def test_homelab_tile_has_no_private_section_when_everything_is_public():
 def test_homelab_markdown_links_the_repos_and_the_block_and_image_are_optional():
     cfg = {**CONFIG, **HOMELAB}
     md = b.render_homelab(cfg, "en", make_data())
-    assert "2 public through Cloudflare tunnels." in md and "Gamma" not in md
+    assert "Cloudflare" not in md and "Gamma" not in md and "services on one" not in md  # the summary lives in the tile only
+    assert md.count("<a ") == 1
     assert f'href="https://github.com/{CONFIG["owner"]}/Alpha-Docs">Alpha-Docs</a>' in md
-    assert b.render_homelab(CONFIG, "en", make_data()) == ""
+    assert b.render_homelab(CONFIG, "en", make_data()) == "" and b.render_homelab({**CONFIG, **{"homelab": {"services": [{"name": "X", "kind": "public"}]}}}, "en", make_data()) == ""
     assert "Dokumentacja i klienci" in b.render_homelab(cfg, "pl", make_data())
     tpl = "a\n<!-- HOMELAB:START -->\n<!-- HOMELAB:END -->\nb\n"
     assert "Alpha-Docs" in b.build(cfg, "en", tpl, make_data())
@@ -755,6 +750,9 @@ def test_homelab_config_in_the_repo_leaks_no_internals():
     cfg = json.loads((root / "profile.config.json").read_text(encoding="utf-8"))
     services = cfg["homelab"]["services"]
     text = json.dumps(services).lower()
-    assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b|:\d{2,5}\b|\.ts\.net|https?://|tunnel|localhost", text)  # no IPs, ports, URLs or topology
+    assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b|:\d{2,5}\b|\.ts\.net|tunnel|localhost", re.sub(r"https://(piterfy\.prosinski\.eu|bezfiltra\.beer)", "", text))  # no IPs, ports, URLs or topology
     assert all(s["kind"] in ("public", "private") for s in services)
     assert all(set(s) <= {"name", "kind", "stack"} for s in services if s["kind"] == "private")  # private: name, never a description
+    urls = [s["probe_url"] for s in services + cfg["homelab"]["elsewhere"] if s.get("probe_url")]
+    assert urls == ["https://piterfy.prosinski.eu", "https://bezfiltra.beer"]  # the only hostnames that appear in the profile
+    assert "uptime" not in cfg and not any("uptime" in o for o in cfg["outputs"])
