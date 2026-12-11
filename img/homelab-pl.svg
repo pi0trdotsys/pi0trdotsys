@@ -11,7 +11,7 @@
 <text x="336" y="92" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · publiczna</text>
 <text x="38" y="112" font-size="12" fill="#ebdbb2">Streaming muzyki z automatycznym DJ-em,</text>
 <text x="38" y="127" font-size="12" fill="#ebdbb2">importerem, odkrywaniem i zdalnym sterowaniem.</text>
-<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 0.5 s</text>
+<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 3 s</text>
 <text x="336" y="146" text-anchor="end" font-size="11" fill="#a89984">1 dzień zbierania danych</text>
 <text x="38" y="163" font-size="11" fill="#a89984" class="m">Navidrome, beets, Caddy</text>
 <rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
@@ -20,7 +20,7 @@
 <text x="664" y="92" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · publiczna</text>
 <text x="366" y="112" font-size="12" fill="#ebdbb2">Własny interfejs czatu do modeli językowych</text>
 <text x="366" y="127" font-size="12" fill="#ebdbb2">uruchamianych lokalnie przez Ollamę.</text>
-<text x="366" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 0.5 s</text>
+<text x="366" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 1 s</text>
 <text x="664" y="146" text-anchor="end" font-size="11" fill="#a89984">1 dzień zbierania danych</text>
 <text x="366" y="163" font-size="11" fill="#a89984" class="m">React, Node.js, Ollama</text>
 <rect x="24" y="184" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>

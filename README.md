@@ -79,11 +79,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/7c93e89a1961996fe3e2aa59ccaef331f49568a9) - Cutline: edytor wideo w przegladarce (PWA) (2026-12-11)
 - 🔧 [**chrome-theme-night-city**](https://github.com/pi0trdotsys/chrome-theme-night-city/commit/172c26e7ea68413b450d20cffc7d4b7e44880b01) - feat: add Night City raw yellow Chrome theme (2026-12-11)
 - 🔧 [**Checkers-Python-Tkinter**](https://github.com/pi0trdotsys/Checkers-Python-Tkinter/commit/52b16845477ef1662ab4c002ebde03d6e981f999) - ci: lint workflows with actionlint and zizmor (#8) (2026-12-11)
 - 🔧 [**Cyber-Guesser**](https://github.com/pi0trdotsys/Cyber-Guesser/commit/f3a3ae1c19dae06c28634147de46fb83eaddd134) - ci: lint workflows with actionlint and zizmor (#12) (2026-12-11)
 - 🔧 [**Cyberdeck-RPi-4**](https://github.com/pi0trdotsys/Cyberdeck-RPi-4/commit/26c1333ed7629050fa95c346ecdd2d935947159b) - ci: lint workflows with actionlint and zizmor (#7) (2026-12-11)
-- 🔧 [**Cyberpunk-TWatch-S3**](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3/commit/327a5f85790147b68e56bb802c724f91751446cd) - ci: lint workflows with actionlint and zizmor (#4) (2026-12-11)
 <!-- NOW:END -->
 
 </details>
@@ -138,7 +138,7 @@ What I actually build, run and keep starring:
 - **Scripts & converters** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Apps & games** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
 - **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
-- **New and uncategorised** - [chrome-theme-night-city](https://github.com/pi0trdotsys/chrome-theme-night-city) · [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
+- **New and uncategorised** - [chrome-theme-night-city](https://github.com/pi0trdotsys/chrome-theme-night-city) · [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [cutline](https://github.com/pi0trdotsys/cutline) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
 <!-- MORE:END -->
 
 </details>
