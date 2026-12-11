@@ -52,11 +52,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**ci-workflows**](https://github.com/pi0trdotsys/ci-workflows/commit/c33d273ddcd5d70a9ec3d5c7bcccdd788810883b) - ci: add dependency-review and OSV-Scanner reusable workflows (#4) (2026-12-11)
-- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/2af225b9ada2dfb1e4e5ac81d4d0ba24761121fd) - ci: run the informational macOS ops job only nightly and on demand (2026-12-11)
-- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/cbb24f85d29e03cf5efcb6fda7b8c1c9a5923209) - Wersja 0.6.0-beta.24 (nowe sygnały, krzywa i stopka w poziomie) (2026-12-11)
-- 🔧 [**YT-Downloader-Exe**](https://github.com/pi0trdotsys/YT-Downloader-Exe/commit/9a1d3f93e63ffc1295f8e9e69461f7205d234ede) - feat: macOS/Linux builds and UX polish (#11) (2026-12-11)
-- 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/04599a2cc665db2644aa689380d6b98a07009928) - Add v3: patterns, automation, EQ, sharing, English UI, themes, a11y and touch (2026-12-11)
+- 🔧 [**Zarobki-Widget**](https://github.com/pi0trdotsys/Zarobki-Widget/commit/6e767527c4b2e78f94ba0335ac9a0b63e7d4facb) - docs: add CODEOWNERS and issue templates (#7) (2026-12-11)
+- 🔧 [**Zlotowka-OS**](https://github.com/pi0trdotsys/Zlotowka-OS/commit/f6c80068a5ef93ad8bf812c1c6dd413e76464ac2) - docs: add CODEOWNERS and issue templates (#11) (2026-12-11)
+- 🔧 [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer/commit/1a15ab9f2004de0acb68fa3195f06f78ef2d8e60) - docs: add CODEOWNERS and issue templates (#6) (2026-12-11)
+- 🔧 [**Number-System-Converter-Qt**](https://github.com/pi0trdotsys/Number-System-Converter-Qt/commit/6ecb52b8153f88843ff30c43950d0ac96368a68b) - docs: add CODEOWNERS and issue templates (#4) (2026-12-11)
+- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/0b25712e050b0ab91d952b31529e8ebe9e713f51) - docs: add CODEOWNERS and issue templates (#14) (2026-12-11)
 <!-- NOW:END -->
 
 </details>

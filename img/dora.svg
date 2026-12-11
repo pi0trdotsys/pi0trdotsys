@@ -9,7 +9,7 @@
 <text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#a89984">15.7</text>
 <text x="220" y="111" text-anchor="middle" font-size="12" fill="#a89984">pre-releases per</text>
 <text x="220" y="126" text-anchor="middle" font-size="12" fill="#a89984">month</text>
-<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">20m</text>
+<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">21m</text>
 <text x="350" y="111" text-anchor="middle" font-size="12" fill="#a89984">median PR open</text>
 <text x="350" y="126" text-anchor="middle" font-size="12" fill="#a89984">to merge</text>
 <text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">300</text>
