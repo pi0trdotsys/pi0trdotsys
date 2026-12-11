@@ -49,7 +49,7 @@ LABELS = {
         "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
         "trend_title": "Trend over time", "trend_supply": "supply-chain coverage", "trend_ci": "green runs on main", "trend_empty": "Collecting data, check back in a few days.", "trend_note": "dashed = reconstructed from run history",
         "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
-        "up_title": "Uptime of my public apps", "up_up": "up", "up_down": "down", "up_unknown": "unknown", "up_avail": "30 d", "up_note": "probed on every refresh, availability from daily samples",
+        "up_title": "Uptime of my public apps", "up_up": "up", "up_down": "down", "up_unknown": "unknown", "up_avail": "30 d", "up_days": "{n} d of data", "up_note": "probed on every refresh, availability from daily samples",
         "up_desc": "Current status, response time and 30-day availability of my publicly hosted apps.",
     },
     "pl": {
@@ -61,7 +61,7 @@ LABELS = {
         "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
         "trend_title": "Trend w czasie", "trend_supply": "pokrycie łańcucha dostaw", "trend_ci": "zielone przebiegi na main", "trend_empty": "Zbieram dane, zajrzyj za kilka dni.", "trend_note": "linia przerywana = odtworzone z historii przebiegów",
         "trend_desc": "Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie.",
-        "up_title": "Dostępność moich publicznych aplikacji", "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "30 d", "up_note": "sprawdzane przy każdym odświeżeniu, dostępność z próbek dziennych",
+        "up_title": "Dostępność moich publicznych aplikacji", "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "30 d", "up_days": "{n} d danych", "up_note": "sprawdzane przy każdym odświeżeniu, dostępność z próbek dziennych",
         "up_desc": "Bieżący status, czas odpowiedzi i 30-dniowa dostępność moich publicznie hostowanych aplikacji.",
     },
 }
@@ -518,11 +518,19 @@ def uptime_sample(probes: dict[str, dict]) -> dict[str, int]:
     return {name: (r["ms"] if r["ok"] else 0) for name, r in probes.items() if r.get("ok") is not None}
 
 
-def availability(history: list[dict], name: str, today: date, days: int = 30) -> int | None:
-    """Percent of the daily samples of the last `days` days in which the site was up; None without a single sample."""
+MIN_AVAIL_SAMPLES = 7  # fewer daily samples than this say nothing about 30-day availability
+
+
+def uptime_samples(history: list[dict], name: str, today: date, days: int = 30) -> list[int]:
+    """The daily samples (latency ms, 0 = down) of the last `days` days for one site."""
     cut = (today - timedelta(days=days)).isoformat()
-    samples = [e["uptime"][name] for e in history if e["date"] > cut and isinstance(e.get("uptime"), dict) and name in e["uptime"]]
-    return round(100 * sum(1 for v in samples if v) / len(samples)) if samples else None
+    return [e["uptime"][name] for e in history if e["date"] > cut and isinstance(e.get("uptime"), dict) and name in e["uptime"]]
+
+
+def availability(history: list[dict], name: str, today: date, days: int = 30, min_samples: int = MIN_AVAIL_SAMPLES) -> int | None:
+    """Percent of the daily samples of the last `days` days in which the site was up; None while there are fewer than `min_samples`."""
+    samples = uptime_samples(history, name, today, days)
+    return round(100 * sum(1 for v in samples if v) / len(samples)) if len(samples) >= min_samples else None
 
 
 def latency_band(ms: int | None) -> str:
@@ -540,7 +548,9 @@ def uptime_tile(sites: list[dict], probes: dict[str, dict], history: list[dict],
         r = probes.get(site["name"]) or {"ok": None, "ms": None}
         status, colour = (lab["up_up"], "#b8bb26") if r["ok"] else (lab["up_down"], "#fb4934") if r["ok"] is False else (lab["up_unknown"], "#a89984")
         pct = availability(history, site["name"], today)
-        detail = " · ".join([status] + ([latency_band(r["ms"])] if r["ok"] else []) + ([f"{pct}% / {lab['up_avail']}"] if pct is not None else []))
+        n = len(uptime_samples(history, site["name"], today))
+        coverage = [f"{pct}% / {lab['up_avail']}"] if pct is not None else [lab["up_days"].format(n=n)] if n else []
+        detail = " · ".join([status] + ([latency_band(r["ms"])] if r["ok"] else []) + coverage)
         rows.append((site["name"], colour, detail))
     known = [f"{n} {'ok' if c == '#b8bb26' else 'no' if c == '#fb4934' else '?'}" for n, c, _ in rows]
     return build_art.uptime_svg(lab["up_title"], f"{lab['up_desc']} {', '.join(known)}.", rows, lab["up_note"])

@@ -335,15 +335,28 @@ def trend_svg(title: str, desc: str, series: list[dict], empty: str, note: str) 
 
 
 def uptime_svg(title: str, desc: str, rows: list[tuple[str, str, str]], note: str) -> str:
-    """rows: (name, status colour, detail line). Two columns of status dots, filled column by column."""
-    w, col_w, row_h, top = 700, 326, 46, 52
-    per_col = (len(rows) + 1) // 2
-    h = top + per_col * row_h + 36
+    """rows: (name, status colour, detail line). Up to 3 rows: one compact line each (name left, detail right).
+    More: two columns of status dots, filled column by column."""
+    w = 700
+    compact = len(rows) <= 3
+    if compact:
+        row_h, top = 34, 48
+        h = top + len(rows) * row_h + 30
+    else:
+        col_w, row_h, top = 326, 46, 52
+        per_col = (len(rows) + 1) // 2
+        h = top + per_col * row_h + 36
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
            f'<title id="t">{q(title)}</title>', f'<desc id="d">{q(desc)}</desc>', f'<style>text{{font-family:{FONT}}}</style>',
            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
            f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>']
     for i, (name, colour, detail) in enumerate(rows):
+        if compact:
+            y = top + i * row_h
+            out.append(f'<circle cx="31" cy="{y + 9}" r="6" fill="{colour}"/>')
+            out.append(f'<text x="46" y="{y + 14}" font-size="15" font-weight="600" fill="{TEXT}">{q(name)}</text>')
+            out.append(f'<text x="{w - 24}" y="{y + 14}" text-anchor="end" font-size="13" fill="{DIM}">{q(detail)}</text>')
+            continue
         x = 24 + (i // per_col) * (col_w + 2)
         y = top + (i % per_col) * row_h
         out.append(f'<circle cx="{x + 7}" cy="{y + 9}" r="6" fill="{colour}"/>')
