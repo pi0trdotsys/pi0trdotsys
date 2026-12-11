@@ -6,7 +6,7 @@
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Uptime of my public apps</text>
 <circle cx="31" cy="57" r="6" fill="#b8bb26"/>
 <text x="46" y="62" font-size="15" font-weight="600" fill="#ebdbb2">Piterfy</text>
-<text x="676" y="62" text-anchor="end" font-size="13" fill="#a89984">up · &lt;3 s · 1 d of data</text>
+<text x="676" y="62" text-anchor="end" font-size="13" fill="#a89984">up, answers in under 3 s, 1 day of data collected</text>
 <circle cx="31" cy="91" r="6" fill="#b8bb26"/>
 <text x="46" y="96" font-size="15" font-weight="600" fill="#ebdbb2">Bez Filtra</text>
 <text x="676" y="96" text-anchor="end" font-size="13" fill="#a89984">up, answers in under 1 s, 1 day of data collected</text>
