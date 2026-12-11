@@ -49,7 +49,10 @@ LABELS = {
         "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
         "trend_title": "Trend over time", "trend_supply": "supply-chain coverage", "trend_ci": "green runs on main", "trend_empty": "Collecting data, check back in a few days.", "trend_note": "dashed = reconstructed from run history",
         "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
-        "up_title": "Uptime of my public apps", "up_up": "up", "up_down": "down", "up_unknown": "unknown", "up_avail": "30 d", "up_days": "{n} d of data", "up_note": "probed on every refresh, availability from daily samples",
+        "up_title": "Uptime of my public apps", "up_up": "up", "up_down": "down", "up_unknown": "unknown", "up_avail": "{pct}% available over 30 days", "up_days": "{n} days of data collected", "up_day": "{n} day of data collected",
+        "up_under": "answers in under {t}", "up_over": "answers in over {t}", "up_note": "Dot: green = up, red = down, grey = unknown. The 30-day percentage appears after 7 days of data.",
+        "hl_title": "Self-hosted at home", "hl_summary": "{n} services on one home server, {m} public through Cloudflare tunnels", "hl_public": "public", "hl_private": "Private, not exposed to the internet", "hl_links": "Docs and clients",
+        "hl_desc": "Services I run on my home server: public ones with a short description, private ones by name only.",
         "up_desc": "Current status, response time and 30-day availability of my publicly hosted apps.",
     },
     "pl": {
@@ -61,7 +64,10 @@ LABELS = {
         "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
         "trend_title": "Trend w czasie", "trend_supply": "pokrycie łańcucha dostaw", "trend_ci": "zielone przebiegi na main", "trend_empty": "Zbieram dane, zajrzyj za kilka dni.", "trend_note": "linia przerywana = odtworzone z historii przebiegów",
         "trend_desc": "Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie.",
-        "up_title": "Dostępność moich publicznych aplikacji", "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "30 d", "up_days": "{n} d danych", "up_note": "sprawdzane przy każdym odświeżeniu, dostępność z próbek dziennych",
+        "up_title": "Dostępność moich publicznych aplikacji", "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "{pct}% dostępności przez 30 dni", "up_days": "{n} dni zbierania danych", "up_day": "{n} dzień zbierania danych",
+        "up_under": "odpowiada w mniej niż {t}", "up_over": "odpowiada w ponad {t}", "up_note": "Kropka: zielona = działa, czerwona = nie działa, szara = brak danych. Procent z 30 dni pojawia się po 7 dniach danych.",
+        "hl_title": "Hostuję u siebie w domu", "hl_summary": "{n} usług na jednym serwerze domowym, {m} publicznych przez tunele Cloudflare", "hl_public": "publiczna", "hl_private": "Prywatne, niewystawione do internetu", "hl_links": "Dokumentacja i klienci",
+        "hl_desc": "Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem, prywatne tylko z nazwy.",
         "up_desc": "Bieżący status, czas odpowiedzi i 30-dniowa dostępność moich publicznie hostowanych aplikacji.",
     },
 }
@@ -540,6 +546,13 @@ def latency_band(ms: int | None) -> str:
     return "<0.5 s" if ms < 500 else "<1 s" if ms < 1000 else "<3 s" if ms < 3000 else ">3 s"
 
 
+def latency_phrase(ms: int | None, lab: dict) -> str:
+    band = latency_band(ms)
+    if band == "-":
+        return ""
+    return lab["up_over"].format(t=band[1:]) if band.startswith(">") else lab["up_under"].format(t=band[1:])
+
+
 def uptime_tile(sites: list[dict], probes: dict[str, dict], history: list[dict], lab: dict, today: date) -> str:
     import build_art
 
@@ -549,11 +562,48 @@ def uptime_tile(sites: list[dict], probes: dict[str, dict], history: list[dict],
         status, colour = (lab["up_up"], "#b8bb26") if r["ok"] else (lab["up_down"], "#fb4934") if r["ok"] is False else (lab["up_unknown"], "#a89984")
         pct = availability(history, site["name"], today)
         n = len(uptime_samples(history, site["name"], today))
-        coverage = [f"{pct}% / {lab['up_avail']}"] if pct is not None else [lab["up_days"].format(n=n)] if n else []
-        detail = " · ".join([status] + ([latency_band(r["ms"])] if r["ok"] else []) + coverage)
+        coverage = [lab["up_avail"].format(pct=pct)] if pct is not None else [(lab["up_day"] if n == 1 else lab["up_days"]).format(n=n)] if n else []
+        detail = ", ".join([status] + ([latency_phrase(r["ms"], lab)] if r["ok"] else []) + coverage)
         rows.append((site["name"], colour, detail))
     known = [f"{n} {'ok' if c == '#b8bb26' else 'no' if c == '#fb4934' else '?'}" for n, c, _ in rows]
     return build_art.uptime_svg(lab["up_title"], f"{lab['up_desc']} {', '.join(known)}.", rows, lab["up_note"])
+
+
+# ── homelab: what I host, straight from the config (no network) ─────────────
+def homelab_services(config: dict) -> list[dict]:
+    return [s for s in (config.get("homelab") or {}).get("services", []) if s.get("name")]
+
+
+def homelab_counts(config: dict) -> tuple[int, int]:
+    """(all services, public ones)"""
+    services = homelab_services(config)
+    return len(services), sum(1 for s in services if s.get("kind") == "public")
+
+
+def homelab_summary(config: dict, lang: str) -> str:
+    n, m = homelab_counts(config)
+    return LABELS[lang]["hl_summary"].format(n=n, m=m)
+
+
+def homelab_tile(config: dict, lang: str) -> str | None:
+    import build_art
+
+    services, lab = homelab_services(config), LABELS[lang]
+    if not services:
+        return None
+    public = [(s["name"], pick_text(s, "text", lang), s.get("stack", "")) for s in services if s.get("kind") == "public"]
+    private = [s["name"] for s in services if s.get("kind") != "public"]  # private services: the name only, never a description
+    summary = homelab_summary(config, lang)
+    return build_art.homelab_svg(lab["hl_title"], f"{lab['hl_desc']} {summary}.", summary, public, private, lab["hl_public"], lab["hl_private"])
+
+
+def render_homelab(config: dict, lang: str, data: Data) -> str:
+    """Markdown under the tile: the one-line summary and links to the public repos that belong to the services."""
+    if not homelab_services(config):
+        return ""
+    owner, lab = config["owner"], LABELS[lang]
+    links = [f"<a href=\"https://github.com/{owner}/{s['repo']}\">{s['repo']}</a>" for s in homelab_services(config) if s.get("repo")]
+    return f"<p align=\"center\"><b>{homelab_summary(config, lang)}.</b>" + (f"<br />{lab['hl_links']}: " + ", ".join(links) if links else "") + "</p>"
 
 
 # ── pure rendering (unit-tested) ────────────────────────────────────────────
@@ -820,7 +870,7 @@ def build(config: dict, lang: str, template: str, data: Data, today: date | None
     today = today or datetime.now(timezone.utc).date()
     blocks = {"LATEST": render_latest(config, lang, data), "NOW": render_now(config, lang, data), "SHOTS": render_shots(config, data, lang),
               "SPOTLIGHT": render_spotlight(config, lang, data, today), "CARDS": render_cards(config, lang, data), "CONTRIB": render_contrib(config, lang, data),
-              "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data)}
+              "FEATURED": render_featured(config, lang, data), "MORE": render_groups(config, lang, data), "HOMELAB": render_homelab(config, lang, data)}
     for name, content in blocks.items():
         if f"<!-- {name}:START -->" in out:  # a template may omit a block
             out = fill_block(out, name, content)
@@ -898,6 +948,10 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
             files[out["trend"]] = trend_tile(history, lab)
         if out.get("uptime") and config.get("uptime") and probes is not None:
             files[out["uptime"]] = uptime_tile(config["uptime"]["sites"], probes, history or [], lab, today)
+        if out.get("homelab"):
+            tile_svg = homelab_tile(config, lang)
+            if tile_svg:
+                files[out["homelab"]] = tile_svg
         if out.get("infra"):
             spec = infra_spec(config, lang)
             if spec:

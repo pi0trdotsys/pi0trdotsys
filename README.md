@@ -138,6 +138,16 @@ What I actually build, run and keep starring:
   <img width="700" src="img/uptime.svg" alt="Uptime of my public apps: current status, response time and 30-day availability" />
 </div>
 
+**🏠 Self-hosted / Homelab**
+
+<div align="center">
+  <img width="700" src="img/homelab.svg" alt="Self-hosted services: what I run on my home server and which of them are public" />
+</div>
+
+<!-- HOMELAB:START -->
+<p align="center"><b>9 services on one home server, 4 public through Cloudflare tunnels.</b><br />Docs and clients: <a href="https://github.com/pi0trdotsys/Piterfy-Docs">Piterfy-Docs</a>, <a href="https://github.com/pi0trdotsys/piterflix-android">piterflix-android</a></p>
+<!-- HOMELAB:END -->
+
 ---
 
 ## 🛠 Stack
