@@ -67,7 +67,7 @@
     <text x="230" y="218"><tspan class="grn b">Repos     </tspan><tspan class="fg">54 public, 27 with releases</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.6s">
-    <text x="230" y="238"><tspan class="grn b">Latest    </tspan><tspan class="org b">YT-Downloader-Exe v1.0.0</tspan></text>
+    <text x="230" y="238"><tspan class="grn b">Latest    </tspan><tspan class="org b">ci-workflows v1.1.0</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.9s">
     <text x="230" y="258"><tspan class="grn b">Pair      </tspan><tspan class="org b">Claude Code</tspan></text>
