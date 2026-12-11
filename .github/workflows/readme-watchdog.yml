@@ -1,0 +1,90 @@
+name: README watchdog
+
+# Opens a GitHub issue when the "Build README" workflow keeps failing on main, and closes it
+# again once the workflow recovers. The issue notification is the alert: no secrets, no
+# webhooks, no third-party services. workflow_run workflows always run from the default branch.
+
+on:
+  workflow_run:
+    workflows: ['Build README']
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: readme-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Watch README build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Only real runs on main (not pull requests); cancelled or skipped runs say nothing.
+    if: >-
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'success')
+    permissions:
+      issues: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
+      CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+      RUN_URL: ${{ github.event.workflow_run.html_url }}
+      TITLE: Build README failing
+    steps:
+      - name: Open, update or close the alert issue
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # Open issue with the exact title, if any (title search is fuzzy, so match exactly).
+          issue=$(gh issue list --state open --limit 100 --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+
+          if [ "$CONCLUSION" = "success" ]; then
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body "Recovered: the README build succeeded again ($RUN_URL)."
+              gh issue close "$issue"
+            else
+              echo "Build succeeded and no alert issue is open"
+            fi
+            exit 0
+          fi
+
+          # Failure: act only if the two most recent finished runs on main both failed
+          # (cancelled and skipped runs are ignored).
+          mapfile -t recent < <(gh api \
+            "repos/$GH_REPO/actions/workflows/$WORKFLOW_ID/runs?branch=main&status=completed&per_page=10" \
+            --jq '[.workflow_runs[] | select(.event != "pull_request" and (.conclusion == "failure" or .conclusion == "success"))][:2][] | "\(.conclusion) \(.html_url)"')
+
+          if [ "${#recent[@]}" -lt 2 ] || [ "${recent[0]%% *}" != failure ] || [ "${recent[1]%% *}" != failure ]; then
+            echo "Not two failures in a row yet, nothing to do"
+            exit 0
+          fi
+          url1=${recent[0]#* }
+          url2=${recent[1]#* }
+
+          if [ -z "$issue" ]; then
+            gh issue create --title "$TITLE" --body "The README refresh failed twice in a row on main:
+
+          - $url1
+          - $url2
+
+          The profile README is no longer being regenerated. This issue closes itself when the workflow succeeds again."
+            exit 0
+          fi
+
+          # Issue already open: add a short reminder, at most one per day
+          # (compare against the newest comment, or the issue itself if it has none).
+          last=$(gh issue view "$issue" --json createdAt,comments \
+            --jq '([.createdAt] + [.comments[].createdAt]) | max')
+          if [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 86400 ]; then
+            echo "Issue #$issue was updated within the last day, not commenting again"
+            exit 0
+          fi
+          gh issue comment "$issue" --body "Still failing: $url1"
