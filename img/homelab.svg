@@ -1,47 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="454" viewBox="0 0 700 454" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="509" viewBox="0 0 700 509" role="img" aria-labelledby="t d">
 <title id="t">Self-hosted at home</title>
-<desc id="d">Services I run on my home server: public ones with a short description and live status, private ones by name only. 9 services on one home server, 4 public through Cloudflare tunnels. Piterfy ok, Bez Filtra ok.</desc>
+<desc id="d">Services I run on my home server: public ones with a short description and live status, private ones by name only. 11 services on 3 machines, 5 public through Cloudflare tunnels. Piterfy ok, Bez Filtra ok.</desc>
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}text.m{font-family:"Fira Code", "DejaVu Sans Mono", "Cascadia Mono", Consolas, Menlo, monospace}</style>
-<rect x="1" y="1" width="698" height="452" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<rect x="1" y="1" width="698" height="507" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Self-hosted at home</text>
-<text x="24" y="50" font-size="13" fill="#a89984">9 services on one home server, 4 public through Cloudflare tunnels</text>
+<text x="24" y="50" font-size="13" fill="#a89984">11 services on 3 machines, 5 public through Cloudflare tunnels</text>
 <rect x="24" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
 <circle cx="40" cy="87" r="5" fill="#b8bb26"/>
 <text x="54" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterfy</text>
-<text x="336" y="92" text-anchor="end" font-size="11" fill="#a89984">public</text>
+<text x="336" y="92" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · public</text>
 <text x="38" y="112" font-size="12" fill="#ebdbb2">Music streaming with an automatic DJ, importer,</text>
 <text x="38" y="127" font-size="12" fill="#ebdbb2">discovery and remote control.</text>
 <text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">up, under 0.5 s</text>
 <text x="336" y="146" text-anchor="end" font-size="11" fill="#a89984">1 day of data collected</text>
 <text x="38" y="163" font-size="11" fill="#a89984" class="m">Navidrome, beets, Caddy</text>
-<rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
-<circle cx="368" cy="87" r="5" fill="#a89984"/>
-<text x="382" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterflix</text>
-<text x="664" y="92" text-anchor="end" font-size="11" fill="#a89984">public</text>
-<text x="366" y="112" font-size="12" fill="#ebdbb2">Movie and series server with its own Android</text>
-<text x="366" y="127" font-size="12" fill="#ebdbb2">client, a Findroid fork.</text>
-<text x="366" y="163" font-size="11" fill="#a89984" class="m">Jellyfin</text>
+<rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
+<circle cx="368" cy="87" r="5" fill="#b8bb26"/>
+<text x="382" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Bez Filtra</text>
+<text x="664" y="92" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · public</text>
+<text x="366" y="112" font-size="12" fill="#ebdbb2">Self-hosted chat interface for language models</text>
+<text x="366" y="127" font-size="12" fill="#ebdbb2">that run locally through Ollama.</text>
+<text x="366" y="146" font-size="11" font-weight="600" fill="#b8bb26">up, under 0.5 s</text>
+<text x="664" y="146" text-anchor="end" font-size="11" fill="#a89984">1 day of data collected</text>
+<text x="366" y="163" font-size="11" fill="#a89984" class="m">React, Node.js, Ollama</text>
 <rect x="24" y="184" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
 <circle cx="40" cy="205" r="5" fill="#a89984"/>
-<text x="54" y="210" font-size="15" font-weight="700" fill="#ebdbb2">RetroCloud</text>
-<text x="336" y="210" text-anchor="end" font-size="11" fill="#a89984">public</text>
-<text x="38" y="230" font-size="12" fill="#ebdbb2">Self-hosted cloud storage and file sync.</text>
-<text x="38" y="281" font-size="11" fill="#a89984" class="m">Nextcloud, MariaDB, Redis</text>
+<text x="54" y="210" font-size="15" font-weight="700" fill="#ebdbb2">Piterflix</text>
+<text x="336" y="210" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · public</text>
+<text x="38" y="230" font-size="12" fill="#ebdbb2">Movie and series server with its own Android</text>
+<text x="38" y="245" font-size="12" fill="#ebdbb2">client, a Findroid fork.</text>
+<text x="38" y="281" font-size="11" fill="#a89984" class="m">Jellyfin</text>
 <rect x="352" y="184" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
 <circle cx="368" cy="205" r="5" fill="#a89984"/>
-<text x="382" y="210" font-size="15" font-weight="700" fill="#ebdbb2">Szpila coach</text>
-<text x="664" y="210" text-anchor="end" font-size="11" fill="#a89984">public</text>
-<text x="366" y="230" font-size="12" fill="#ebdbb2">Small backend behind the Szpila app.</text>
-<text x="366" y="281" font-size="11" fill="#a89984" class="m">Python</text>
-<text x="24" y="320" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">HOSTED ELSEWHERE</text>
-<circle cx="31" cy="341" r="5" fill="#b8bb26"/>
-<text x="46" y="346" font-size="14" font-weight="600" fill="#ebdbb2">Bez Filtra</text>
-<text x="676" y="346" text-anchor="end" font-size="12" fill="#a89984">up, under 0.5 s, 1 day of data collected</text>
-<text x="24" y="386" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">PRIVATE, NOT EXPOSED TO THE INTERNET</text>
-<rect x="24" y="398" width="87" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="68" y="413" text-anchor="middle" font-size="12" fill="#a89984">YT viewer</text>
-<rect x="119" y="398" width="171" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="204" y="413" text-anchor="middle" font-size="12" fill="#a89984">Calibre-Web-Automated</text>
-<rect x="298" y="398" width="73" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="334" y="413" text-anchor="middle" font-size="12" fill="#a89984">AI chat</text>
-<rect x="379" y="398" width="101" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="430" y="413" text-anchor="middle" font-size="12" fill="#a89984">STL scanner</text>
-<rect x="488" y="398" width="115" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="546" y="413" text-anchor="middle" font-size="12" fill="#a89984">Observability</text>
-<text x="676" y="442" text-anchor="end" font-size="11" fill="#a89984">Dot: green = up, red = down, grey = no data. The 30-day percentage appears after 7 days of data.</text>
+<text x="382" y="210" font-size="15" font-weight="700" fill="#ebdbb2">RetroCloud</text>
+<text x="664" y="210" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · public</text>
+<text x="366" y="230" font-size="12" fill="#ebdbb2">Self-hosted cloud storage and file sync.</text>
+<text x="366" y="281" font-size="11" fill="#a89984" class="m">Nextcloud, MariaDB, Redis</text>
+<rect x="24" y="302" width="654" height="79" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
+<circle cx="40" cy="323" r="5" fill="#a89984"/>
+<text x="54" y="328" font-size="15" font-weight="700" fill="#ebdbb2">Szpila coach</text>
+<text x="664" y="328" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · public</text>
+<text x="38" y="348" font-size="12" fill="#ebdbb2">Small backend behind the Szpila app.</text>
+<text x="38" y="372" font-size="11" fill="#a89984" class="m">Python</text>
+<text x="24" y="411" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">PRIVATE, NOT EXPOSED TO THE INTERNET</text>
+<rect x="24" y="423" width="87" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="68" y="438" text-anchor="middle" font-size="12" fill="#a89984">YT viewer</text>
+<rect x="119" y="423" width="171" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="204" y="438" text-anchor="middle" font-size="12" fill="#a89984">Calibre-Web-Automated</text>
+<rect x="298" y="423" width="101" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="348" y="438" text-anchor="middle" font-size="12" fill="#a89984">STL scanner</text>
+<rect x="407" y="423" width="115" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="464" y="438" text-anchor="middle" font-size="12" fill="#a89984">Observability</text>
+<rect x="24" y="453" width="164" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="106" y="468" text-anchor="middle" font-size="12" fill="#a89984">Sunshine (gaming PC)</text>
+<rect x="196" y="453" width="150" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="271" y="468" text-anchor="middle" font-size="12" fill="#a89984">OctoPrint (OctoPi)</text>
+<text x="676" y="497" text-anchor="end" font-size="11" fill="#a89984">Dot: green = up, red = down, grey = no data. The 30-day percentage appears after 7 days of data.</text>
 </svg>
