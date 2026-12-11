@@ -235,6 +235,58 @@
       "alt": "Homebrew-Weather: terminal-style weather"
     }
   ],
+  "screenshot_groups": [
+    {
+      "name": "Android apps",
+      "shots": [
+        {
+          "repo": "Power-Nap-Studio",
+          "path": "docs/screenshots/en/home.png",
+          "alt": "Power-Nap-Studio: nap timer"
+        },
+        {
+          "repo": "Push-Pal",
+          "path": "docs/screenshots/dzis-v2.jpg",
+          "alt": "Push-Pal: today's push-ups"
+        },
+        {
+          "repo": "piterflix-android",
+          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
+          "alt": "piterflix-android: streaming home"
+        },
+        {
+          "repo": "cyborgboard",
+          "path": "docs/images/keyboard.png",
+          "alt": "cyborgboard: grey-orange keyboard"
+        }
+      ]
+    },
+    {
+      "name": "Web, PWA and tools",
+      "shots": [
+        {
+          "repo": "phonk-drift-studio",
+          "path": "docs/screenshots/en/08-phone.png",
+          "alt": "phonk-drift-studio: browser studio on a phone"
+        },
+        {
+          "repo": "GLITCHLAB",
+          "path": "docs/screenshots/app-mobile.png",
+          "alt": "GLITCHLAB: photo lab"
+        },
+        {
+          "repo": "System-Stats-Widget",
+          "path": "docs/screenshots/android-widget.png",
+          "alt": "System-Stats-Widget: device vitals"
+        },
+        {
+          "repo": "YT-Downloader-Exe",
+          "path": "img/gui-ready.png",
+          "alt": "YT-Downloader-Exe: download window"
+        }
+      ]
+    }
+  ],
   "uptime": {
     "sites": [
       {"name": "Piterfy", "url": "https://piterfy.prosinski.eu"},

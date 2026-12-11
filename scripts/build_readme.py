@@ -366,7 +366,7 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
     with ThreadPoolExecutor(max_workers=8) as pool:  # about 150 small requests: parallel, or the 3-hourly run gets noticeably slower
         for r, result in zip(listed, pool.map(lambda r: scan_security(owner, r, api), listed)):
             data.security[r["name"]] = result
-    for shot in config.get("screenshots", []):
+    for shot in [s for _, shots in screenshot_strips(config) for s in shots]:
         if api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None:
             data.images.add((shot["repo"], shot["path"]))
     for item in config["featured"]:  # card thumbnails: only images that are not far older than the app
@@ -651,22 +651,38 @@ def render_latest(config: dict, lang: str, data: Data) -> str:
     return "\n".join(lines) if lines else "-"
 
 
+def screenshot_strips(config: dict) -> list[tuple[int, list[dict]]]:
+    """(strip number, shots): "screenshots" is strip 1 (img/screens.png), each "screenshot_groups" entry the next one."""
+    lists = [config.get("screenshots", [])] + [g.get("shots", []) for g in config.get("screenshot_groups", [])]
+    return list(enumerate(lists, 1))
+
+
+def strip_files(number: int) -> tuple[str, str]:
+    """Dark and light image of a strip; keep in step with strips() in build_screens.py."""
+    suffix = "" if number == 1 else f"-{number}"
+    return f"img/screens{suffix}.png", f"img/screens{suffix}-light.png"
+
+
 def render_shots(config: dict, data: Data, lang: str = "en") -> str:
-    """One composed image (scripts/build_screens.py) plus a caption with a link to every app."""
+    """The composed strips (scripts/build_screens.py), each with a caption linking every app."""
     owner = config["owner"]
-    shown = []
-    for shot in config.get("screenshots", []):
-        if (shot["repo"], shot["path"]) in data.images:
-            shown.append(shot)
-        else:
-            print(f"::warning::screenshot {shot['repo']}/{shot['path']} not found; skipped", file=sys.stderr)
-    if not shown:
-        return ""
-    alt = escape(LABELS[lang]["shots"] + ": " + ", ".join(s["alt"] for s in shown), {chr(34): "&quot;"})
-    links = " · ".join(f'<a href="https://github.com/{owner}/{s["repo"]}">{escape(s["repo"])}</a>' for s in shown)
     width = config.get("screenshot_width", 860)
-    return (f'<div align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />\n'
-            f'    <img width="{width}" src="img/screens-light.png" alt="{alt}" />\n  </picture>\n  <br />\n  <sub>{links}</sub>\n</div>')
+    blocks = []
+    for number, entries in screenshot_strips(config):
+        shown = []
+        for shot in entries:
+            if (shot["repo"], shot["path"]) in data.images:
+                shown.append(shot)
+            else:
+                print(f"::warning::screenshot {shot['repo']}/{shot['path']} not found; skipped", file=sys.stderr)
+        if not shown:
+            continue
+        dark, light = strip_files(number)
+        alt = escape(LABELS[lang]["shots"] + ": " + ", ".join(s["alt"] for s in shown), {chr(34): "&quot;"})
+        links = " · ".join(f'<a href="https://github.com/{owner}/{s["repo"]}">{escape(s["repo"])}</a>' for s in shown)
+        blocks.append(f'<div align="center">\n  <picture>\n    <source media="(prefers-color-scheme: dark)" srcset="{dark}" />\n'
+                      f'    <img width="{width}" src="{light}" alt="{alt}" />\n  </picture>\n  <br />\n  <sub>{links}</sub>\n</div>')
+    return "\n\n".join(blocks)
 
 
 def _md_text(text: str, limit: int = 80) -> str:
