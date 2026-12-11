@@ -1,47 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="454" viewBox="0 0 700 454" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="479" viewBox="0 0 700 479" role="img" aria-labelledby="t d">
 <title id="t">Hostuję u siebie w domu</title>
-<desc id="d">Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem i bieżącym statusem, prywatne tylko z nazwy. 9 usług na jednym serwerze domowym, 4 publicznych przez tunele Cloudflare. Piterfy ok, Bez Filtra ok.</desc>
+<desc id="d">Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem i bieżącym statusem, prywatne tylko z nazwy. 9 usług na jednym serwerze domowym, 5 publicznych przez tunele Cloudflare. Piterfy ok, Bez Filtra ok.</desc>
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}text.m{font-family:"Fira Code", "DejaVu Sans Mono", "Cascadia Mono", Consolas, Menlo, monospace}</style>
-<rect x="1" y="1" width="698" height="452" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<rect x="1" y="1" width="698" height="477" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Hostuję u siebie w domu</text>
-<text x="24" y="50" font-size="13" fill="#a89984">9 usług na jednym serwerze domowym, 4 publicznych przez tunele Cloudflare</text>
+<text x="24" y="50" font-size="13" fill="#a89984">9 usług na jednym serwerze domowym, 5 publicznych przez tunele Cloudflare</text>
 <rect x="24" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
 <circle cx="40" cy="87" r="5" fill="#b8bb26"/>
 <text x="54" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterfy</text>
 <text x="336" y="92" text-anchor="end" font-size="11" fill="#a89984">publiczna</text>
 <text x="38" y="112" font-size="12" fill="#ebdbb2">Streaming muzyki z automatycznym DJ-em,</text>
 <text x="38" y="127" font-size="12" fill="#ebdbb2">importerem, odkrywaniem i zdalnym sterowaniem.</text>
-<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 3 s</text>
+<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 0.5 s</text>
 <text x="336" y="146" text-anchor="end" font-size="11" fill="#a89984">1 dzień zbierania danych</text>
 <text x="38" y="163" font-size="11" fill="#a89984" class="m">Navidrome, beets, Caddy</text>
-<rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
-<circle cx="368" cy="87" r="5" fill="#a89984"/>
-<text x="382" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterflix</text>
+<rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
+<circle cx="368" cy="87" r="5" fill="#b8bb26"/>
+<text x="382" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Bez Filtra</text>
 <text x="664" y="92" text-anchor="end" font-size="11" fill="#a89984">publiczna</text>
-<text x="366" y="112" font-size="12" fill="#ebdbb2">Serwer filmów i seriali z własnym klientem na</text>
-<text x="366" y="127" font-size="12" fill="#ebdbb2">Androida, forkiem Findroid.</text>
-<text x="366" y="163" font-size="11" fill="#a89984" class="m">Jellyfin</text>
+<text x="366" y="112" font-size="12" fill="#ebdbb2">Własny interfejs czatu do modeli językowych</text>
+<text x="366" y="127" font-size="12" fill="#ebdbb2">uruchamianych lokalnie przez Ollamę.</text>
+<text x="366" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 0.5 s</text>
+<text x="664" y="146" text-anchor="end" font-size="11" fill="#a89984">1 dzień zbierania danych</text>
+<text x="366" y="163" font-size="11" fill="#a89984" class="m">React, Node.js, Ollama</text>
 <rect x="24" y="184" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
 <circle cx="40" cy="205" r="5" fill="#a89984"/>
-<text x="54" y="210" font-size="15" font-weight="700" fill="#ebdbb2">RetroCloud</text>
+<text x="54" y="210" font-size="15" font-weight="700" fill="#ebdbb2">Piterflix</text>
 <text x="336" y="210" text-anchor="end" font-size="11" fill="#a89984">publiczna</text>
-<text x="38" y="230" font-size="12" fill="#ebdbb2">Własna chmura na pliki i synchronizację.</text>
-<text x="38" y="281" font-size="11" fill="#a89984" class="m">Nextcloud, MariaDB, Redis</text>
+<text x="38" y="230" font-size="12" fill="#ebdbb2">Serwer filmów i seriali z własnym klientem na</text>
+<text x="38" y="245" font-size="12" fill="#ebdbb2">Androida, forkiem Findroid.</text>
+<text x="38" y="281" font-size="11" fill="#a89984" class="m">Jellyfin</text>
 <rect x="352" y="184" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
 <circle cx="368" cy="205" r="5" fill="#a89984"/>
-<text x="382" y="210" font-size="15" font-weight="700" fill="#ebdbb2">Szpila coach</text>
+<text x="382" y="210" font-size="15" font-weight="700" fill="#ebdbb2">RetroCloud</text>
 <text x="664" y="210" text-anchor="end" font-size="11" fill="#a89984">publiczna</text>
-<text x="366" y="230" font-size="12" fill="#ebdbb2">Mały backend aplikacji Szpila.</text>
-<text x="366" y="281" font-size="11" fill="#a89984" class="m">Python</text>
-<text x="24" y="320" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">HOSTOWANE GDZIE INDZIEJ</text>
-<circle cx="31" cy="341" r="5" fill="#b8bb26"/>
-<text x="46" y="346" font-size="14" font-weight="600" fill="#ebdbb2">Bez Filtra</text>
-<text x="676" y="346" text-anchor="end" font-size="12" fill="#a89984">działa, poniżej 1 s, 1 dzień zbierania danych</text>
-<text x="24" y="386" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">PRYWATNE, NIEWYSTAWIONE DO INTERNETU</text>
-<rect x="24" y="398" width="87" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="68" y="413" text-anchor="middle" font-size="12" fill="#a89984">YT viewer</text>
-<rect x="119" y="398" width="171" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="204" y="413" text-anchor="middle" font-size="12" fill="#a89984">Calibre-Web-Automated</text>
-<rect x="298" y="398" width="73" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="334" y="413" text-anchor="middle" font-size="12" fill="#a89984">AI chat</text>
-<rect x="379" y="398" width="101" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="430" y="413" text-anchor="middle" font-size="12" fill="#a89984">STL scanner</text>
-<rect x="488" y="398" width="115" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="546" y="413" text-anchor="middle" font-size="12" fill="#a89984">Observability</text>
-<text x="676" y="442" text-anchor="end" font-size="11" fill="#a89984">Kropka: zielona = działa, czerwona = nie działa, szara = brak danych. Procent z 30 dni po 7 dniach danych.</text>
+<text x="366" y="230" font-size="12" fill="#ebdbb2">Własna chmura na pliki i synchronizację.</text>
+<text x="366" y="281" font-size="11" fill="#a89984" class="m">Nextcloud, MariaDB, Redis</text>
+<rect x="24" y="302" width="654" height="79" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
+<circle cx="40" cy="323" r="5" fill="#a89984"/>
+<text x="54" y="328" font-size="15" font-weight="700" fill="#ebdbb2">Szpila coach</text>
+<text x="664" y="328" text-anchor="end" font-size="11" fill="#a89984">publiczna</text>
+<text x="38" y="348" font-size="12" fill="#ebdbb2">Mały backend aplikacji Szpila.</text>
+<text x="38" y="372" font-size="11" fill="#a89984" class="m">Python</text>
+<text x="24" y="411" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">PRYWATNE, NIEWYSTAWIONE DO INTERNETU</text>
+<rect x="24" y="423" width="87" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="68" y="438" text-anchor="middle" font-size="12" fill="#a89984">YT viewer</text>
+<rect x="119" y="423" width="171" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="204" y="438" text-anchor="middle" font-size="12" fill="#a89984">Calibre-Web-Automated</text>
+<rect x="298" y="423" width="101" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="348" y="438" text-anchor="middle" font-size="12" fill="#a89984">STL scanner</text>
+<rect x="407" y="423" width="115" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="464" y="438" text-anchor="middle" font-size="12" fill="#a89984">Observability</text>
+<text x="676" y="467" text-anchor="end" font-size="11" fill="#a89984">Kropka: zielona = działa, czerwona = nie działa, szara = brak danych. Procent z 30 dni po 7 dniach danych.</text>
 </svg>
