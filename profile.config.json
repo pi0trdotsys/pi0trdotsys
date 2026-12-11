@@ -103,7 +103,7 @@
       "text": "Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds.",
       "stack": "Kotlin",
       "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania.",
-      "image": "docs/images/keyboard.png"
+      "image": "docs/images/device/programmer-layout.png"
     },
     {
       "repo": "pioogle-discover",
@@ -275,14 +275,9 @@
           "alt": "Retro-Stamp-Studio: stamp editor"
         },
         {
-          "repo": "piterflix-android",
-          "path": "fastlane/metadata/android/en-US/images/phoneScreenshots/1_en-US.png",
-          "alt": "piterflix-android: streaming home"
-        },
-        {
           "repo": "cyborgboard",
-          "path": "docs/images/keyboard.png",
-          "alt": "cyborgboard: grey-orange keyboard"
+          "path": "docs/images/device/programmer-layout.png",
+          "alt": "cyborgboard: programmer keyboard layout"
         }
       ]
     },
