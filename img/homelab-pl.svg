@@ -11,7 +11,7 @@
 <text x="336" y="92" text-anchor="end" font-size="11" fill="#a89984">publiczna</text>
 <text x="38" y="112" font-size="12" fill="#ebdbb2">Streaming muzyki z automatycznym DJ-em,</text>
 <text x="38" y="127" font-size="12" fill="#ebdbb2">importerem, odkrywaniem i zdalnym sterowaniem.</text>
-<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 3 s</text>
+<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 0.5 s</text>
 <text x="336" y="146" text-anchor="end" font-size="11" fill="#a89984">1 dzień zbierania danych</text>
 <text x="38" y="163" font-size="11" fill="#a89984" class="m">Navidrome, beets, Caddy</text>
 <rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
@@ -36,7 +36,7 @@
 <text x="24" y="320" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">HOSTOWANE GDZIE INDZIEJ</text>
 <circle cx="31" cy="341" r="5" fill="#b8bb26"/>
 <text x="46" y="346" font-size="14" font-weight="600" fill="#ebdbb2">Bez Filtra</text>
-<text x="676" y="346" text-anchor="end" font-size="12" fill="#a89984">działa, poniżej 1 s, 1 dzień zbierania danych</text>
+<text x="676" y="346" text-anchor="end" font-size="12" fill="#a89984">działa, poniżej 0.5 s, 1 dzień zbierania danych</text>
 <text x="24" y="386" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">PRYWATNE, NIEWYSTAWIONE DO INTERNETU</text>
 <rect x="24" y="398" width="87" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="68" y="413" text-anchor="middle" font-size="12" fill="#a89984">YT viewer</text>
 <rect x="119" y="398" width="171" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="204" y="413" text-anchor="middle" font-size="12" fill="#a89984">Calibre-Web-Automated</text>
