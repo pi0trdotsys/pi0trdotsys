@@ -3,7 +3,7 @@
 
 One image instead of five side by side: it never wraps, scales down on phones and gets equal
 heights, rounded corners and a thin frame (a light and a dark variant, picked by the page's colour scheme).
-It also reports screenshots that are much older than the app's latest release. Source files and order come from "screenshots" in
+It also reports screenshots that are much older than the app's latest release. Source files and order come from "screenshots" (first strip) and "screenshot_groups" (more strips, img/screens-2.png ...) in
 profile.config.json. Needs Pillow. Usage: python scripts/build_screens.py [--root DIR]
 """
 
@@ -25,10 +25,23 @@ from PIL import Image, ImageDraw
 HEIGHT = 600      # every screenshot is scaled to this height
 RADIUS = 38       # corner radius in output pixels
 BORDER = 3        # frame width
-FRAMES = {"screens.png": (60, 56, 54, 255), "screens-light.png": (208, 215, 222, 255)}  # gruvbox bg2 / GitHub light border
+DARK_FRAME, LIGHT_FRAME = (60, 56, 54, 255), (208, 215, 222, 255)  # gruvbox bg2 / GitHub light border
+FRAMES = {"screens.png": DARK_FRAME, "screens-light.png": LIGHT_FRAME}  # first strip
 STALE_DAYS = 60
 GAP, PAD = 30, 18
 SS = 4            # supersampling for smooth corners
+
+
+def strips(config: dict) -> list[tuple[dict[str, tuple[int, int, int, int]], list[dict]]]:
+    """All strips: "screenshots" is the first (screens.png), every entry of "screenshot_groups" adds one (screens-2.png, ...).
+
+    Keep in step with strip_files() in build_readme.py."""
+    lists = [config.get("screenshots", [])] + [g.get("shots", []) for g in config.get("screenshot_groups", [])]
+    out = []
+    for i, shots in enumerate(lists, 1):
+        suffix = "" if i == 1 else f"-{i}"
+        out.append(({f"screens{suffix}.png": DARK_FRAME, f"screens{suffix}-light.png": LIGHT_FRAME}, shots))
+    return out
 
 
 def fetch(owner: str, repo: str, branch: str, path: str) -> Image.Image | None:
@@ -89,7 +102,7 @@ def is_stale(image_date: str, app_date: str, limit: int = STALE_DAYS) -> bool:
 def freshness(config: dict, token: str | None) -> list[str]:
     """One line per screenshot that lags more than STALE_DAYS behind the app's latest release (or last push)."""
     owner, problems = config["owner"], []
-    for s in config.get("screenshots", []):
+    for s in [s for _, shots in strips(config) for s in shots]:
         try:
             image = api_get(f"/repos/{owner}/{s['repo']}/commits?path={s['path']}&per_page=1", token)[0]["commit"]["committer"]["date"]
             releases = [r for r in api_get(f"/repos/{owner}/{s['repo']}/releases?per_page=5", token) if not r.get("draft")]
@@ -108,19 +121,20 @@ def main() -> int:
     root = Path(parser.parse_args().root)
     config = json.loads((root / "profile.config.json").read_text(encoding="utf-8"))
     branch = config.get("screenshot_branch", "main")
-    shots = [im for s in config.get("screenshots", []) if (im := fetch(config["owner"], s["repo"], branch, s["path"]))]
-    if not shots:
-        print("no screenshots fetched; images left untouched")
-        return 0
-    for name, frame in FRAMES.items():
-        target = root / "img" / name
-        new = io.BytesIO()
-        compose(shots, frame).save(new, "PNG", optimize=True)
-        if target.exists() and target.read_bytes() == new.getvalue():
-            print(f"img/{name} is up to date")
-        else:
-            target.write_bytes(new.getvalue())
-            print(f"img/{name} updated ({len(new.getvalue()) // 1024} KiB, {len(shots)} screenshots)")
+    for frames, entries in strips(config):
+        shots = [im for s in entries if (im := fetch(config["owner"], s["repo"], branch, s["path"]))]
+        if not shots:
+            print(f"no screenshots fetched for {', '.join(frames)}; images left untouched")
+            continue
+        for name, frame in frames.items():
+            target = root / "img" / name
+            new = io.BytesIO()
+            compose(shots, frame).save(new, "PNG", optimize=True)
+            if target.exists() and target.read_bytes() == new.getvalue():
+                print(f"img/{name} is up to date")
+            else:
+                target.write_bytes(new.getvalue())
+                print(f"img/{name} updated ({len(new.getvalue()) // 1024} KiB, {len(shots)} screenshots)")
     stale = freshness(config, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
     for line in stale:
         print(f"::warning::stale screenshot - {line}")

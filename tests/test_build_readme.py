@@ -106,6 +106,19 @@ def test_screenshots_are_one_image_with_links_and_skip_missing_files(capsys):
     assert "Beta" not in html and "nope.png" in capsys.readouterr().err
 
 
+def test_extra_strips_get_their_own_numbered_images_alt_and_links():
+    config = {**CONFIG, "screenshots": [{"repo": "Alpha", "path": "a.png", "alt": "A"}],
+              "screenshot_groups": [{"name": "g2", "shots": [{"repo": "Alpha", "path": "a.png", "alt": "second"}]},
+                                    {"name": "g3", "shots": [{"repo": "Beta", "path": "nope.png", "alt": "n"}]},
+                                    {"name": "g4", "shots": [{"repo": "Alpha", "path": "a.png", "alt": "fourth"}]}]}
+    html = b.render_shots(config, make_data())
+    assert html.count("<img") == 3 and html.count("<picture>") == 3  # the strip with only missing files is dropped
+    assert 'srcset="img/screens-2.png"' in html and 'src="img/screens-2-light.png"' in html
+    assert 'srcset="img/screens-4.png"' in html and "screens-3" not in html  # numbering follows the config position
+    assert "second" in html and "fourth" in html
+    assert b.strip_files(1) == ("img/screens.png", "img/screens-light.png")
+
+
 def test_no_screenshots_renders_nothing():
     assert b.render_shots({**CONFIG, "screenshots": []}, make_data()) == ""
 

@@ -25,3 +25,25 @@ def test_compose_gives_equal_heights_rounded_transparent_corners_and_both_frames
     assert dark.getpixel((0, 0))[3] == 0  # outside the strip stays transparent
     assert dark.getpixel((s.PAD, s.PAD))[3] == 0  # rounded corner of the first tile
     assert dark.getpixel((s.PAD + 150, s.PAD + 1)) != light.getpixel((s.PAD + 150, s.PAD + 1))  # frame colour differs
+
+
+def test_strips_name_files_per_group_and_keep_the_first_strip_unchanged():
+    config = {"screenshots": [{"repo": "A", "path": "a"}], "screenshot_groups": [{"shots": [{"repo": "B", "path": "b"}]}, {"shots": [{"repo": "C", "path": "c"}]}]}
+    result = s.strips(config)
+    assert [list(frames) for frames, _ in result] == [["screens.png", "screens-light.png"], ["screens-2.png", "screens-2-light.png"], ["screens-3.png", "screens-3-light.png"]]
+    assert [[x["repo"] for x in shots] for _, shots in result] == [["A"], ["B"], ["C"]]
+    assert result[0][0] == s.FRAMES  # same frame colours for every strip
+    assert result[1][0]["screens-2.png"] == s.FRAMES["screens.png"] and result[1][0]["screens-2-light.png"] == s.FRAMES["screens-light.png"]
+    assert len(s.strips({})) == 1  # no screenshots configured: one empty strip, nothing breaks
+
+
+def test_freshness_checks_every_strip(monkeypatch):
+    seen = []
+
+    def fake(path, token):
+        seen.append(path)
+        raise IndexError
+
+    monkeypatch.setattr(s, "api_get", fake)
+    s.freshness({"owner": "me", "screenshots": [{"repo": "A", "path": "a"}], "screenshot_groups": [{"shots": [{"repo": "B", "path": "b"}]}]}, None)
+    assert [p.split("/")[3] for p in seen] == ["A", "B"]
