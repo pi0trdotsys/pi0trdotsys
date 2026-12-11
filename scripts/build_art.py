@@ -367,6 +367,43 @@ def uptime_svg(title: str, desc: str, rows: list[tuple[str, str, str]], note: st
     return "\n".join(out) + "\n"
 
 
+def homelab_svg(title: str, desc: str, summary: str, public: list[tuple[str, str, str]], private: list[str], public_label: str, private_label: str) -> str:
+    """Self-hosted services. public: (name, text, stack) as cards in two columns; private: names only, as chips below."""
+    w, cw, ch, gap = 700, 326, 84, 12
+    top = 66
+    rows = (len(public) + 1) // 2
+    y = top + rows * (ch + gap) if public else top
+    chips, cx, cy = [], 24, y + 30
+    for name in private:
+        pw = round(7.0 * len(name) + 24)
+        if cx + pw > w - 24:
+            cx, cy = 24, cy + 30
+        chips.append(f'<rect x="{cx}" y="{cy}" width="{pw}" height="22" rx="11" fill="none" stroke="{DIM}" stroke-width="1.3"/>'
+                     f'<text x="{cx + pw / 2:.0f}" y="{cy + 15}" text-anchor="middle" font-size="12" fill="{DIM}">{q(name)}</text>')
+        cx += pw + 8
+    h = (cy + 22 + 18) if private else (y + 6)
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+           f'<title id="t">{q(title)}</title>', f'<desc id="d">{q(desc)}</desc>', f'<style>text{{font-family:{FONT}}}text.m{{font-family:{MONO}}}</style>',
+           f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+           f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>',
+           f'<text x="24" y="50" font-size="13" fill="{DIM}">{q(summary)}</text>']
+    for i, (name, text, stack) in enumerate(public):
+        x = 24 + (i % 2) * (cw + 2)
+        by = top + (i // 2) * (ch + gap)
+        out.append(f'<rect x="{x}" y="{by}" width="{cw}" height="{ch}" rx="10" fill="{EDGE}" stroke="{GREEN}" stroke-width="1.2"/>')
+        out.append(f'<circle cx="{x + 16}" cy="{by + 21}" r="5" fill="{GREEN}"/>')
+        out.append(f'<text x="{x + 30}" y="{by + 26}" font-size="15" font-weight="700" fill="{TEXT}">{q(name)}</text>')
+        out.append(f'<text x="{x + cw - 14}" y="{by + 26}" text-anchor="end" font-size="11" fill="{GREEN}">{q(public_label)}</text>')
+        for j, line in enumerate(wrap(text, 50, 2)):
+            out.append(f'<text x="{x + 14}" y="{by + 46 + j * 15}" font-size="12" fill="{TEXT}">{q(line)}</text>')
+        out.append(f'<text x="{x + 14}" y="{by + 76}" font-size="11" fill="{DIM}" class="m">{q(wrap(stack, 52, 1)[0] if stack else "")}</text>')
+    if private:
+        out.append(f'<text x="24" y="{y + 18}" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="1.5">{q(private_label.upper())}</text>')
+        out += chips
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def _box(x: float, y: float, w: float, h: float, title: str, sub: str, colour: str) -> list[str]:
     out = [f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="10" fill="{EDGE}" stroke="{colour}" stroke-width="1.5"/>',
            f'<text x="{x + w / 2:.0f}" y="{y + 26:.0f}" text-anchor="middle" font-size="14" font-weight="700" fill="{colour}">{q(title)}</text>']

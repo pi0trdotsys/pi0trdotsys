@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="328" viewBox="0 0 700 328" role="img" aria-labelledby="t d">
+<title id="t">Hostuję u siebie w domu</title>
+<desc id="d">Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem, prywatne tylko z nazwy. 9 usług na jednym serwerze domowym, 4 publicznych przez tunele Cloudflare.</desc>
+<style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}text.m{font-family:"Fira Code", "DejaVu Sans Mono", "Cascadia Mono", Consolas, Menlo, monospace}</style>
+<rect x="1" y="1" width="698" height="326" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Hostuję u siebie w domu</text>
+<text x="24" y="50" font-size="13" fill="#a89984">9 usług na jednym serwerze domowym, 4 publicznych przez tunele Cloudflare</text>
+<rect x="24" y="66" width="326" height="84" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
+<circle cx="40" cy="87" r="5" fill="#b8bb26"/>
+<text x="54" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterfy</text>
+<text x="336" y="92" text-anchor="end" font-size="11" fill="#b8bb26">publiczna</text>
+<text x="38" y="112" font-size="12" fill="#ebdbb2">Streaming muzyki z automatycznym DJ-em,</text>
+<text x="38" y="127" font-size="12" fill="#ebdbb2">importerem, odkrywaniem i zdalnym sterowaniem.</text>
+<text x="38" y="142" font-size="11" fill="#a89984" class="m">Navidrome, beets, Caddy</text>
+<rect x="352" y="66" width="326" height="84" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
+<circle cx="368" cy="87" r="5" fill="#b8bb26"/>
+<text x="382" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterflix</text>
+<text x="664" y="92" text-anchor="end" font-size="11" fill="#b8bb26">publiczna</text>
+<text x="366" y="112" font-size="12" fill="#ebdbb2">Serwer filmów i seriali z własnym klientem na</text>
+<text x="366" y="127" font-size="12" fill="#ebdbb2">Androida, forkiem Findroid.</text>
+<text x="366" y="142" font-size="11" fill="#a89984" class="m">Jellyfin</text>
+<rect x="24" y="162" width="326" height="84" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
+<circle cx="40" cy="183" r="5" fill="#b8bb26"/>
+<text x="54" y="188" font-size="15" font-weight="700" fill="#ebdbb2">RetroCloud</text>
+<text x="336" y="188" text-anchor="end" font-size="11" fill="#b8bb26">publiczna</text>
+<text x="38" y="208" font-size="12" fill="#ebdbb2">Własna chmura na pliki i synchronizację.</text>
+<text x="38" y="238" font-size="11" fill="#a89984" class="m">Nextcloud, MariaDB, Redis</text>
+<rect x="352" y="162" width="326" height="84" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
+<circle cx="368" cy="183" r="5" fill="#b8bb26"/>
+<text x="382" y="188" font-size="15" font-weight="700" fill="#ebdbb2">Szpila coach</text>
+<text x="664" y="188" text-anchor="end" font-size="11" fill="#b8bb26">publiczna</text>
+<text x="366" y="208" font-size="12" fill="#ebdbb2">Mały backend aplikacji Szpila.</text>
+<text x="366" y="238" font-size="11" fill="#a89984" class="m">Python</text>
+<text x="24" y="276" font-size="12" font-weight="700" fill="#a89984" letter-spacing="1.5">PRYWATNE, NIEWYSTAWIONE DO INTERNETU</text>
+<rect x="24" y="288" width="87" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="68" y="303" text-anchor="middle" font-size="12" fill="#a89984">YT viewer</text>
+<rect x="119" y="288" width="171" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="204" y="303" text-anchor="middle" font-size="12" fill="#a89984">Calibre-Web-Automated</text>
+<rect x="298" y="288" width="73" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="334" y="303" text-anchor="middle" font-size="12" fill="#a89984">AI chat</text>
+<rect x="379" y="288" width="101" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="430" y="303" text-anchor="middle" font-size="12" fill="#a89984">STL scanner</text>
+<rect x="488" y="288" width="115" height="22" rx="11" fill="none" stroke="#a89984" stroke-width="1.3"/><text x="546" y="303" text-anchor="middle" font-size="12" fill="#a89984">Observability</text>
+</svg>

@@ -139,6 +139,16 @@ Co naprawdę buduję, uruchamiam i obserwuję:
   <img width="700" src="img/uptime-pl.svg" alt="Dostępność moich publicznych aplikacji: bieżący status, czas odpowiedzi i dostępność z 30 dni" />
 </div>
 
+**🏠 Self-hosted / Homelab**
+
+<div align="center">
+  <img width="700" src="img/homelab-pl.svg" alt="Usługi hostowane u siebie: co działa na moim serwerze domowym i które są publiczne" />
+</div>
+
+<!-- HOMELAB:START -->
+<p align="center"><b>9 usług na jednym serwerze domowym, 4 publicznych przez tunele Cloudflare.</b><br />Dokumentacja i klienci: <a href="https://github.com/pi0trdotsys/Piterfy-Docs">Piterfy-Docs</a>, <a href="https://github.com/pi0trdotsys/piterflix-android">piterflix-android</a></p>
+<!-- HOMELAB:END -->
+
 ---
 
 ## 🛠 Stos
