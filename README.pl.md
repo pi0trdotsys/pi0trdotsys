@@ -41,22 +41,22 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 ### 🚀 Najnowsze wydania
 
 <!-- LATEST:START -->
+- 📦 [**YT-Downloader-Exe** v1.0.0](https://github.com/pi0trdotsys/YT-Downloader-Exe/releases/tag/v1.0.0) - 2026-12-11
 - 📦 [**Piterfy-Android** v4.29.0-piterfy.50](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.50) - 2026-12-11
 - 📦 [**pioogle-discover** v0.19.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.19.0-beta) - 2026-12-10
 - 📦 [**macropad-profiles** v1.5.1](https://github.com/pi0trdotsys/macropad-profiles/releases/tag/v1.5.1) - 2026-12-10
 - 📦 [**cyborgboard** v0.6.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.0) - 2026-12-10
-- 📦 [**clawd-claw-meter** v0.11.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.11.0) - 2026-12-10
 <!-- LATEST:END -->
 
 <details>
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
+- 🔧 [**YT-Downloader-Exe**](https://github.com/pi0trdotsys/YT-Downloader-Exe/commit/9a1d3f93e63ffc1295f8e9e69461f7205d234ede) - feat: macOS/Linux builds and UX polish (#11) (2026-12-11)
+- 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/04599a2cc665db2644aa689380d6b98a07009928) - Add v3: patterns, automation, EQ, sharing, English UI, themes, a11y and touch (2026-12-11)
 - 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/24e56deeb155e883f32ba5095aae43d0a12c9907) - docs: update the release checklist for release-please (#12) (2026-12-11)
 - 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/0a06aeaddad1443c630a69ae2e3a3667f8c9767d) - ci: build without cache for CodeQL (#24) (2026-12-11)
 - 🔧 [**Chrapak**](https://github.com/pi0trdotsys/Chrapak/commit/2aa81f3bade3d5ca5990ba5cb7e9e8df860292de) - docs: add CONTRIBUTING and PR template (#15) (2026-12-11)
-- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/4afdba904b4208fdfaecbf7ae2fcf11028e59750) - ci: check pull request titles against Conventional Commits (#25) (2026-12-11)
-- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/30a91b7da30065e965f96b9bae5698a35689f51b) - docs: add CONTRIBUTING and PR template (#16) (2026-12-11)
 <!-- NOW:END -->
 
 </details>
@@ -112,7 +112,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 - **Skrypty i konwertery** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Aplikacje i gry** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
 - **Inne** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
-- **Nowe i bez kategorii** - [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles)
+- **Nowe i bez kategorii** - [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
 <!-- MORE:END -->
 
 </details>

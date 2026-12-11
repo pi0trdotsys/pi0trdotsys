@@ -50,10 +50,10 @@
     <text x="20" y="296"><tspan class="grn b">Langs    </tspan><tspan class="fg">Kotlin, Python, TS, C</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.3s">
-    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">53 public, 26 released</tspan></text>
+    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">54 public, 27 released</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.6s">
-    <text x="20" y="336"><tspan class="grn b">Latest   </tspan><tspan class="org b">Piterfy-Android v4.29.0-piterfy.</tspan></text>
+    <text x="20" y="336"><tspan class="grn b">Latest   </tspan><tspan class="org b">YT-Downloader-Exe v1.0.0</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.9s">
     <text x="20" y="356"><tspan class="grn b">Pair     </tspan><tspan class="org b">Claude Code</tspan></text>

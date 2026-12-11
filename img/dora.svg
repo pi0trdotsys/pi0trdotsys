@@ -3,7 +3,7 @@
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
 <rect x="1" y="1" width="698" height="148" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Delivery, last 90 days</text>
-<text x="89" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">44.3</text>
+<text x="89" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">44.7</text>
 <text x="89" y="111" text-anchor="middle" font-size="12" fill="#a89984">stable releases</text>
 <text x="89" y="126" text-anchor="middle" font-size="12" fill="#a89984">per month</text>
 <text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#a89984">15.3</text>
