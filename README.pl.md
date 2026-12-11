@@ -163,17 +163,11 @@ Co naprawdę buduję, uruchamiam i obserwuję:
   <br />
   <img width="700" src="img/trend-pl.svg" alt="Trend w czasie: pokrycie łańcucha dostaw i zielone przebiegi CI na main" />
   <br />
-  <img width="700" src="img/uptime-pl.svg" alt="Dostępność moich publicznych aplikacji: bieżący status, czas odpowiedzi i dostępność z 30 dni" />
-</div>
-
-**🏠 Self-hosted / Homelab**
-
-<div align="center">
-  <img width="700" src="img/homelab-pl.svg" alt="Usługi hostowane u siebie: co działa na moim serwerze domowym i które są publiczne" />
+  <img width="700" src="img/homelab-pl.svg" alt="Hostowane u siebie: publiczne usługi z bieżącym statusem, aplikacje hostowane gdzie indziej, usługi prywatne tylko z nazwy" />
 </div>
 
 <!-- HOMELAB:START -->
-<p align="center"><b>9 usług na jednym serwerze domowym, 4 publicznych przez tunele Cloudflare.</b><br />Dokumentacja i klienci: <a href="https://github.com/pi0trdotsys/Piterfy-Docs">Piterfy-Docs</a>, <a href="https://github.com/pi0trdotsys/piterflix-android">piterflix-android</a></p>
+<p align="center">Dokumentacja i klienci: <a href="https://github.com/pi0trdotsys/Piterfy-Docs">Piterfy-Docs</a>, <a href="https://github.com/pi0trdotsys/piterflix-android">piterflix-android</a></p>
 <!-- HOMELAB:END -->
 
 ---
