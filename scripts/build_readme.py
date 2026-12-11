@@ -46,6 +46,8 @@ LABELS = {
         "ci_title": "CI health, last 30 days", "ci_green": "green runs on main", "ci_median": "median build time", "ci_runs": "runs analysed", "ci_red": "repos red right now", "ci_dependabot": "open Dependabot PRs", "infra": "How it ships",
         "dora_title": "Delivery, last 90 days", "dora_releases": "stable releases per month", "dora_pre": "pre-releases per month", "dora_pr": "median PR open to merge", "dora_prs": "PRs merged", "dora_fail": "failed runs on main (30 d)",
         "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
+        "trend_title": "Trend over time", "trend_supply": "supply-chain coverage", "trend_ci": "green runs on main", "trend_empty": "Collecting data, check back in a few days.", "trend_note": "dashed = reconstructed from run history",
+        "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
@@ -54,6 +56,8 @@ LABELS = {
         "ci_title": "Kondycja CI, ostatnie 30 dni", "ci_green": "zielonych przebiegów na main", "ci_median": "mediana czasu builda", "ci_runs": "przeanalizowanych przebiegów", "ci_red": "repo czerwonych teraz", "ci_dependabot": "otwartych PR od Dependabota", "infra": "Jak to jest dostarczane",
         "dora_title": "Dostarczanie, ostatnie 90 dni", "dora_releases": "stabilnych wydań na miesiąc", "dora_pre": "pre-release'ów na miesiąc", "dora_pr": "mediana od otwarcia PR do merge", "dora_prs": "zmergowanych PR", "dora_fail": "nieudanych przebiegów na main (30 d)",
         "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
+        "trend_title": "Trend w czasie", "trend_supply": "pokrycie łańcucha dostaw", "trend_ci": "zielone przebiegi na main", "trend_empty": "Zbieram dane, zajrzyj za kilka dni.", "trend_note": "linia przerywana = odtworzone z historii przebiegów",
+        "trend_desc": "Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie.",
     },
 }
 LANG_COLORS = ["#fabd2f", "#b8bb26", "#fe8019", "#83a598", "#d3869b", "#8ec07c", "#d79921"]
@@ -191,7 +195,10 @@ def parse_runs(runs: list[dict]) -> list[dict]:
             secs = (datetime.fromisoformat(run["updated_at"].replace("Z", "+00:00")) - datetime.fromisoformat(run["run_started_at"].replace("Z", "+00:00"))).total_seconds()
         except (KeyError, ValueError, AttributeError):
             secs = 0.0
-        out.append({"ok": run["conclusion"] == "success", "secs": max(secs, 0.0)})
+        item = {"ok": run["conclusion"] == "success", "secs": max(secs, 0.0)}
+        if run.get("created_at"):
+            item["day"] = str(run["created_at"])[:10]  # UTC day, feeds the history backfill
+        out.append(item)
     return out
 
 
@@ -340,6 +347,79 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
     found = api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
     data.contribs = [{"repo": i["repository_url"].rsplit("/repos/", 1)[-1], "title": i["title"], "url": i["html_url"], "date": (i.get("closed_at") or "")[:10]} for i in found.get("items", [])]
     return data
+
+
+# ── history: one point per UTC day, feeds the trend tile ────────────────────
+HISTORY_FILE = "data/history.json"
+HISTORY_CAP = 365
+BACKFILL_DAYS = 30
+
+
+def supply_coverage(entry: dict) -> float | None:
+    """Average share (percent) of repos with Dependabot, CodeQL and fully pinned actions; None when posture was not recorded."""
+    try:
+        shares = [100 * entry["dependabot"] / entry["repos"], 100 * entry["codeql"] / entry["repos"], 100 * entry["pinned"] / entry["with_flows"]]
+    except (KeyError, TypeError, ZeroDivisionError):
+        return None
+    return round(sum(shares) / 3, 1)
+
+
+def history_entry(today: date, security: dict[str, dict], repos: list[dict], ci_runs: dict[str, list[dict]], dependabot_open: int) -> dict:
+    s = posture(security, repos)
+    m = ci_health(ci_runs, dependabot_open)
+    return {"date": today.isoformat(), "repos": s["repos"], "dependabot": s["dependabot"], "codeql": s["codeql"], "pinned": s["pinned"], "with_flows": s["with_flows"],
+            "license": s["license"], "ci_green": m["green"], "ci_median_secs": round(m["median_secs"]) if m["median_secs"] else None, "dependabot_open": dependabot_open}
+
+
+def backfill_ci(ci_runs: dict[str, list[dict]], today: date, first_real: str | None = None) -> list[dict]:
+    """Daily CI green percent for the last BACKFILL_DAYS days before today, from runs that carry a UTC day.
+
+    Only CI health can be reconstructed: posture counts (Dependabot, CodeQL, pins) are not in the run data, so these points hold none."""
+    cut = (today - timedelta(days=BACKFILL_DAYS)).isoformat()
+    stop = min(today.isoformat(), first_real or today.isoformat())
+    per_day: dict[str, list[bool]] = {}
+    for runs in ci_runs.values():
+        for r in runs:
+            if r.get("day") and cut <= r["day"] < stop:
+                per_day.setdefault(r["day"], []).append(r["ok"])
+    return [{"date": d, "ci_green": round(100 * sum(v) / len(v)), "backfilled": True} for d, v in sorted(per_day.items())]
+
+
+def update_history(history: list[dict], entry: dict | None, backfill: list[dict] | None = None) -> list[dict]:
+    """Append `entry` unless its day is already recorded (once per UTC day), add backfilled days that are missing, cap, order by date."""
+    by_day = {e["date"]: e for e in history}
+    for e in backfill or []:
+        by_day.setdefault(e["date"], e)
+    if entry:
+        by_day.setdefault(entry["date"], entry)
+    return [by_day[d] for d in sorted(by_day)][-HISTORY_CAP:]
+
+
+def load_history(path: Path) -> list[dict]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    return [e for e in data if isinstance(e, dict) and isinstance(e.get("date"), str)] if isinstance(data, list) else []
+
+
+def dump_history(history: list[dict]) -> str:
+    return json.dumps(history, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def trend_series(history: list[dict], lab: dict) -> list[dict]:
+    supply = [(e["date"], supply_coverage(e), False) for e in history if supply_coverage(e) is not None]
+    ci = [(e["date"], e["ci_green"], bool(e.get("backfilled"))) for e in history if e.get("ci_green") is not None]
+    return [{"name": lab["trend_supply"], "colour": "#b8bb26", "points": supply}, {"name": lab["trend_ci"], "colour": "#fabd2f", "points": ci}]
+
+
+def trend_tile(history: list[dict], lab: dict) -> str:
+    import build_art
+
+    series = trend_series(history, lab)
+    latest = "; ".join(f"{s['name']} {s['points'][-1][1]:g}%" for s in series if s["points"])
+    desc = f"{lab['trend_desc']} {latest}." if latest else lab["trend_desc"]
+    return build_art.trend_svg(lab["trend_title"], desc, series, lab["trend_empty"], lab["trend_note"])
 
 
 # ── pure rendering (unit-tested) ────────────────────────────────────────────
@@ -626,7 +706,7 @@ def infra_spec(config: dict, lang: str) -> tuple | None:
     return (LABELS[lang]["infra"], pick_text(spec["pipeline_head"], "title", lang), pick(spec["pipeline"]), pick_text(spec["stack_head"], "title", lang), pick(spec["stack"]), spec.get("chips", []))
 
 
-def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, spot_thumb: tuple[str, str] | None = None) -> dict[str, str]:
+def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, spot_thumb: tuple[str, str] | None = None, history: list[dict] | None = None) -> dict[str, str]:
     """Every generated SVG, keyed by repo-relative path."""
     import build_art
 
@@ -661,6 +741,8 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
             tiles = [tile(s["dependabot"], s["repos"], "sec_dependabot"), tile(s["codeql"], s["repos"], "sec_codeql"),
                      tile(s["pinned"], s["with_flows"], "sec_pinned"), tile(s["license"], s["repos"], "sec_license")]
             files[out["security"]] = build_art.ci_health_svg(lab["sec_title"], tiles)
+        if out.get("trend") and history is not None:
+            files[out["trend"]] = trend_tile(history, lab)
         if out.get("infra"):
             spec = infra_spec(config, lang)
             if spec:
@@ -703,7 +785,17 @@ def main() -> int:
         newline = "\r\n" if "\r\n" in template else "\n"
         files[out["target"]] = build(config, lang, template.replace("\r\n", "\n"), data, today).replace("\n", newline)
         files[out["stats"]] = render_stats_svg(config, lang, data)
-    files.update(art_files(config, data, root, thumbs, today, spot_thumb))
+    history_path = root / HISTORY_FILE
+    history = load_history(history_path)
+    entry = history_entry(today, data.security, data.repos, data.ci_runs, data.dependabot_open) if data.security else None
+    first_real = next((e["date"] for e in history if not e.get("backfilled")), None)
+    history_new = update_history(history, entry, backfill_ci(data.ci_runs, today, first_real))
+    # a pull request only validates: history is committed by the scheduled run on main, never by a PR or --check
+    if history_new != history and not args.check and os.environ.get("GITHUB_EVENT_NAME") != "pull_request":
+        history_path.parent.mkdir(parents=True, exist_ok=True)
+        history_path.write_bytes(dump_history(history_new).encode("utf-8"))
+        print(f"{HISTORY_FILE} updated")
+    files.update(art_files(config, data, root, thumbs, today, spot_thumb, history_new))
     for rel, content in files.items():
         target = root / rel
         if content == read_text(target):

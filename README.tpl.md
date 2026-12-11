@@ -90,6 +90,8 @@ What I actually build, run and keep starring:
   <img width="700" src="img/dora.svg" alt="Delivery metrics over the last 90 days: releases per month, PR open to merge time, merged PRs, failed runs on main" />
   <br />
   <img width="700" src="img/security.svg" alt="Supply-chain posture: repos with Dependabot, CodeQL, SHA-pinned actions and a license" />
+  <br />
+  <img width="700" src="img/trend.svg" alt="Trend over time: supply-chain coverage and green CI runs on main" />
 </div>
 
 ---
