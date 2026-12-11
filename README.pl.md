@@ -36,6 +36,33 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
   <br />
   <sub><a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy">Hydration-Buddy</a> · <a href="https://github.com/pi0trdotsys/Chrapak">Chrapak</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a></sub>
 </div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-2.png" />
+    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Piterfy: home, Piterfy: player, Szpila: today's habits, Power-Nap-Studio: nap timer, Push-Pal: today's push-ups" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/Push-Pal">Push-Pal</a></sub>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-3.png" />
+    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: Retro-Stamp-Studio: stamp editor, piterflix-android: streaming home, cyborgboard: grey-orange keyboard" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a> · <a href="https://github.com/pi0trdotsys/piterflix-android">piterflix-android</a> · <a href="https://github.com/pi0trdotsys/cyborgboard">cyborgboard</a></sub>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
+    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: phonk-drift-studio: browser studio on a phone, GLITCHLAB: photo lab, System-Stats-Widget: device vitals, YT-Downloader-Exe: download window" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/phonk-drift-studio">phonk-drift-studio</a> · <a href="https://github.com/pi0trdotsys/GLITCHLAB">GLITCHLAB</a> · <a href="https://github.com/pi0trdotsys/System-Stats-Widget">System-Stats-Widget</a> · <a href="https://github.com/pi0trdotsys/YT-Downloader-Exe">YT-Downloader-Exe</a></sub>
+</div>
 <!-- SHOTS:END -->
 
 ### 🚀 Najnowsze wydania
@@ -52,11 +79,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**WearOS-Nine-Eleven-Mockups**](https://github.com/pi0trdotsys/WearOS-Nine-Eleven-Mockups/commit/f3cab0411c3880b43aba4977bc70f2538d22007b) - fix(deps): update vulnerable dependencies (#14) (2026-12-11)
-- 🔧 [**Bez-Filtra-AI**](https://github.com/pi0trdotsys/Bez-Filtra-AI/commit/de0935c60cd2a6e5e283d7ab0b23004c269898b9) - fix(deps): update vulnerable dependencies (#14) (2026-12-11)
-- 🔧 [**Push-Pal**](https://github.com/pi0trdotsys/Push-Pal/commit/58698c975aad3c5ed20be937562e953d757e69de) - fix(deps): update vulnerable dependencies (#12) (2026-12-11)
-- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/7fb35f57be5a03e6678d6cf31f08964adc7190db) - fix(deps): update vulnerable dependencies (#19) (2026-12-11)
-- 🔧 [**Checkers-Python-Tkinter**](https://github.com/pi0trdotsys/Checkers-Python-Tkinter/commit/2929e1d878251206f5bd2f14982042081cc021c4) - ci: add dependency vulnerability checks (#7) (2026-12-11)
+- 🔧 [**Cyberpunk-TWatch-S3**](https://github.com/pi0trdotsys/Cyberpunk-TWatch-S3/commit/327a5f85790147b68e56bb802c724f91751446cd) - ci: lint workflows with actionlint and zizmor (#4) (2026-12-11)
+- 🔧 [**ESP8266-DHT-Sensor**](https://github.com/pi0trdotsys/ESP8266-DHT-Sensor/commit/938516df771d41ba446c93f32255627248d07aba) - ci: lint workflows with actionlint and zizmor (#4) (2026-12-11)
+- 🔧 [**FreeRTOS-STM32**](https://github.com/pi0trdotsys/FreeRTOS-STM32/commit/33ecf232cd8d763cf0a5911057ede267a6535476) - ci: lint workflows with actionlint and zizmor (#6) (2026-12-11)
+- 🔧 [**My-Flipper-Zero-Scripts**](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts/commit/ed4351fa2607ea97d837410c78fff23d357f9e5b) - ci: lint workflows with actionlint and zizmor (#5) (2026-12-11)
+- 🔧 [**PDF-to-Audio-Exe**](https://github.com/pi0trdotsys/PDF-to-Audio-Exe/commit/e52846c60ce7bebb7f0ebae391788f27ed7c8a6d) - ci: lint workflows with actionlint and zizmor (#6) (2026-12-11)
 <!-- NOW:END -->
 
 </details>
@@ -87,9 +114,9 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 | Projekt | Co to jest | Stos | Wersja | CI | Scorecard |
 | :-- | :-- | :-- | :-- | :-- | :-: |
 | [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.51](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.51) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.51/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) | [5.1](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Piterfy-Android "OpenSSF Scorecard") |
-| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-11 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | [6.2](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/PiterDrop "OpenSSF Scorecard") |
+| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-11 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | [6.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/PiterDrop "OpenSSF Scorecard") |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions. | Python · CI | akt. 2026-12-11 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) | [6.2](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/iBetaBot "OpenSSF Scorecard") |
-| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [5.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
+| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [5.1](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
 | [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami. | TypeScript · Capacitor | [v2.24.0](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0) · [APK](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk) | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) | [5.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Glow-Habit-Widget "OpenSSF Scorecard") |
 | [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida. | TypeScript · Capacitor | [v1.2.0](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0) · [APK](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk) | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) | [5.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Retro-Stamp-Studio "OpenSSF Scorecard") |
 | [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl. | Python | akt. 2026-12-11 | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) | [6.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Intercity-Sniffer "OpenSSF Scorecard") |
