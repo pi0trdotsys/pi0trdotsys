@@ -284,6 +284,56 @@ def ci_health_svg(title: str, tiles: list[tuple[str, str, str]]) -> str:
     return "\n".join(out) + "\n"
 
 
+def trend_svg(title: str, desc: str, series: list[dict], empty: str, note: str) -> str:
+    """Line chart over time. series: {"name", "colour", "points": [(iso_date, percent, reconstructed)]}.
+
+    Fewer than two distinct dates in total: a friendly "collecting data" message instead of a chart. Segments that touch a
+    reconstructed point are dashed, so the chart never pretends to know more than it does."""
+    w, h = 700, 230
+    series = [s for s in series if s["points"]]
+    dates = sorted({d for s in series for d, _, _ in s["points"]})
+    head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+            f'<title id="t">{q(title)}</title>', f'<desc id="d">{q(desc)}</desc>', f'<style>text{{font-family:{FONT}}}</style>',
+            f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+            f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>']
+    if len(dates) < 2:
+        head.append(f'<text x="{w / 2:.0f}" y="{h / 2 + 8:.0f}" text-anchor="middle" font-size="15" fill="{DIM}">{q(empty)}</text>')
+        return "\n".join(head + ["</svg>"]) + "\n"
+    left, right, top, bottom = 56, 150, 52, 186  # plot box; the right margin holds the latest-value labels
+    values = [v for s in series for _, v, _ in s["points"]]
+    lo = max(0, int((min(values) - 5) // 10 * 10))
+    hi = 100
+    d0 = date.fromisoformat(dates[0])
+    span = max((date.fromisoformat(dates[-1]) - d0).days, 1)
+    px = lambda iso: left + (w - left - right) * (date.fromisoformat(iso) - d0).days / span
+    py = lambda v: bottom - (bottom - top) * (v - lo) / (hi - lo)
+    out = head
+    for tick in (lo, (lo + hi) // 2, hi):
+        out.append(f'<line x1="{left}" y1="{py(tick):.1f}" x2="{w - right}" y2="{py(tick):.1f}" stroke="{EDGE}" stroke-width="1"/>')
+        out.append(f'<text x="{left - 8}" y="{py(tick) + 4:.1f}" text-anchor="end" font-size="11" fill="{DIM}">{tick}%</text>')
+    out.append(f'<text x="{left}" y="{bottom + 18}" font-size="11" fill="{DIM}">{q(dates[0])}</text>')
+    out.append(f'<text x="{w - right}" y="{bottom + 18}" text-anchor="end" font-size="11" fill="{DIM}">{q(dates[-1])}</text>')
+    legend_y = 78
+    dashed = False
+    for s in series:
+        pts = sorted(s["points"])
+        for (da, va, ra), (db, vb, rb) in zip(pts, pts[1:]):
+            dash = ra or rb
+            dashed = dashed or dash
+            out.append(f'<line x1="{px(da):.1f}" y1="{py(va):.1f}" x2="{px(db):.1f}" y2="{py(vb):.1f}" stroke="{s["colour"]}" stroke-width="2.2" stroke-linecap="round"' + (' stroke-dasharray="4 4"' if dash else "") + "/>")
+        for d_, v_, r_ in pts:
+            if len(pts) <= 40 or d_ == pts[-1][0]:
+                out.append(f'<circle cx="{px(d_):.1f}" cy="{py(v_):.1f}" r="{3.2 if d_ == pts[-1][0] else 2}" fill="{BG if r_ else s["colour"]}" stroke="{s["colour"]}" stroke-width="1.5"/>')
+        out.append(f'<text x="{w - right + 12}" y="{legend_y}" font-size="22" font-weight="700" fill="{s["colour"]}">{pts[-1][1]:g}%</text>')
+        for j, line in enumerate(wrap(s["name"], 20, 2)):
+            out.append(f'<text x="{w - right + 12}" y="{legend_y + 17 + j * 14}" font-size="11" fill="{DIM}">{q(line)}</text>')
+        legend_y += 66
+    if dashed:
+        out.append(f'<text x="{w - 24}" y="{h - 12}" text-anchor="end" font-size="11" fill="{DIM}">{q(note)}</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def _box(x: float, y: float, w: float, h: float, title: str, sub: str, colour: str) -> list[str]:
     out = [f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="10" fill="{EDGE}" stroke="{colour}" stroke-width="1.5"/>',
            f'<text x="{x + w / 2:.0f}" y="{y + 26:.0f}" text-anchor="middle" font-size="14" font-weight="700" fill="{colour}">{q(title)}</text>']

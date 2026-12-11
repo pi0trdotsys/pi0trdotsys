@@ -91,6 +91,8 @@ Co naprawdę buduję, uruchamiam i obserwuję:
   <img width="700" src="img/dora-pl.svg" alt="Metryki dostarczania z ostatnich 90 dni: wydania na miesiąc, czas od otwarcia PR do merge, zmergowane PR, nieudane przebiegi na main" />
   <br />
   <img width="700" src="img/security-pl.svg" alt="Bezpieczeństwo łańcucha dostaw: repo z Dependabotem, CodeQL, akcjami przypiętymi do SHA i licencją" />
+  <br />
+  <img width="700" src="img/trend-pl.svg" alt="Trend w czasie: pokrycie łańcucha dostaw i zielone przebiegi CI na main" />
 </div>
 
 ---

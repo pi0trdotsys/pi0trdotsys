@@ -193,7 +193,7 @@ def test_pick_never_returns_an_unrelated_workflow():
     assert b.pick_ci_workflow([wf(".github/workflows/ci.yml", "CI", state="disabled_manually")]) is None
 
 # ── cards, spotlight, now, contributions ────────────────────────────────────
-from datetime import date  # noqa: E402
+from datetime import date, timedelta  # noqa: E402
 
 TODAY = date(2026, 12, 10)
 
@@ -352,3 +352,103 @@ def test_dora_and_security_images_are_generated_when_configured():
     assert "1/1" in files["img/sec-en.svg"] and "2.0h" in files["img/dora-en.svg"] and "pre-releases" in files["img/dora-en.svg"]
     no_sec = b.art_files({**CONFIG, "outputs": outputs}, make_data(), Path("."), {}, TODAY)
     assert "img/sec-en.svg" not in no_sec  # nothing scanned: no misleading 0/0 tiles
+
+
+# ── history and trend tile ──────────────────────────────────────────────────
+SEC = {"Alpha": {"dependabot": True, "codeql": True, "workflows": 1, "uses": 2, "pinned": 2}, "Beta": {"dependabot": False, "codeql": False, "workflows": 1, "uses": 1, "pinned": 0}}
+RUNS = {"Alpha": [{"ok": True, "secs": 60.0, "day": "2026-12-09"}, {"ok": False, "secs": 30.0, "day": "2026-12-09"}, {"ok": True, "secs": 90.0, "day": "2026-12-08"},
+                  {"ok": True, "secs": 10.0, "day": "2026-12-10"}, {"ok": True, "secs": 10.0, "day": "2026-10-01"}]}
+
+
+def day_entry(day, **kw):
+    return {"date": day, "repos": 2, "dependabot": 1, "codeql": 1, "pinned": 1, "with_flows": 2, "license": 0, "ci_green": 90, "ci_median_secs": 60, "dependabot_open": 0, **kw}
+
+
+def test_parse_runs_keeps_the_utc_day_when_known():
+    runs = [{"conclusion": "success", "created_at": "2026-12-09T23:59:00Z", "run_started_at": "2026-12-09T23:59:00Z", "updated_at": "2026-12-10T00:00:00Z"}]
+    assert b.parse_runs(runs)[0]["day"] == "2026-12-09"
+
+
+def test_history_entry_records_posture_and_ci():
+    e = b.history_entry(TODAY, SEC, [repo("Alpha", license={"k": 1}), repo("Beta")], {"Alpha": [{"ok": True, "secs": 60.0}, {"ok": False, "secs": 20.0}]}, 3)
+    assert e == {"date": "2026-12-10", "repos": 2, "dependabot": 1, "codeql": 1, "pinned": 1, "with_flows": 2, "license": 1, "ci_green": 50, "ci_median_secs": 60, "dependabot_open": 3}
+    assert b.supply_coverage(e) == 50.0  # (50 + 50 + 50) / 3
+
+
+def test_supply_coverage_is_none_without_posture():
+    assert b.supply_coverage({"date": "2026-12-01", "ci_green": 100, "backfilled": True}) is None
+    assert b.supply_coverage(day_entry("2026-12-01", with_flows=0)) is None
+
+
+def test_history_appends_once_per_utc_day_and_keeps_the_first_entry():
+    first = day_entry("2026-12-10")
+    h = b.update_history([], first)
+    assert h == [first]
+    assert b.update_history(h, day_entry("2026-12-10", ci_green=10)) == [first]  # second run of the day: no change
+    assert b.update_history(h, day_entry("2026-12-11"))[-1]["date"] == "2026-12-11"
+
+
+def test_history_is_ordered_and_capped_to_365_entries():
+    start = date(2025, 1, 1)
+    h = []
+    for i in range(400):
+        h = b.update_history(h, day_entry((start + timedelta(days=399 - i)).isoformat()))  # deliberately out of order
+    assert len(h) == 365
+    days = [e["date"] for e in h]
+    assert days == sorted(days) and days[-1] == (start + timedelta(days=399)).isoformat()
+
+
+def test_backfill_marks_points_and_only_covers_ci_in_the_last_30_days_before_today():
+    fill = b.backfill_ci(RUNS, TODAY)
+    assert fill == [{"date": "2026-12-08", "ci_green": 100, "backfilled": True}, {"date": "2026-12-09", "ci_green": 50, "backfilled": True}]  # not today, not 70 days ago
+    assert all(set(e) == {"date", "ci_green", "backfilled"} for e in fill)  # no invented posture numbers
+
+
+def test_backfill_never_overwrites_real_days_and_stops_before_the_first_real_one():
+    real = day_entry("2026-12-09", ci_green=77)
+    h = b.update_history([real], None, b.backfill_ci(RUNS, TODAY, "2026-12-09"))
+    assert [e["date"] for e in h] == ["2026-12-08", "2026-12-09"] and h[1] == real and h[0]["backfilled"]
+    assert b.update_history([real], None, b.backfill_ci(RUNS, TODAY))[1] == real
+
+
+def test_history_file_roundtrip_is_deterministic(tmp_path):
+    path = tmp_path / "data" / "history.json"
+    assert b.load_history(path) == []  # missing file
+    path.parent.mkdir()
+    path.write_text("not json", encoding="utf-8")
+    assert b.load_history(path) == []
+    h = [day_entry("2026-12-10"), day_entry("2026-12-09")]
+    text = b.dump_history(h)
+    path.write_text(text, encoding="utf-8")
+    assert b.load_history(path) == h and b.dump_history(b.load_history(path)) == text and text.endswith("\n")
+
+
+def test_trend_tile_with_no_or_one_point_shows_a_message():
+    lab = b.LABELS["en"]
+    for history in ([], [day_entry("2026-12-10")]):
+        svg = b.trend_tile(history, lab)
+        assert "check back in a few days" in svg and "<polyline" not in svg and "<line" not in svg
+        assert "<title" in svg and "<desc" in svg
+    assert "Zbieram dane" in b.trend_tile([], b.LABELS["pl"])
+
+
+def test_trend_tile_draws_lines_labels_and_marks_reconstructed_segments():
+    import xml.dom.minidom as minidom
+
+    history = [{"date": f"2026-12-0{i}", "ci_green": 80 + i, "backfilled": True} for i in range(1, 9)] + [day_entry("2026-12-09", ci_green=95), day_entry("2026-12-10", ci_green=100, dependabot=2, codeql=2, pinned=2)]
+    svg = b.trend_tile(history, b.LABELS["en"])
+    minidom.parseString(svg)  # well-formed
+    assert "stroke-dasharray" in svg and "dashed = reconstructed" in svg  # backfill is visible
+    assert "100%" in svg and "supply-chain coverage" in svg and "green runs on main" in svg
+    assert "2026-12-01" in svg and "2026-12-10" in svg  # x axis labels
+    assert "<desc" in svg and "100%" in svg.split("</desc>")[0]  # latest values in the accessible description
+    pure = b.trend_tile([day_entry("2026-12-09"), day_entry("2026-12-10")], b.LABELS["en"])
+    assert "stroke-dasharray" not in pure and "dashed =" not in pure
+
+
+def test_trend_images_are_generated_when_configured_and_not_without_history():
+    outputs = [{"lang": lang, "trend": f"img/trend-{lang}.svg"} for lang in ("en", "pl")]
+    cfg = {**CONFIG, "outputs": outputs}
+    files = b.art_files(cfg, make_data(), Path("."), {}, TODAY, None, [day_entry("2026-12-09"), day_entry("2026-12-10")])
+    assert {"img/trend-en.svg", "img/trend-pl.svg"} <= set(files) and "Trend w czasie" in files["img/trend-pl.svg"]
+    assert "img/trend-en.svg" not in b.art_files(cfg, make_data(), Path("."), {}, TODAY)

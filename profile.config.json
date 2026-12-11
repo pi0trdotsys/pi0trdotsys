@@ -244,7 +244,8 @@
       "ci_health": "img/ci-health.svg",
       "infra": "img/infra.svg",
       "dora": "img/dora.svg",
-      "security": "img/security.svg"
+      "security": "img/security.svg",
+      "trend": "img/trend.svg"
     },
     {
       "lang": "pl",
@@ -255,7 +256,8 @@
       "ci_health": "img/ci-health-pl.svg",
       "infra": "img/infra-pl.svg",
       "dora": "img/dora-pl.svg",
-      "security": "img/security-pl.svg"
+      "security": "img/security-pl.svg",
+      "trend": "img/trend-pl.svg"
     }
   ],
   "screenshot_width": 860,
