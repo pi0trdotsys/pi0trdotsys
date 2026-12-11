@@ -28,41 +28,7 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 </div>
 
 <!-- SHOTS:START -->
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />
-    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: pioogle-discover: news feed, PiterDrop: send and inbox, Kropi: water tracker, Chrapak: morning sleep report, Homebrew-Weather: terminal-style weather" />
-  </picture>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy">Hydration-Buddy</a> · <a href="https://github.com/pi0trdotsys/Chrapak">Chrapak</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a></sub>
-</div>
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-2.png" />
-    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Piterfy: home, Piterfy: player, Szpila: today's habits, Power-Nap-Studio: nap timer, Push-Pal: today's push-ups" />
-  </picture>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/Push-Pal">Push-Pal</a></sub>
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-3.png" />
-    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: Retro-Stamp-Studio: stamp editor, piterflix-android: streaming home, cyborgboard: grey-orange keyboard" />
-  </picture>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a> · <a href="https://github.com/pi0trdotsys/piterflix-android">piterflix-android</a> · <a href="https://github.com/pi0trdotsys/cyborgboard">cyborgboard</a></sub>
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
-    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: phonk-drift-studio: browser studio on a phone, GLITCHLAB: photo lab, System-Stats-Widget: device vitals, YT-Downloader-Exe: download window" />
-  </picture>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/phonk-drift-studio">phonk-drift-studio</a> · <a href="https://github.com/pi0trdotsys/GLITCHLAB">GLITCHLAB</a> · <a href="https://github.com/pi0trdotsys/System-Stats-Widget">System-Stats-Widget</a> · <a href="https://github.com/pi0trdotsys/YT-Downloader-Exe">YT-Downloader-Exe</a></sub>
-</div>
 <!-- SHOTS:END -->
 
 ### 🚀 Najnowsze wydania

@@ -6,10 +6,10 @@
 <text x="89" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">91%</text>
 <text x="89" y="111" text-anchor="middle" font-size="12" fill="#a89984">green runs on</text>
 <text x="89" y="126" text-anchor="middle" font-size="12" fill="#a89984">main</text>
-<text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">1m 06s</text>
+<text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">1m 07s</text>
 <text x="220" y="111" text-anchor="middle" font-size="12" fill="#a89984">median build</text>
 <text x="220" y="126" text-anchor="middle" font-size="12" fill="#a89984">time</text>
-<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">743</text>
+<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">748</text>
 <text x="350" y="111" text-anchor="middle" font-size="12" fill="#a89984">runs analysed</text>
 <text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fb4934">1</text>
 <text x="480" y="111" text-anchor="middle" font-size="12" fill="#a89984">repos red right</text>
