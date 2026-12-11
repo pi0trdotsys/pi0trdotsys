@@ -3,19 +3,19 @@
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
 <rect x="1" y="1" width="698" height="148" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Kondycja CI, ostatnie 30 dni</text>
-<text x="89" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">89%</text>
+<text x="89" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">90%</text>
 <text x="89" y="111" text-anchor="middle" font-size="12" fill="#a89984">zielonych</text>
 <text x="89" y="126" text-anchor="middle" font-size="12" fill="#a89984">przebiegów na…</text>
-<text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">41s</text>
+<text x="220" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">48s</text>
 <text x="220" y="111" text-anchor="middle" font-size="12" fill="#a89984">mediana czasu</text>
 <text x="220" y="126" text-anchor="middle" font-size="12" fill="#a89984">builda</text>
-<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">602</text>
+<text x="350" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#ebdbb2">671</text>
 <text x="350" y="111" text-anchor="middle" font-size="12" fill="#a89984">przeanalizowanych</text>
 <text x="350" y="126" text-anchor="middle" font-size="12" fill="#a89984">przebiegów</text>
-<text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fb4934">3</text>
+<text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fb4934">2</text>
 <text x="480" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo czerwonych</text>
 <text x="480" y="126" text-anchor="middle" font-size="12" fill="#a89984">teraz</text>
-<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">82</text>
+<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fe8019">81</text>
 <text x="611" y="111" text-anchor="middle" font-size="12" fill="#a89984">otwartych PR od</text>
 <text x="611" y="126" text-anchor="middle" font-size="12" fill="#a89984">Dependabota</text>
 </svg>
