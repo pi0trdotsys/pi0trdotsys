@@ -52,11 +52,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
-- 🔧 [**Chrapak**](https://github.com/pi0trdotsys/Chrapak/commit/10a72f75561156426324ff873e7c0c34cf67b954) - ci: fix CodeQL analysis for java-kotlin (disable Gradle build cache) (#11) (2026-12-11)
-- 🔧 [**My-Drink-Tracker**](https://github.com/pi0trdotsys/My-Drink-Tracker/commit/994ecbf673af230b2b5c97b8342f95a101d4f6bb) - ci: fix CodeQL analysis for java-kotlin (disable Gradle build cache) (#8) (2026-12-11)
-- 🔧 [**ci-workflows**](https://github.com/pi0trdotsys/ci-workflows/commit/4eed6c8b24fd08b7cfc4c61b4ad138a11c4d23b5) - ci: add Dependabot for GitHub Actions (#1) (2026-12-10)
-- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/69221a366e32c190bf4f8ad9a853999e68a7148f) - ci: pin GitHub Actions to commit SHAs (#19) (2026-12-10)
-- 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/374ebfe65bef73f7f86b5d883dd5fd9ecaaebb61) - ci: add Dependabot and CodeQL (#1) (2026-12-10)
+- 🔧 [**Chrapak**](https://github.com/pi0trdotsys/Chrapak/commit/9d279603d3d70cab1aefb1a6640dc4a52789db7f) - ci: add OpenSSF Scorecard (#10) (2026-12-11)
+- 🔧 [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget/commit/0d6d5e38444c74c4b23f2d40caab6ece4beb4829) - ci: use shared Dependabot auto-merge workflow (#6) (2026-12-11)
+- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/37824fc0d0f391dbc961eb17249296e42e537bc5) - ci: use shared Dependabot auto-merge workflow (#12) (2026-12-11)
+- 🔧 [**Power-Nap-Studio**](https://github.com/pi0trdotsys/Power-Nap-Studio/commit/b304ab2273705e82b622823801108b33c73fc5f2) - ci: use shared Dependabot auto-merge workflow (#6) (2026-12-11)
+- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/bd439643cf6d4d2a61247893c7dc9d1f729cf458) - ci: use shared Dependabot auto-merge workflow (#11) (2026-12-11)
 <!-- NOW:END -->
 
 </details>
