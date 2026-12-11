@@ -238,11 +238,7 @@
   "uptime": {
     "sites": [
       {"name": "Piterfy", "url": "https://piterfy.prosinski.eu"},
-      {"name": "Bez Filtra", "url": "https://bezfiltra.beer"},
-      {"name": "Szpila", "url": "https://glow-habit-widget.lovable.app"},
-      {"name": "Phonk Drift Studio", "url": "https://pi0trdotsys.github.io/phonk-drift-studio/"},
-      {"name": "Clawd Claw Meter", "url": "https://pi0trdotsys.github.io/clawd-claw-meter/"},
-      {"name": "Apple Watch 3D prints", "url": "https://pi0trdotsys.github.io/apple-watch-3d-prints/"}
+      {"name": "Bez Filtra", "url": "https://bezfiltra.beer"}
     ]
   },
   "outputs": [

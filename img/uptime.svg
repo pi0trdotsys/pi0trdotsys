@@ -1,26 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="700" height="226" viewBox="0 0 700 226" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="146" viewBox="0 0 700 146" role="img" aria-labelledby="t d">
 <title id="t">Uptime of my public apps</title>
-<desc id="d">Current status, response time and 30-day availability of my publicly hosted apps. Piterfy ok, Bez Filtra ok, Szpila ok, Phonk Drift Studio ok, Clawd Claw Meter ok, Apple Watch 3D prints ok.</desc>
+<desc id="d">Current status, response time and 30-day availability of my publicly hosted apps. Piterfy ok, Bez Filtra ok.</desc>
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}</style>
-<rect x="1" y="1" width="698" height="224" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
+<rect x="1" y="1" width="698" height="144" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Uptime of my public apps</text>
-<circle cx="31" cy="61" r="6" fill="#b8bb26"/>
-<text x="46" y="66" font-size="15" font-weight="600" fill="#ebdbb2">Piterfy</text>
-<text x="46" y="84" font-size="12" fill="#a89984">up · &lt;3 s · 100% / 30 d</text>
-<circle cx="31" cy="107" r="6" fill="#b8bb26"/>
-<text x="46" y="112" font-size="15" font-weight="600" fill="#ebdbb2">Bez Filtra</text>
-<text x="46" y="130" font-size="12" fill="#a89984">up · &lt;1 s · 100% / 30 d</text>
-<circle cx="31" cy="153" r="6" fill="#b8bb26"/>
-<text x="46" y="158" font-size="15" font-weight="600" fill="#ebdbb2">Szpila</text>
-<text x="46" y="176" font-size="12" fill="#a89984">up · &lt;3 s · 100% / 30 d</text>
-<circle cx="359" cy="61" r="6" fill="#b8bb26"/>
-<text x="374" y="66" font-size="15" font-weight="600" fill="#ebdbb2">Phonk Drift Studio</text>
-<text x="374" y="84" font-size="12" fill="#a89984">up · &lt;0.5 s · 100% / 30 d</text>
-<circle cx="359" cy="107" r="6" fill="#b8bb26"/>
-<text x="374" y="112" font-size="15" font-weight="600" fill="#ebdbb2">Clawd Claw Meter</text>
-<text x="374" y="130" font-size="12" fill="#a89984">up · &lt;0.5 s · 100% / 30 d</text>
-<circle cx="359" cy="153" r="6" fill="#b8bb26"/>
-<text x="374" y="158" font-size="15" font-weight="600" fill="#ebdbb2">Apple Watch 3D prints</text>
-<text x="374" y="176" font-size="12" fill="#a89984">up · &lt;0.5 s · 100% / 30 d</text>
-<text x="676" y="214" text-anchor="end" font-size="11" fill="#a89984">probed on every refresh, availability from daily samples</text>
+<circle cx="31" cy="57" r="6" fill="#b8bb26"/>
+<text x="46" y="62" font-size="15" font-weight="600" fill="#ebdbb2">Piterfy</text>
+<text x="676" y="62" text-anchor="end" font-size="13" fill="#a89984">up · &lt;0.5 s · 1 d of data</text>
+<circle cx="31" cy="91" r="6" fill="#b8bb26"/>
+<text x="46" y="96" font-size="15" font-weight="600" fill="#ebdbb2">Bez Filtra</text>
+<text x="676" y="96" text-anchor="end" font-size="13" fill="#a89984">up · &lt;0.5 s · 1 d of data</text>
+<text x="676" y="134" text-anchor="end" font-size="11" fill="#a89984">probed on every refresh, availability from daily samples</text>
 </svg>

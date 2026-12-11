@@ -634,8 +634,18 @@ def test_history_adds_a_missing_uptime_sample_to_todays_entry_only_once():
 def test_availability_counts_up_over_known_samples_in_the_window():
     h = [{"date": "2026-10-01", "uptime": {"A": 0}}, {"date": "2026-12-08", "uptime": {"A": 100}}, {"date": "2026-12-09", "uptime": {"A": 0}},
          {"date": "2026-12-10", "uptime": {"A": 90, "B": 50}}, {"date": "2026-12-11"}]
-    assert b.availability(h, "A", date(2026, 12, 11)) == 67  # the October sample is outside 30 days
-    assert b.availability(h, "B", date(2026, 12, 11)) == 100 and b.availability(h, "Z", date(2026, 12, 11)) is None
+    d = date(2026, 12, 11)
+    assert b.availability(h, "A", d, min_samples=1) == 67  # the October sample is outside 30 days
+    assert b.availability(h, "B", d, min_samples=1) == 100 and b.availability(h, "Z", d, min_samples=1) is None
+    assert b.availability(h, "A", d) is None  # 3 samples are too few for a percentage
+
+
+def test_availability_needs_seven_daily_samples():
+    d = date(2026, 12, 11)
+    h = [{"date": f"2026-12-{day:02d}", "uptime": {"A": 100 if day != 5 else 0}} for day in range(1, 7)]
+    assert b.availability(h, "A", d) is None and len(b.uptime_samples(h, "A", d)) == 6
+    h.append({"date": "2026-12-07", "uptime": {"A": 100}})
+    assert b.availability(h, "A", d) == 86
 
 
 def test_latency_band_is_coarse():
@@ -649,11 +659,24 @@ def test_uptime_tile_shows_status_latency_and_availability_in_both_languages():
     probes = {"Alpha": {"ok": True, "ms": 120}, "Beta": {"ok": False, "ms": 40}, "Gamma & Co": {"ok": None, "ms": None}}
     hist = [{"date": "2026-12-10", "uptime": {"Alpha": 120, "Beta": 0}}]
     en = b.uptime_tile(UP_SITES, probes, hist, b.LABELS["en"], TODAY)
-    assert "up · &lt;0.5 s · 100% / 30 d" in en and "down · 0% / 30 d" in en and ">unknown<" in en and "Gamma &amp; Co" in en
+    assert "up · &lt;0.5 s · 1 d of data" in en and "down · 1 d of data" in en and ">unknown<" in en and "Gamma &amp; Co" in en
+    assert "100% / 30 d" not in en and "0% / 30 d" not in en  # one sample is not 30-day availability
     assert "#b8bb26" in en and "#fb4934" in en and en.count("<circle") == 3 and "<svg" in en and "—" not in en
     pl = b.uptime_tile(UP_SITES, probes, hist, b.LABELS["pl"], TODAY)
-    assert "działa" in pl and "nie działa" in pl and "brak danych" in pl and "Dostępność" in pl
+    assert "działa" in pl and "nie działa" in pl and "brak danych" in pl and "Dostępność" in pl and "1 d danych" in pl
     assert b.uptime_tile(UP_SITES, probes, hist, b.LABELS["en"], TODAY) == en  # deterministic
+
+
+def test_uptime_tile_shows_availability_from_seven_samples_and_stays_compact_for_few_sites():
+    sites = UP_SITES[:2]
+    probes = {"Alpha": {"ok": True, "ms": 120}, "Beta": {"ok": True, "ms": 700}}
+    hist = [{"date": f"2026-12-{d:02d}", "uptime": {"Alpha": 100, "Beta": 0 if d == 3 else 100}} for d in range(1, 8)]
+    en = b.uptime_tile(sites, probes, hist, b.LABELS["en"], TODAY)
+    assert "up · &lt;0.5 s · 100% / 30 d" in en and "up · &lt;1 s · 86% / 30 d" in en and "of data" not in en
+    assert 'height="146"' in en and en.count("<circle") == 2  # one line per site, short tile
+    assert "d danych" not in b.uptime_tile(sites, probes, hist, b.LABELS["pl"], TODAY)
+    many = b.uptime_tile(UP_SITES + [{"name": "D", "url": "https://d"}], {}, [], b.LABELS["en"], TODAY)
+    assert many.count("<circle") == 4 and 'height="180"' in many  # two columns again from four sites
 
 
 def test_uptime_images_need_config_outputs_and_probes():
