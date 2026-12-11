@@ -15,7 +15,7 @@ name: Build README
 
 on:
   schedule:
-    - cron: '37 */2 * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
