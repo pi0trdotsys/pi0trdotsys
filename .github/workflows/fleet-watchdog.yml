@@ -1,0 +1,34 @@
+name: Fleet watchdog
+
+# Every 6 hours: look at the default branch of every public repo and keep one issue
+# ("Fleet watchdog: main is red") that lists the repos whose latest two push runs of a workflow
+# both failed. The issue notification is the alert; no secrets beyond the built-in token.
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fleet-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Scan public repos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Open, update or close the alert issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/fleet_watchdog.py
