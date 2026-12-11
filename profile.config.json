@@ -308,6 +308,7 @@
     }
   ],
   "homelab": {
+    "host": "ThinkCentre",
     "services": [
       {"name": "Piterfy", "kind": "public", "text": "Music streaming with an automatic DJ, importer, discovery and remote control.", "text_pl": "Streaming muzyki z automatycznym DJ-em, importerem, odkrywaniem i zdalnym sterowaniem.", "stack": "Navidrome, beets, Caddy", "repo": "Piterfy-Docs", "probe_url": "https://piterfy.prosinski.eu"},
       {"name": "Bez Filtra", "kind": "public", "text": "Self-hosted chat interface for language models that run locally through Ollama.", "text_pl": "Własny interfejs czatu do modeli językowych uruchamianych lokalnie przez Ollamę.", "stack": "React, Node.js, Ollama", "probe_url": "https://bezfiltra.beer"},
@@ -317,7 +318,9 @@
       {"name": "YT viewer", "kind": "private", "stack": "app + worker"},
       {"name": "Calibre-Web-Automated", "kind": "private", "stack": "Calibre-Web-Automated"},
       {"name": "STL scanner", "kind": "private"},
-      {"name": "Observability", "kind": "private", "stack": "Prometheus, Grafana, cAdvisor, node-exporter"}
+      {"name": "Observability", "kind": "private", "stack": "Prometheus, Grafana, cAdvisor, node-exporter"},
+      {"name": "Sunshine", "kind": "private", "host": "gaming PC", "host_pl": "PC do gier"},
+      {"name": "OctoPrint", "kind": "private", "host": "OctoPi"}
     ]
   },
   "outputs": [

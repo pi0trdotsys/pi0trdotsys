@@ -707,6 +707,19 @@ def test_homelab_tile_describes_public_services_and_shows_private_ones_by_name_o
     assert b.homelab_tile(HOMELAB, "en") == en and b.homelab_tile({}, "en") is None
 
 
+def test_summary_names_the_home_server_or_counts_machines_and_chips_show_other_hosts():
+    one = {"homelab": {**HOMELAB["homelab"], "host": "Box"}}
+    assert b.homelab_summary(one, "en") == "5 services on one Box home server, 3 public through Cloudflare tunnels"
+    assert b.homelab_summary(one, "pl") == "5 usług na jednym serwerze domowym Box, 3 publicznych przez tunele Cloudflare"
+    extra = [{"name": "Pc", "kind": "private", "host": "gaming PC", "host_pl": "PC do gier"}, {"name": "Pi", "kind": "private", "host": "OctoPi"}]
+    many = {"homelab": {"host": "Box", "services": HOMELAB["homelab"]["services"] + extra}}
+    assert b.homelab_summary(many, "en") == "7 services on 3 machines, 3 public through Cloudflare tunnels"
+    assert b.homelab_summary(many, "pl") == "7 usług na 3 maszynach, 3 publicznych przez tunele Cloudflare"
+    en, pl = b.homelab_tile(many, "en"), b.homelab_tile(many, "pl")
+    assert "Pc (gaming PC)" in en and "Pi (OctoPi)" in en and "Pc (PC do gier)" in pl and "Box · public" in en and "Box · publiczna" in pl
+    assert "Gamma (" not in en  # private services on the home server need no host
+
+
 def test_probed_service_shows_live_status_on_its_card_and_the_rest_stays_grey():
     en = b.homelab_tile(HOMELAB, "en", PROBES, UP_HIST, TODAY)
     assert "up, under 0.5 s" in en and "1 day of data collected" in en and "#b8bb26" in en
@@ -766,7 +779,7 @@ def test_homelab_config_in_the_repo_leaks_no_internals():
     text = json.dumps(services).lower()
     assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b|:\d{2,5}\b|\.ts\.net|tunnel|localhost", re.sub(r"https://(piterfy\.prosinski\.eu|bezfiltra\.beer)", "", text))  # no IPs, ports, URLs or topology
     assert all(s["kind"] in ("public", "private") for s in services)
-    assert all(set(s) <= {"name", "kind", "stack"} for s in services if s["kind"] == "private")  # private: name, never a description
+    assert all(set(s) <= {"name", "kind", "stack", "host", "host_pl"} for s in services if s["kind"] == "private")  # private: name, never a description
     urls = [s["probe_url"] for s in services if s.get("probe_url")]
     assert urls == ["https://piterfy.prosinski.eu", "https://bezfiltra.beer"]  # the only hostnames that appear in the profile
     assert "uptime" not in cfg and not any("uptime" in o for o in cfg["outputs"])
