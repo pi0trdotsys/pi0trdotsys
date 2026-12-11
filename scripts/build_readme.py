@@ -40,7 +40,7 @@ API = "https://api.github.com"
 
 LABELS = {
     "en": {
-        "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI",
+        "project": "Project", "what": "What it is", "stack": "Stack", "latest": "Latest", "ci": "CI", "scorecard": "Scorecard", "scorecard_tip": "OpenSSF Scorecard",
         "stats_title": "Languages by code size", "other": "Other", "shots": "Screenshots", "updated": "updated", "no_release": "no release", "contrib": "Open-source contributions", "activity": "Commits and releases, last 12 months", "commits": "commits", "releases": "releases",
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
         "ci_title": "CI health, last 30 days", "ci_green": "green runs on main", "ci_median": "median build time", "ci_runs": "runs analysed", "ci_red": "repos red right now", "ci_dependabot": "open Dependabot PRs", "infra": "How it ships",
@@ -50,7 +50,7 @@ LABELS = {
         "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
     },
     "pl": {
-        "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI",
+        "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI", "scorecard": "Scorecard", "scorecard_tip": "OpenSSF Scorecard",
         "stats_title": "Języki wg wielkości kodu", "other": "Inne", "shots": "Zrzuty ekranu", "updated": "akt.", "no_release": "brak wydania", "contrib": "Wkład w cudze projekty", "activity": "Commity i wydania, ostatnie 12 miesięcy", "commits": "commitów", "releases": "wydań",
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
         "ci_title": "Kondycja CI, ostatnie 30 dni", "ci_green": "zielonych przebiegów na main", "ci_median": "mediana czasu builda", "ci_runs": "przeanalizowanych przebiegów", "ci_red": "repo czerwonych teraz", "ci_dependabot": "otwartych PR od Dependabota", "infra": "Jak to jest dostarczane",
@@ -113,6 +113,38 @@ def fetch_repos(owner: str, api: Api) -> list[dict]:
         page += 1
 
 
+SCORECARD_API = "https://api.securityscorecards.dev/projects/github.com"
+SCORECARD_VIEWER = "https://scorecard.dev/viewer/?uri=github.com"
+
+
+def parse_scorecard(payload) -> float | None:
+    """The 0-10 score from a Scorecard API answer, None for anything that is not a usable score."""
+    score = payload.get("score") if isinstance(payload, dict) else None
+    if isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 10:
+        return None
+    return float(score)
+
+
+def fetch_scorecard(owner: str, repo: str, timeout: float = 15) -> float | None:
+    """Public Scorecard API, no token. 404 (not scanned yet), timeouts and bad JSON all mean 'no score': never fails the build."""
+    req = urllib.request.Request(f"{SCORECARD_API}/{owner}/{repo}", headers={"Accept": "application/json", "User-Agent": "profile-readme-builder"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return parse_scorecard(json.load(resp))
+    except urllib.error.HTTPError as exc:
+        if exc.code != 404:
+            print(f"::warning::scorecard {repo}: {exc}", file=sys.stderr)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
+        print(f"::warning::scorecard {repo}: {exc}", file=sys.stderr)
+    return None
+
+
+def scorecard_cell(owner: str, repo: str, score: float | None, lang: str = "en") -> str:
+    if score is None:  # no score yet: a dash, never a broken image
+        return "-"
+    return f"[{score:.1f}]({SCORECARD_VIEWER}/{owner}/{repo} \"{LABELS[lang]['scorecard_tip']}\")"
+
+
 # ── data model ──────────────────────────────────────────────────────────────
 @dataclass
 class Data:
@@ -130,6 +162,7 @@ class Data:
     dependabot_open: int = 0                                         # open Dependabot PRs across my repos
     pr_hours: list[float] = field(default_factory=list)              # open-to-merge time in hours of my PRs merged in the last 90 days
     security: dict[str, dict] = field(default_factory=dict)          # repo -> dependabot, codeql, workflows, uses, pinned
+    scorecards: dict[str, float | None] = field(default_factory=dict)  # repo -> OpenSSF Scorecard score (0-10), None when not published yet
 
 
 NOT_CI = re.compile(r"dependabot|release|deploy|pages|crowdin|validate|nightly|daily", re.I)
@@ -344,6 +377,10 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
             print(f"::warning::thumbnail {item['repo']}/{item['image']} is older than the app; card gets a placeholder", file=sys.stderr)
             continue
         data.thumbs[item["repo"]] = item["image"]
+    if config.get("scorecard_column", True):  # one request per featured repo to the public Scorecard API
+        names = [i["repo"] for i in config["featured"]]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            data.scorecards = dict(zip(names, pool.map(lambda n: fetch_scorecard(owner, n), names)))
     found = api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
     data.contribs = [{"repo": i["repository_url"].rsplit("/repos/", 1)[-1], "title": i["title"], "url": i["html_url"], "date": (i.get("closed_at") or "")[:10]} for i in found.get("items", [])]
     return data
@@ -462,7 +499,9 @@ def render_featured(config: dict, lang: str, data: Data) -> str:
     owner, lab = config["owner"], LABELS[lang]
     existing = {r["name"].lower() for r in listed_repos(config, data)}
     pushed = {r["name"].lower(): r.get("pushed_at") for r in data.repos}
-    rows = [f"| {lab['project']} | {lab['what']} | {lab['stack']} | {lab['latest']} | {lab['ci']} |", "| :-- | :-- | :-- | :-- | :-- |"]
+    score_col = config.get("scorecard_column", True)
+    rows = [f"| {lab['project']} | {lab['what']} | {lab['stack']} | {lab['latest']} | {lab['ci']} |" + (f" {lab['scorecard']} |" if score_col else ""),
+            "| :-- | :-- | :-- | :-- | :-- |" + (" :-: |" if score_col else "")]
     for item in config["featured"]:
         repo = item["repo"]
         if repo.lower() not in existing:
@@ -470,7 +509,8 @@ def render_featured(config: dict, lang: str, data: Data) -> str:
             continue
         link = f"[**{item['name']}**](https://github.com/{owner}/{repo})"
         ci = item["ci"] if "ci" in item else data.workflows.get(repo)
-        rows.append(f"| {link} | {pick_text(item, 'text', lang)} | {item['stack']} | {latest_cell(item, data.releases.get(repo), pushed.get(repo.lower()), lang)} | {ci_badge(owner, repo, ci or None)} |")
+        rows.append(f"| {link} | {pick_text(item, 'text', lang)} | {item['stack']} | {latest_cell(item, data.releases.get(repo), pushed.get(repo.lower()), lang)} | {ci_badge(owner, repo, ci or None)} |"
+                    + (f" {scorecard_cell(owner, repo, data.scorecards.get(repo), lang)} |" if score_col else ""))
     return "\n".join(rows)
 
 

@@ -8,6 +8,7 @@
     "NullPointer-Legal",
     "Piterfy-Docs"
   ],
+  "scorecard_column": true,
   "uncategorised_title": "New and uncategorised",
   "more_summary": "More: widgets, trackers, embedded & experiments",
   "featured": [

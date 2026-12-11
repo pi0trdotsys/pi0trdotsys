@@ -59,7 +59,7 @@ def make_data(**kw):
 
 def test_featured_table_skips_missing_repos(capsys):
     lines = b.render_featured(CONFIG, "en", make_data()).split("\n")
-    assert lines[0] == "| Project | What it is | Stack | Latest | CI |"
+    assert lines[0] == "| Project | What it is | Stack | Latest | CI | Scorecard |"
     assert len(lines) == 3  # header, separator, Alpha only
     assert "[**Alpha App**](https://github.com/me/Alpha) | does a thing | Kotlin |" in lines[2]
     assert "Gone" in capsys.readouterr().err
@@ -452,3 +452,97 @@ def test_trend_images_are_generated_when_configured_and_not_without_history():
     files = b.art_files(cfg, make_data(), Path("."), {}, TODAY, None, [day_entry("2026-12-09"), day_entry("2026-12-10")])
     assert {"img/trend-en.svg", "img/trend-pl.svg"} <= set(files) and "Trend w czasie" in files["img/trend-pl.svg"]
     assert "img/trend-en.svg" not in b.art_files(cfg, make_data(), Path("."), {}, TODAY)
+
+
+# ── OpenSSF Scorecard column ────────────────────────────────────────────────
+import io  # noqa: E402
+import json  # noqa: E402
+import urllib.error  # noqa: E402
+
+
+class FakeResp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def test_parse_scorecard_accepts_only_a_real_score():
+    assert b.parse_scorecard({"score": 7.9, "checks": []}) == 7.9
+    assert b.parse_scorecard({"score": 0}) == 0.0
+    for bad in (None, [], {}, {"score": None}, {"score": "7"}, {"score": True}, {"score": -1}, {"score": 11}):
+        assert b.parse_scorecard(bad) is None
+
+
+def test_fetch_scorecard_reads_the_score_from_the_api(monkeypatch):
+    seen = {}
+
+    def fake_open(req, timeout):
+        seen["url"], seen["timeout"] = req.full_url, timeout
+        return FakeResp(json.dumps({"score": 3.9}).encode())
+
+    monkeypatch.setattr(b.urllib.request, "urlopen", fake_open)
+    assert b.fetch_scorecard("me", "Alpha") == 3.9
+    assert seen["url"] == "https://api.securityscorecards.dev/projects/github.com/me/Alpha"
+    assert seen["timeout"] <= 30
+
+
+def test_fetch_scorecard_404_is_silent_none(monkeypatch, capsys):
+    def fake_open(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, None)
+
+    monkeypatch.setattr(b.urllib.request, "urlopen", fake_open)
+    assert b.fetch_scorecard("me", "Alpha") is None
+    assert capsys.readouterr().err == ""
+
+
+@pytest.mark.parametrize("exc", [TimeoutError("slow"), urllib.error.URLError("down"), ConnectionResetError("reset")])
+def test_fetch_scorecard_timeout_and_network_errors_never_raise(monkeypatch, capsys, exc):
+    def fake_open(req, timeout):
+        raise exc
+
+    monkeypatch.setattr(b.urllib.request, "urlopen", fake_open)
+    assert b.fetch_scorecard("me", "Alpha") is None
+    assert "::warning::scorecard Alpha" in capsys.readouterr().err
+
+
+def test_fetch_scorecard_500_and_bad_json_are_none(monkeypatch):
+    def server_error(req, timeout):
+        raise urllib.error.HTTPError(req.full_url, 500, "boom", {}, None)
+
+    monkeypatch.setattr(b.urllib.request, "urlopen", server_error)
+    assert b.fetch_scorecard("me", "Alpha") is None
+    monkeypatch.setattr(b.urllib.request, "urlopen", lambda req, timeout: FakeResp(b"<html>nope"))
+    assert b.fetch_scorecard("me", "Alpha") is None
+
+
+def test_scorecard_cell_links_the_viewer_or_shows_a_dash():
+    cell = b.scorecard_cell("me", "Alpha", 7.94)
+    assert cell == '[7.9](https://scorecard.dev/viewer/?uri=github.com/me/Alpha "OpenSSF Scorecard")'
+    assert b.scorecard_cell("me", "Alpha", 10.0).startswith("[10.0](")
+    assert b.scorecard_cell("me", "Alpha", None) == "-"
+
+
+def test_featured_table_has_a_scorecard_column_in_both_languages():
+    data = make_data(scorecards={"Alpha": 7.9})
+    en = b.render_featured(CONFIG, "en", data).split("\n")
+    assert en[0].endswith("| CI | Scorecard |")
+    assert en[1].endswith("| :-: |")
+    assert en[2].endswith("| [7.9](https://scorecard.dev/viewer/?uri=github.com/me/Alpha \"OpenSSF Scorecard\") |")
+    pl = b.render_featured(CONFIG, "pl", make_data()).split("\n")
+    assert pl[0] == "| Projekt | Co to jest | Stos | Wersja | CI | Scorecard |"
+    assert pl[2].endswith("| - |")
+    assert all(len(row.split(" | ")) == len(en[0].split(" | ")) for row in en[2:])
+
+
+def test_scorecard_column_can_be_switched_off():
+    lines = b.render_featured({**CONFIG, "scorecard_column": False}, "en", make_data(scorecards={"Alpha": 7.9})).split("\n")
+    assert lines[0] == "| Project | What it is | Stack | Latest | CI |"
+    assert lines[1] == "| :-- | :-- | :-- | :-- | :-- |"
+    assert "scorecard" not in lines[2].lower()
+
+
+def test_labels_exist_in_every_language():
+    for lang in b.LABELS:
+        assert b.LABELS[lang]["scorecard"] and b.LABELS[lang]["scorecard_tip"]
