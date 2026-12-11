@@ -334,6 +334,26 @@ def trend_svg(title: str, desc: str, series: list[dict], empty: str, note: str) 
     return "\n".join(out) + "\n"
 
 
+def uptime_svg(title: str, desc: str, rows: list[tuple[str, str, str]], note: str) -> str:
+    """rows: (name, status colour, detail line). Two columns of status dots, filled column by column."""
+    w, col_w, row_h, top = 700, 326, 46, 52
+    per_col = (len(rows) + 1) // 2
+    h = top + per_col * row_h + 36
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
+           f'<title id="t">{q(title)}</title>', f'<desc id="d">{q(desc)}</desc>', f'<style>text{{font-family:{FONT}}}</style>',
+           f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+           f'<text x="24" y="30" font-size="16" font-weight="600" fill="{YELLOW}">{q(title)}</text>']
+    for i, (name, colour, detail) in enumerate(rows):
+        x = 24 + (i // per_col) * (col_w + 2)
+        y = top + (i % per_col) * row_h
+        out.append(f'<circle cx="{x + 7}" cy="{y + 9}" r="6" fill="{colour}"/>')
+        out.append(f'<text x="{x + 22}" y="{y + 14}" font-size="15" font-weight="600" fill="{TEXT}">{q(name)}</text>')
+        out.append(f'<text x="{x + 22}" y="{y + 32}" font-size="12" fill="{DIM}">{q(detail)}</text>')
+    out.append(f'<text x="{w - 24}" y="{h - 12}" text-anchor="end" font-size="11" fill="{DIM}">{q(note)}</text>')
+    out.append("</svg>")
+    return "\n".join(out) + "\n"
+
+
 def _box(x: float, y: float, w: float, h: float, title: str, sub: str, colour: str) -> list[str]:
     out = [f'<rect x="{x:.0f}" y="{y:.0f}" width="{w:.0f}" height="{h:.0f}" rx="10" fill="{EDGE}" stroke="{colour}" stroke-width="1.5"/>',
            f'<text x="{x + w / 2:.0f}" y="{y + 26:.0f}" text-anchor="middle" font-size="14" font-weight="700" fill="{colour}">{q(title)}</text>']

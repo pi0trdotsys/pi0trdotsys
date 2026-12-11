@@ -546,3 +546,119 @@ def test_scorecard_column_can_be_switched_off():
 def test_labels_exist_in_every_language():
     for lang in b.LABELS:
         assert b.LABELS[lang]["scorecard"] and b.LABELS[lang]["scorecard_tip"]
+
+
+# ── uptime probe and tile ───────────────────────────────────────────────────
+class ProbeResp:
+    def __init__(self, status):
+        self.status = status
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def fake_opener(plan, seen=None):
+    """plan: {(method, url): status int | Exception}"""
+    def opener(req, timeout=None):
+        if seen is not None:
+            seen.append((req.get_method(), req.full_url, timeout))
+        outcome = plan[(req.get_method(), req.full_url)]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return ProbeResp(outcome)
+    return opener
+
+
+def ticking(step=0.25):
+    t = iter(x * step for x in range(100))
+    return lambda: next(t)
+
+
+def http_error(code):
+    import urllib.error
+    return urllib.error.HTTPError("u", code, "x", {}, None)
+
+
+def test_probe_treats_2xx_and_3xx_as_up_and_4xx_5xx_as_down():
+    import urllib.error
+    seen = []
+    plan = {("HEAD", "https://a"): 200, ("HEAD", "https://b"): http_error(302), ("HEAD", "https://c"): http_error(503), ("HEAD", "https://d"): http_error(404)}
+    for url, ok in (("https://a", True), ("https://b", True), ("https://c", False), ("https://d", False)):
+        r = b.probe_site(url, fake_opener(plan, seen), ticking())
+        assert r["ok"] is ok and r["ms"] == 250
+    assert all(t == 10 for _, _, t in seen) and all(m == "HEAD" for m, _, _ in seen)
+
+
+def test_probe_falls_back_to_get_when_head_is_refused():
+    seen = []
+    plan = {("HEAD", "https://a"): http_error(405), ("GET", "https://a"): 200}
+    assert b.probe_site("https://a", fake_opener(plan, seen), ticking())["ok"] is True
+    assert [m for m, _, _ in seen] == ["HEAD", "GET"]
+
+
+def test_probe_network_errors_are_unknown_and_never_raise():
+    import socket
+    import urllib.error
+    for exc in (urllib.error.URLError("dns"), socket.timeout("slow"), ConnectionResetError(), ValueError("bad url")):
+        assert b.probe_site("https://a", fake_opener({("HEAD", "https://a"): exc}), ticking()) == {"ok": None, "ms": None}
+
+
+def test_probe_sites_keeps_order_and_survives_a_crashing_probe():
+    sites = [{"name": "A", "url": "https://a"}, {"name": "B", "url": "https://b"}]
+    res = b.probe_sites(sites, lambda url: {"ok": url == "https://a", "ms": 5})
+    assert list(res) == ["A", "B"] and res["A"]["ok"] is True and res["B"]["ok"] is False
+    def boom(url):
+        raise RuntimeError("x")
+    assert b.probe_sites(sites, boom) == {"A": {"ok": None, "ms": None}, "B": {"ok": None, "ms": None}}
+    assert b.probe_sites([], boom) == {}
+
+
+def test_uptime_sample_keeps_latency_zero_for_down_and_drops_unknown():
+    probes = {"A": {"ok": True, "ms": 120}, "B": {"ok": False, "ms": 30}, "C": {"ok": None, "ms": None}}
+    assert b.uptime_sample(probes) == {"A": 120, "B": 0}
+    assert "uptime" not in b.history_entry(TODAY, SEC, [repo("Alpha")], {}, 0, {"C": {"ok": None, "ms": None}})
+    assert b.history_entry(TODAY, SEC, [repo("Alpha")], {}, 0, probes)["uptime"] == {"A": 120, "B": 0}
+
+
+def test_history_adds_a_missing_uptime_sample_to_todays_entry_only_once():
+    first = day_entry("2026-12-10")
+    h = b.update_history([], first)
+    h = b.update_history(h, {**day_entry("2026-12-10", ci_green=1), "uptime": {"A": 100}})
+    assert h == [{**first, "uptime": {"A": 100}}]  # first entry stays, uptime added
+    assert b.update_history(h, {**first, "uptime": {"A": 0}}) == h  # an existing sample is never overwritten
+
+
+def test_availability_counts_up_over_known_samples_in_the_window():
+    h = [{"date": "2026-10-01", "uptime": {"A": 0}}, {"date": "2026-12-08", "uptime": {"A": 100}}, {"date": "2026-12-09", "uptime": {"A": 0}},
+         {"date": "2026-12-10", "uptime": {"A": 90, "B": 50}}, {"date": "2026-12-11"}]
+    assert b.availability(h, "A", date(2026, 12, 11)) == 67  # the October sample is outside 30 days
+    assert b.availability(h, "B", date(2026, 12, 11)) == 100 and b.availability(h, "Z", date(2026, 12, 11)) is None
+
+
+def test_latency_band_is_coarse():
+    assert [b.latency_band(x) for x in (None, 120, 700, 1500, 5000)] == ["-", "<0.5 s", "<1 s", "<3 s", ">3 s"]
+
+
+UP_SITES = [{"name": "Alpha", "url": "https://a"}, {"name": "Beta", "url": "https://b"}, {"name": "Gamma & Co", "url": "https://c"}]
+
+
+def test_uptime_tile_shows_status_latency_and_availability_in_both_languages():
+    probes = {"Alpha": {"ok": True, "ms": 120}, "Beta": {"ok": False, "ms": 40}, "Gamma & Co": {"ok": None, "ms": None}}
+    hist = [{"date": "2026-12-10", "uptime": {"Alpha": 120, "Beta": 0}}]
+    en = b.uptime_tile(UP_SITES, probes, hist, b.LABELS["en"], TODAY)
+    assert "up · &lt;0.5 s · 100% / 30 d" in en and "down · 0% / 30 d" in en and ">unknown<" in en and "Gamma &amp; Co" in en
+    assert "#b8bb26" in en and "#fb4934" in en and en.count("<circle") == 3 and "<svg" in en and "—" not in en
+    pl = b.uptime_tile(UP_SITES, probes, hist, b.LABELS["pl"], TODAY)
+    assert "działa" in pl and "nie działa" in pl and "brak danych" in pl and "Dostępność" in pl
+    assert b.uptime_tile(UP_SITES, probes, hist, b.LABELS["en"], TODAY) == en  # deterministic
+
+
+def test_uptime_images_need_config_outputs_and_probes():
+    cfg = {**CONFIG, "uptime": {"sites": UP_SITES}, "outputs": [{"lang": "en", "uptime": "img/uptime.svg"}]}
+    probes = {s["name"]: {"ok": True, "ms": 10} for s in UP_SITES}
+    assert "img/uptime.svg" in b.art_files(cfg, make_data(), Path("."), {}, TODAY, None, [], probes)
+    assert "img/uptime.svg" not in b.art_files(cfg, make_data(), Path("."), {}, TODAY, None, [], None)
+    assert "img/uptime.svg" not in b.art_files({**cfg, "uptime": None}, make_data(), Path("."), {}, TODAY, None, [], probes)
