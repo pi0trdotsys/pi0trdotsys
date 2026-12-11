@@ -92,6 +92,8 @@ What I actually build, run and keep starring:
   <img width="700" src="img/security.svg" alt="Supply-chain posture: repos with Dependabot, CodeQL, SHA-pinned actions and a license" />
   <br />
   <img width="700" src="img/trend.svg" alt="Trend over time: supply-chain coverage and green CI runs on main" />
+  <br />
+  <img width="700" src="img/uptime.svg" alt="Uptime of my public apps: current status, response time and 30-day availability" />
 </div>
 
 ---

@@ -27,6 +27,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 from concurrent.futures import ThreadPoolExecutor
 import urllib.parse
@@ -48,6 +49,8 @@ LABELS = {
         "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
         "trend_title": "Trend over time", "trend_supply": "supply-chain coverage", "trend_ci": "green runs on main", "trend_empty": "Collecting data, check back in a few days.", "trend_note": "dashed = reconstructed from run history",
         "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
+        "up_title": "Uptime of my public apps", "up_up": "up", "up_down": "down", "up_unknown": "unknown", "up_avail": "30 d", "up_note": "probed on every refresh, availability from daily samples",
+        "up_desc": "Current status, response time and 30-day availability of my publicly hosted apps.",
     },
     "pl": {
         "project": "Projekt", "what": "Co to jest", "stack": "Stos", "latest": "Wersja", "ci": "CI", "scorecard": "Scorecard", "scorecard_tip": "OpenSSF Scorecard",
@@ -58,6 +61,8 @@ LABELS = {
         "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
         "trend_title": "Trend w czasie", "trend_supply": "pokrycie łańcucha dostaw", "trend_ci": "zielone przebiegi na main", "trend_empty": "Zbieram dane, zajrzyj za kilka dni.", "trend_note": "linia przerywana = odtworzone z historii przebiegów",
         "trend_desc": "Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie.",
+        "up_title": "Dostępność moich publicznych aplikacji", "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "30 d", "up_note": "sprawdzane przy każdym odświeżeniu, dostępność z próbek dziennych",
+        "up_desc": "Bieżący status, czas odpowiedzi i 30-dniowa dostępność moich publicznie hostowanych aplikacji.",
     },
 }
 LANG_COLORS = ["#fabd2f", "#b8bb26", "#fe8019", "#83a598", "#d3869b", "#8ec07c", "#d79921"]
@@ -401,11 +406,15 @@ def supply_coverage(entry: dict) -> float | None:
     return round(sum(shares) / 3, 1)
 
 
-def history_entry(today: date, security: dict[str, dict], repos: list[dict], ci_runs: dict[str, list[dict]], dependabot_open: int) -> dict:
+def history_entry(today: date, security: dict[str, dict], repos: list[dict], ci_runs: dict[str, list[dict]], dependabot_open: int, uptime: dict[str, dict] | None = None) -> dict:
     s = posture(security, repos)
     m = ci_health(ci_runs, dependabot_open)
-    return {"date": today.isoformat(), "repos": s["repos"], "dependabot": s["dependabot"], "codeql": s["codeql"], "pinned": s["pinned"], "with_flows": s["with_flows"],
+    entry = {"date": today.isoformat(), "repos": s["repos"], "dependabot": s["dependabot"], "codeql": s["codeql"], "pinned": s["pinned"], "with_flows": s["with_flows"],
             "license": s["license"], "ci_green": m["green"], "ci_median_secs": round(m["median_secs"]) if m["median_secs"] else None, "dependabot_open": dependabot_open}
+    sample = uptime_sample(uptime or {})
+    if sample:
+        entry["uptime"] = sample
+    return entry
 
 
 def backfill_ci(ci_runs: dict[str, list[dict]], today: date, first_real: str | None = None) -> list[dict]:
@@ -428,7 +437,9 @@ def update_history(history: list[dict], entry: dict | None, backfill: list[dict]
     for e in backfill or []:
         by_day.setdefault(e["date"], e)
     if entry:
-        by_day.setdefault(entry["date"], entry)
+        current = by_day.setdefault(entry["date"], entry)
+        if entry.get("uptime") and not current.get("uptime"):  # the day's first entry stays, but may still gain its uptime sample
+            by_day[entry["date"]] = {**current, "uptime": entry["uptime"]}
     return [by_day[d] for d in sorted(by_day)][-HISTORY_CAP:]
 
 
@@ -457,6 +468,82 @@ def trend_tile(history: list[dict], lab: dict) -> str:
     latest = "; ".join(f"{s['name']} {s['points'][-1][1]:g}%" for s in series if s["points"])
     desc = f"{lab['trend_desc']} {latest}." if latest else lab["trend_desc"]
     return build_art.trend_svg(lab["trend_title"], desc, series, lab["trend_empty"], lab["trend_note"])
+
+
+# ── uptime: probe the public apps, one sample per day goes into the history ──
+PROBE_TIMEOUT = 10
+PROBE_AGENT = "profile-uptime-probe"
+
+
+def probe_site(url: str, opener=urllib.request.urlopen, clock=time.monotonic) -> dict:
+    """One probe: {"ok": True|False|None, "ms": int|None}. 2xx and 3xx are up, 4xx and 5xx are down, a network error or timeout is unknown (None).
+
+    HEAD first; a server that refuses HEAD (403, 405, 501) is asked again with GET. Never raises."""
+    def attempt(method: str):
+        started = clock()
+        req = urllib.request.Request(url, method=method, headers={"User-Agent": PROBE_AGENT})
+        try:
+            with opener(req, timeout=PROBE_TIMEOUT) as resp:
+                code = resp.status
+        except urllib.error.HTTPError as e:
+            code = e.code
+        return code, max(1, round((clock() - started) * 1000))
+
+    try:
+        code, ms = attempt("HEAD")
+        if code in (403, 405, 501):
+            code, ms = attempt("GET")
+    except Exception:  # URLError, timeout, TLS, reset, bad URL: the site is unknown, the build goes on
+        return {"ok": None, "ms": None}
+    return {"ok": code < 400, "ms": ms}
+
+
+def probe_sites(sites: list[dict], probe=probe_site) -> dict[str, dict]:
+    """Probe every configured site (in parallel, so the whole step stays within about one timeout). Never raises."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    unknown = {"ok": None, "ms": None}
+    if not sites:
+        return {}
+    try:
+        with ThreadPoolExecutor(max_workers=min(8, len(sites))) as pool:
+            results = list(pool.map(lambda s: probe(s["url"]), sites))
+    except Exception:
+        results = [unknown] * len(sites)
+    return {s["name"]: r for s, r in zip(sites, results)}
+
+
+def uptime_sample(probes: dict[str, dict]) -> dict[str, int]:
+    """What the history keeps per site: latency in ms when up, 0 when down; unknown sites are left out."""
+    return {name: (r["ms"] if r["ok"] else 0) for name, r in probes.items() if r.get("ok") is not None}
+
+
+def availability(history: list[dict], name: str, today: date, days: int = 30) -> int | None:
+    """Percent of the daily samples of the last `days` days in which the site was up; None without a single sample."""
+    cut = (today - timedelta(days=days)).isoformat()
+    samples = [e["uptime"][name] for e in history if e["date"] > cut and isinstance(e.get("uptime"), dict) and name in e["uptime"]]
+    return round(100 * sum(1 for v in samples if v) / len(samples)) if samples else None
+
+
+def latency_band(ms: int | None) -> str:
+    """Coarse response time, so the tile (and the generated commit) does not change on every jitter."""
+    if ms is None:
+        return "-"
+    return "<0.5 s" if ms < 500 else "<1 s" if ms < 1000 else "<3 s" if ms < 3000 else ">3 s"
+
+
+def uptime_tile(sites: list[dict], probes: dict[str, dict], history: list[dict], lab: dict, today: date) -> str:
+    import build_art
+
+    rows = []
+    for site in sites:
+        r = probes.get(site["name"]) or {"ok": None, "ms": None}
+        status, colour = (lab["up_up"], "#b8bb26") if r["ok"] else (lab["up_down"], "#fb4934") if r["ok"] is False else (lab["up_unknown"], "#a89984")
+        pct = availability(history, site["name"], today)
+        detail = " · ".join([status] + ([latency_band(r["ms"])] if r["ok"] else []) + ([f"{pct}% / {lab['up_avail']}"] if pct is not None else []))
+        rows.append((site["name"], colour, detail))
+    known = [f"{n} {'ok' if c == '#b8bb26' else 'no' if c == '#fb4934' else '?'}" for n, c, _ in rows]
+    return build_art.uptime_svg(lab["up_title"], f"{lab['up_desc']} {', '.join(known)}.", rows, lab["up_note"])
 
 
 # ── pure rendering (unit-tested) ────────────────────────────────────────────
@@ -746,7 +833,7 @@ def infra_spec(config: dict, lang: str) -> tuple | None:
     return (LABELS[lang]["infra"], pick_text(spec["pipeline_head"], "title", lang), pick(spec["pipeline"]), pick_text(spec["stack_head"], "title", lang), pick(spec["stack"]), spec.get("chips", []))
 
 
-def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, spot_thumb: tuple[str, str] | None = None, history: list[dict] | None = None) -> dict[str, str]:
+def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, spot_thumb: tuple[str, str] | None = None, history: list[dict] | None = None, probes: dict[str, dict] | None = None) -> dict[str, str]:
     """Every generated SVG, keyed by repo-relative path."""
     import build_art
 
@@ -783,6 +870,8 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
             files[out["security"]] = build_art.ci_health_svg(lab["sec_title"], tiles)
         if out.get("trend") and history is not None:
             files[out["trend"]] = trend_tile(history, lab)
+        if out.get("uptime") and config.get("uptime") and probes is not None:
+            files[out["uptime"]] = uptime_tile(config["uptime"]["sites"], probes, history or [], lab, today)
         if out.get("infra"):
             spec = infra_spec(config, lang)
             if spec:
@@ -827,7 +916,8 @@ def main() -> int:
         files[out["stats"]] = render_stats_svg(config, lang, data)
     history_path = root / HISTORY_FILE
     history = load_history(history_path)
-    entry = history_entry(today, data.security, data.repos, data.ci_runs, data.dependabot_open) if data.security else None
+    probes = probe_sites(config.get("uptime", {}).get("sites", []))
+    entry = history_entry(today, data.security, data.repos, data.ci_runs, data.dependabot_open, probes) if data.security else None
     first_real = next((e["date"] for e in history if not e.get("backfilled")), None)
     history_new = update_history(history, entry, backfill_ci(data.ci_runs, today, first_real))
     # a pull request only validates: history is committed by the scheduled run on main, never by a PR or --check
@@ -835,7 +925,7 @@ def main() -> int:
         history_path.parent.mkdir(parents=True, exist_ok=True)
         history_path.write_bytes(dump_history(history_new).encode("utf-8"))
         print(f"{HISTORY_FILE} updated")
-    files.update(art_files(config, data, root, thumbs, today, spot_thumb, history_new))
+    files.update(art_files(config, data, root, thumbs, today, spot_thumb, history_new, probes))
     for rel, content in files.items():
         target = root / rel
         if content == read_text(target):

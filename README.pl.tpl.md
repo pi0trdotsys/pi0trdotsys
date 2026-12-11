@@ -93,6 +93,8 @@ Co naprawdę buduję, uruchamiam i obserwuję:
   <img width="700" src="img/security-pl.svg" alt="Bezpieczeństwo łańcucha dostaw: repo z Dependabotem, CodeQL, akcjami przypiętymi do SHA i licencją" />
   <br />
   <img width="700" src="img/trend-pl.svg" alt="Trend w czasie: pokrycie łańcucha dostaw i zielone przebiegi CI na main" />
+  <br />
+  <img width="700" src="img/uptime-pl.svg" alt="Dostępność moich publicznych aplikacji: bieżący status, czas odpowiedzi i dostępność z 30 dni" />
 </div>
 
 ---

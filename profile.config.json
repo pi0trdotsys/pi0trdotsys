@@ -235,6 +235,16 @@
       "alt": "Homebrew-Weather: terminal-style weather"
     }
   ],
+  "uptime": {
+    "sites": [
+      {"name": "Piterfy", "url": "https://piterfy.prosinski.eu"},
+      {"name": "Bez Filtra", "url": "https://bezfiltra.beer"},
+      {"name": "Szpila", "url": "https://glow-habit-widget.lovable.app"},
+      {"name": "Phonk Drift Studio", "url": "https://pi0trdotsys.github.io/phonk-drift-studio/"},
+      {"name": "Clawd Claw Meter", "url": "https://pi0trdotsys.github.io/clawd-claw-meter/"},
+      {"name": "Apple Watch 3D prints", "url": "https://pi0trdotsys.github.io/apple-watch-3d-prints/"}
+    ]
+  },
   "outputs": [
     {
       "lang": "en",
@@ -246,7 +256,8 @@
       "infra": "img/infra.svg",
       "dora": "img/dora.svg",
       "security": "img/security.svg",
-      "trend": "img/trend.svg"
+      "trend": "img/trend.svg",
+      "uptime": "img/uptime.svg"
     },
     {
       "lang": "pl",
@@ -258,7 +269,8 @@
       "infra": "img/infra-pl.svg",
       "dora": "img/dora-pl.svg",
       "security": "img/security-pl.svg",
-      "trend": "img/trend-pl.svg"
+      "trend": "img/trend-pl.svg",
+      "uptime": "img/uptime-pl.svg"
     }
   ],
   "screenshot_width": 860,
