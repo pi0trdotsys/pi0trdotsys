@@ -50,8 +50,8 @@ LABELS = {
         "trend_title": "Trend over time", "trend_supply": "supply-chain coverage", "trend_ci": "green runs on main", "trend_empty": "Collecting data, check back in a few days.", "trend_note": "dashed = reconstructed from run history",
         "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
         "up_up": "up", "up_down": "down", "up_unknown": "no data", "up_avail": "{pct}% available over 30 days", "up_days": "{n} days of data collected", "up_day": "{n} day of data collected",
-        "up_under": "under {t}", "up_over": "over {t}", "hl_note": "Dot: green = up, red = down, grey = no data. The 30-day percentage appears after 7 days of data.", "hl_elsewhere": "Hosted elsewhere",
-        "hl_title": "Self-hosted at home", "hl_summary": "{n} services on one home server, {m} public through Cloudflare tunnels", "hl_public": "public", "hl_private": "Private, not exposed to the internet", "hl_links": "Docs and clients",
+        "up_under": "under {t}", "up_over": "over {t}", "hl_note": "Dot: green = up, red = down, grey = no data. The 30-day percentage appears after 7 days of data.",
+        "hl_title": "Self-hosted at home", "hl_summary": "{n} services on {where}, {m} public through Cloudflare tunnels", "hl_where_one": "one home server", "hl_where_host": "one {host} home server", "hl_where_many": "{k} machines", "hl_public": "public", "hl_private": "Private, not exposed to the internet", "hl_links": "Docs and clients",
         "hl_desc": "Services I run on my home server: public ones with a short description and live status, private ones by name only.",
     },
     "pl": {
@@ -64,8 +64,8 @@ LABELS = {
         "trend_title": "Trend w czasie", "trend_supply": "pokrycie łańcucha dostaw", "trend_ci": "zielone przebiegi na main", "trend_empty": "Zbieram dane, zajrzyj za kilka dni.", "trend_note": "linia przerywana = odtworzone z historii przebiegów",
         "trend_desc": "Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie.",
         "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "{pct}% dostępności przez 30 dni", "up_days": "{n} dni zbierania danych", "up_day": "{n} dzień zbierania danych",
-        "up_under": "poniżej {t}", "up_over": "ponad {t}", "hl_note": "Kropka: zielona = działa, czerwona = nie działa, szara = brak danych. Procent z 30 dni po 7 dniach danych.", "hl_elsewhere": "Hostowane gdzie indziej",
-        "hl_title": "Hostuję u siebie w domu", "hl_summary": "{n} usług na jednym serwerze domowym, {m} publicznych przez tunele Cloudflare", "hl_public": "publiczna", "hl_private": "Prywatne, niewystawione do internetu", "hl_links": "Dokumentacja i klienci",
+        "up_under": "poniżej {t}", "up_over": "ponad {t}", "hl_note": "Kropka: zielona = działa, czerwona = nie działa, szara = brak danych. Procent z 30 dni po 7 dniach danych.",
+        "hl_title": "Hostuję u siebie w domu", "hl_summary": "{n} usług na {where}, {m} publicznych przez tunele Cloudflare", "hl_where_one": "jednym serwerze domowym", "hl_where_host": "jednym serwerze domowym {host}", "hl_where_many": "{k} maszynach", "hl_public": "publiczna", "hl_private": "Prywatne, niewystawione do internetu", "hl_links": "Dokumentacja i klienci",
         "hl_desc": "Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem i bieżącym statusem, prywatne tylko z nazwy.",
     },
 }
@@ -566,14 +566,9 @@ def homelab_services(config: dict) -> list[dict]:
     return [s for s in (config.get("homelab") or {}).get("services", []) if s.get("name")]
 
 
-def homelab_elsewhere(config: dict) -> list[dict]:
-    """Public apps that are not on the home server (shown in their own group, not counted in the summary)."""
-    return [s for s in (config.get("homelab") or {}).get("elsewhere", []) if s.get("name")]
-
-
 def probe_targets(config: dict) -> list[dict]:
-    """Every service (home or elsewhere) that has a probe_url, as {"name", "url"}; the name is also the key in the history."""
-    return [{"name": s["name"], "url": s["probe_url"]} for s in homelab_services(config) + homelab_elsewhere(config) if s.get("probe_url")]
+    """Every service that has a probe_url, as {"name", "url"}; the name is also the key in the history."""
+    return [{"name": s["name"], "url": s["probe_url"]} for s in homelab_services(config) if s.get("probe_url")]
 
 
 def homelab_counts(config: dict) -> tuple[int, int]:
@@ -582,9 +577,18 @@ def homelab_counts(config: dict) -> tuple[int, int]:
     return len(services), sum(1 for s in services if s.get("kind") == "public")
 
 
+def homelab_host(config: dict, service: dict, lang: str) -> str:
+    """The machine a service runs on: its own `host` (e.g. a gaming PC) or the home server named in `homelab.host`."""
+    return pick_text(service, "host", lang) if service.get("host") else (config.get("homelab") or {}).get("host", "")
+
+
 def homelab_summary(config: dict, lang: str) -> str:
     n, m = homelab_counts(config)
-    return LABELS[lang]["hl_summary"].format(n=n, m=m)
+    lab = LABELS[lang]
+    machines = {homelab_host(config, s, "en") for s in homelab_services(config)}
+    where = (lab["hl_where_many"].format(k=len(machines)) if len(machines) > 1
+             else lab["hl_where_host"].format(host=next(iter(machines))) if machines and next(iter(machines)) else lab["hl_where_one"])
+    return lab["hl_summary"].format(n=n, m=m, where=where)
 
 
 def homelab_tile(config: dict, lang: str, probes: dict[str, dict] | None = None, history: list[dict] | None = None, today: date | None = None) -> str | None:
@@ -598,21 +602,17 @@ def homelab_tile(config: dict, lang: str, probes: dict[str, dict] | None = None,
     for s in services:
         if s.get("kind") != "public":
             continue
-        card = {"name": s["name"], "text": pick_text(s, "text", lang), "stack": s.get("stack", ""), "tag": lab["hl_public"], "colour": "#a89984"}  # grey until a probe says otherwise
+        card = {"name": s["name"], "text": pick_text(s, "text", lang), "stack": s.get("stack", ""), "tag": " · ".join(x for x in (homelab_host(config, s, lang), lab["hl_public"]) if x), "colour": "#a89984"}  # grey until a probe says otherwise
         if s.get("probe_url"):
             colour, status, coverage, state = probe_status(s["name"], probes, history, lab, today)
             card.update(colour=colour, status=status, coverage=coverage)
             known.append(f"{s['name']} {state}")
         cards.append(card)
-    elsewhere = []
-    for s in homelab_elsewhere(config):
-        colour, status, coverage, state = probe_status(s["name"], probes, history, lab, today) if s.get("probe_url") else ("#a89984", "", "", "?")
-        elsewhere.append((s["name"], colour, ", ".join(x for x in (status, coverage) if x)))
-        known.append(f"{s['name']} {state}")
-    private = [s["name"] for s in services if s.get("kind") != "public"]  # private services: the name only, never a description
+    # private services: the name only, never a description; one that runs on another machine than the home server says which
+    private = [s["name"] + (f" ({pick_text(s, 'host', lang)})" if s.get("host") else "") for s in services if s.get("kind") != "public"]
     summary = homelab_summary(config, lang)
     desc = f"{lab['hl_desc']} {summary}." + (f" {', '.join(known)}." if known else "")
-    return build_art.homelab_svg(lab["hl_title"], desc, summary, cards, lab["hl_elsewhere"], elsewhere, lab["hl_private"], private, lab["hl_note"])
+    return build_art.homelab_svg(lab["hl_title"], desc, summary, cards, lab["hl_private"], private, lab["hl_note"])
 
 
 def render_homelab(config: dict, lang: str, data: Data) -> str:

@@ -308,19 +308,19 @@
     }
   ],
   "homelab": {
+    "host": "ThinkCentre",
     "services": [
       {"name": "Piterfy", "kind": "public", "text": "Music streaming with an automatic DJ, importer, discovery and remote control.", "text_pl": "Streaming muzyki z automatycznym DJ-em, importerem, odkrywaniem i zdalnym sterowaniem.", "stack": "Navidrome, beets, Caddy", "repo": "Piterfy-Docs", "probe_url": "https://piterfy.prosinski.eu"},
+      {"name": "Bez Filtra", "kind": "public", "text": "Self-hosted chat interface for language models that run locally through Ollama.", "text_pl": "Własny interfejs czatu do modeli językowych uruchamianych lokalnie przez Ollamę.", "stack": "React, Node.js, Ollama", "probe_url": "https://bezfiltra.beer"},
       {"name": "Piterflix", "kind": "public", "text": "Movie and series server with its own Android client, a Findroid fork.", "text_pl": "Serwer filmów i seriali z własnym klientem na Androida, forkiem Findroid.", "stack": "Jellyfin", "repo": "piterflix-android"},
       {"name": "RetroCloud", "kind": "public", "text": "Self-hosted cloud storage and file sync.", "text_pl": "Własna chmura na pliki i synchronizację.", "stack": "Nextcloud, MariaDB, Redis"},
       {"name": "Szpila coach", "kind": "public", "text": "Small backend behind the Szpila app.", "text_pl": "Mały backend aplikacji Szpila.", "stack": "Python"},
       {"name": "YT viewer", "kind": "private", "stack": "app + worker"},
       {"name": "Calibre-Web-Automated", "kind": "private", "stack": "Calibre-Web-Automated"},
-      {"name": "AI chat", "kind": "private", "stack": "Ollama, Postgres"},
       {"name": "STL scanner", "kind": "private"},
-      {"name": "Observability", "kind": "private", "stack": "Prometheus, Grafana, cAdvisor, node-exporter"}
-    ],
-    "elsewhere": [
-      {"name": "Bez Filtra", "probe_url": "https://bezfiltra.beer"}
+      {"name": "Observability", "kind": "private", "stack": "Prometheus, Grafana, cAdvisor, node-exporter"},
+      {"name": "Sunshine", "kind": "private", "host": "gaming PC", "host_pl": "PC do gier"},
+      {"name": "OctoPrint", "kind": "private", "host": "OctoPi"}
     ]
   },
   "outputs": [
