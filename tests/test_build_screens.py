@@ -37,13 +37,21 @@ def test_strips_name_files_per_group_and_keep_the_first_strip_unchanged():
     assert len(s.strips({})) == 1  # no screenshots configured: one empty strip, nothing breaks
 
 
-def test_freshness_checks_every_strip(monkeypatch):
-    seen = []
+class FakeApi:
+    def __init__(self):
+        self.seen = []
 
-    def fake(path, token):
-        seen.append(path)
+    def get(self, path):
+        self.seen.append(path)
+        if path.startswith("/users/"):
+            return [{"name": "A", "pushed_at": "2026-12-01T00:00:00Z"}, {"name": "B", "pushed_at": "2026-12-02T00:00:00Z"}]
         raise IndexError
 
-    monkeypatch.setattr(s, "api_get", fake)
-    s.freshness({"owner": "me", "screenshots": [{"repo": "A", "path": "a"}], "screenshot_groups": [{"shots": [{"repo": "B", "path": "b"}]}]}, None)
-    assert [p.split("/")[3] for p in seen] == ["A", "B"]
+    def cached(self, cache, ns, key, stamp, fetch, default=None):
+        return fetch()
+
+
+def test_freshness_checks_every_strip():
+    api = FakeApi()
+    s.freshness({"owner": "me", "screenshots": [{"repo": "A", "path": "a"}], "screenshot_groups": [{"shots": [{"repo": "B", "path": "b"}]}]}, api)
+    assert [p.split("/")[3] for p in api.seen if p.startswith("/repos/")] == ["A", "B"]

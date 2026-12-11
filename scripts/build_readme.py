@@ -37,7 +37,8 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-API = "https://api.github.com"
+from ghapi import Api, KeyedCache, RateLimited, CACHE_FILE  # noqa: F401 - Api is re-exported for callers and tests
+
 
 LABELS = {
     "en": {
@@ -73,45 +74,6 @@ LANG_COLORS = ["#fabd2f", "#b8bb26", "#fe8019", "#83a598", "#d3869b", "#8ec07c",
 
 
 # ── GitHub API ──────────────────────────────────────────────────────────────
-class Api:
-    def __init__(self, token: str | None):
-        self.token = token
-        self.cache: dict[str, object] = {}
-
-    def get(self, path: str):
-        if path in self.cache:
-            return self.cache[path]
-        req = urllib.request.Request(API + path, headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme-builder"})
-        if self.token:
-            req.add_header("Authorization", f"Bearer {self.token}")
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            self.cache[path] = json.load(resp)
-        return self.cache[path]
-
-    def get_raw(self, path: str) -> str | None:
-        """File content via the contents API; None when the file does not exist (a normal answer here, so no warning)."""
-        req = urllib.request.Request(API + path, headers={"Accept": "application/vnd.github.raw", "User-Agent": "profile-readme-builder"})
-        if self.token:
-            req.add_header("Authorization", f"Bearer {self.token}")
-        try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                return resp.read().decode("utf-8", "replace")
-        except urllib.error.HTTPError as exc:
-            if exc.code != 404:
-                print(f"::warning::{path}: {exc}", file=sys.stderr)
-            return None
-        except (urllib.error.URLError, TimeoutError) as exc:
-            print(f"::warning::{path}: {exc}", file=sys.stderr)
-            return None
-
-    def try_get(self, path: str, default=None):
-        try:
-            return self.get(path)
-        except (urllib.error.URLError, TimeoutError, ValueError) as exc:  # one flaky call must not break the build
-            print(f"::warning::{path}: {exc}", file=sys.stderr)
-            return default
-
-
 def fetch_repos(owner: str, api: Api) -> list[dict]:
     repos, page = [], 1
     while True:
@@ -162,7 +124,8 @@ class Data:
     releases: dict[str, dict | None] = field(default_factory=dict)   # repo -> latest release summary
     languages: dict[str, dict[str, int]] = field(default_factory=dict)
     images: set[tuple[str, str]] = field(default_factory=set)        # (repo, path) that exist
-    commits: list[dict] = field(default_factory=list)                # my commits in the last year: date, repo, sha, msg
+    commits: list[dict] = field(default_factory=list)                # my newest commits per repo (last year): date, repo, sha, msg
+    commit_dates: list[str] | None = None                            # dates of all my commits in the last year (None: take them from commits)
     release_dates: list[str] = field(default_factory=list)           # publish dates of all releases in the last year
     prerelease_dates: list[str] = field(default_factory=list)        # the subset of release_dates that are pre-releases
     thumbs: dict[str, str] = field(default_factory=dict)             # repo -> fresh thumbnail path (config featured[].image)
@@ -278,7 +241,12 @@ def analyze_workflows(texts: list[str]) -> dict:
     return {"codeql": any("github/codeql-action" in x for x in texts), "uses": uses, "pinned": pinned}
 
 
-def scan_security(owner: str, repo: dict, api: Api) -> dict:
+def scan_security(owner: str, repo: dict, api: Api, cache: KeyedCache | None = None) -> dict:
+    """Dependabot/CodeQL/pinning facts of one repo. They only change with a push, so the answer is cached by pushed_at."""
+    return api.cached(cache, "security", repo["name"], repo.get("pushed_at"), lambda: _scan_security(owner, repo, api), {"dependabot": False, "workflows": 0, "codeql": False, "uses": 0, "pinned": 0})
+
+
+def _scan_security(owner: str, repo: dict, api: Api) -> dict:
     name = repo["name"]
     tree = api.try_get(f"/repos/{owner}/{name}/git/trees/{repo.get('default_branch', 'main')}?recursive=1", {"tree": []})
     paths = [x["path"] for x in tree.get("tree", []) if x.get("type") == "blob"]
@@ -322,40 +290,69 @@ def format_hours(hours: float | None) -> str:
     return f"{hours:.1f}h" if hours < 48 else f"{hours / 24:.1f}d"
 
 
-def collect(config: dict, api: Api, today: date | None = None) -> Data:
+RECENT_COMMITS = 10  # full records kept per repo: enough to skip merge commits when picking the newest one
+
+
+def my_commits(owner: str, name: str, since: str, api: Api) -> dict:
+    """My commits in one repo since `since` (up to 300), in the compact form that is cached: commits per day
+    (the activity chart only counts days) plus the newest few in full (the "now" list)."""
+    out: list[dict] = []
+    for page in (1, 2, 3):
+        batch = api.try_get(f"/repos/{owner}/{name}/commits?author={owner}&since={since}&per_page=100&page={page}", [])
+        out += [{"date": c["commit"]["author"]["date"], "repo": name, "sha": c["sha"], "msg": c["commit"]["message"].split("\n")[0]} for c in batch]
+        if len(batch) < 100:
+            break
+    out.sort(key=lambda c: c["date"], reverse=True)
+    days: dict[str, int] = {}
+    for c in out:
+        days[c["date"][:10]] = days.get(c["date"][:10], 0) + 1
+    return {"recent": out[:RECENT_COMMITS], "days": days}
+
+
+def image_commit_date(owner: str, item: dict, api: Api) -> str:
+    """Committer date of the newest commit that touched a card thumbnail; "" when the file has no history."""
+    hist = api.try_get(f"/repos/{owner}/{item['repo']}/commits?path={item['image']}&per_page=1", [])
+    return hist[0]["commit"]["committer"]["date"] if hist else ""
+
+
+def collect(config: dict, api: Api, today: date | None = None, cache: KeyedCache | None = None) -> Data:
+    """Everything the README needs from the API. Raises RateLimited when the API stops answering (the caller keeps the old README).
+
+    api.lite (pull request validation): slow data comes from the cache only, and releases/CI runs/searches are fetched
+    for the featured repos only, so a burst of PRs cannot eat the budget of the scheduled run."""
     owner = config["owner"]
     today = today or datetime.now(timezone.utc).date()
     since = (today - timedelta(days=365)).isoformat() + "T00:00:00Z"
     repos = fetch_repos(owner, api)
+    pushed = {r["name"]: r.get("pushed_at") for r in repos}
     exclude = excluded(config)
     data = Data(repos=repos)
+    featured = {i["repo"] for i in config["featured"]}
+    live = lambda name: not api.lite or name in featured  # noqa: E731 - volatile endpoints in a lite run
     for r in repos:
         if not is_listed(r, exclude):
             continue
-        name = r["name"]
-        wf = api.try_get(f"/repos/{owner}/{name}/actions/workflows", {"workflows": []})
-        data.workflows[name] = pick_ci_workflow(wf.get("workflows", []))
-        rels = api.try_get(f"/repos/{owner}/{name}/releases?per_page=100", [])
+        name, stamp = r["name"], r.get("pushed_at")
+        data.workflows[name] = api.cached(cache, "ci_workflow", name, stamp, lambda: pick_ci_workflow(api.try_get(f"/repos/{owner}/{name}/actions/workflows", {"workflows": []}).get("workflows", [])))
+        rels = api.try_get(f"/repos/{owner}/{name}/releases?per_page=100", []) if live(name) else []
         data.releases[name] = summarize_release(rels)
         year = [x for x in rels if not x.get("draft") and (x.get("published_at") or "") >= since]
         data.release_dates += [(x.get("published_at") or "")[:10] for x in year]
         data.prerelease_dates += [(x.get("published_at") or "")[:10] for x in year if x.get("prerelease")]
-        data.languages[name] = api.try_get(f"/repos/{owner}/{name}/languages", {})
-        for page in (1, 2, 3):  # my commits in the last year: feeds the activity chart and the "now" list
-            batch = api.try_get(f"/repos/{owner}/{name}/commits?author={owner}&since={since}&per_page=100&page={page}", [])
-            data.commits += [{"date": c["commit"]["author"]["date"], "repo": name, "sha": c["sha"], "msg": c["commit"]["message"].split("\n")[0]} for c in batch]
-            if len(batch) < 100:
-                break
+        data.languages[name] = api.cached(cache, "languages", name, stamp, lambda: api.try_get(f"/repos/{owner}/{name}/languages", {}), {})
+        mine = api.cached(cache, "commits", name, stamp, lambda: my_commits(owner, name, since, api), {"recent": [], "days": {}})
+        data.commits += [c for c in mine["recent"] if c["date"][:10] >= since[:10]]  # the cached answer may be older than the window
+        data.commit_dates = (data.commit_dates or []) + [f"{day}T00:00:00Z" for day, n in sorted(mine["days"].items()) if day >= since[:10] for _ in range(n)]
     since30 = urllib.parse.quote((today - timedelta(days=30)).isoformat(), safe="")
     for r in repos:
         wf = data.workflows.get(r["name"])
-        if wf:  # finished runs of the CI workflow on the default branch: health numbers must not depend on PR noise
+        if wf and live(r["name"]):  # finished runs of the CI workflow on the default branch: health numbers must not depend on PR noise
             runs = api.try_get(f"/repos/{owner}/{r['name']}/actions/workflows/{wf}/runs?branch={r.get('default_branch', 'main')}&status=completed&created=%3E%3D{since30}&per_page=50", {}).get("workflow_runs", [])
             data.ci_runs[r["name"]] = parse_runs(runs)
-    found_dep = api.try_get(f"/search/issues?q=is:pr+is:open+author:app/dependabot+user:{owner}&per_page=1", {})
+    found_dep = {} if api.lite else api.try_get(f"/search/issues?q=is:pr+is:open+author:app/dependabot+user:{owner}&per_page=1", {})
     data.dependabot_open = int(found_dep.get("total_count", 0) or 0)
     since90 = urllib.parse.quote((today - timedelta(days=90)).isoformat(), safe="")
-    for page in (1, 2, 3):  # my merged PRs of the last 90 days: closed_at is the merge time for a merged PR
+    for page in (1, 2, 3) if not api.lite else ():  # my merged PRs of the last 90 days: closed_at is the merge time for a merged PR
         found = api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+user:{owner}+merged:%3E%3D{since90}&per_page=100&page={page}", {"items": []})
         for i in found.get("items", []):
             try:
@@ -367,22 +364,23 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
         if len(found.get("items", [])) < 100:
             break
     listed = [r for r in repos if is_listed(r, exclude)]
-    with ThreadPoolExecutor(max_workers=8) as pool:  # about 150 small requests: parallel, or the 3-hourly run gets noticeably slower
-        for r, result in zip(listed, pool.map(lambda r: scan_security(owner, r, api), listed)):
+    with ThreadPoolExecutor(max_workers=8) as pool:  # cold cache: about 350 small requests, parallel; with a warm cache none
+        for r, result in zip(listed, pool.map(lambda r: scan_security(owner, r, api, cache), listed)):
             data.security[r["name"]] = result
     for shot in [s for _, shots in screenshot_strips(config) for s in shots]:
-        if api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None:
+        exists = api.cached(cache, "image_exists", f"{shot['repo']}/{shot['path']}", pushed.get(shot["repo"]), lambda: api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None, True)
+        if exists:
             data.images.add((shot["repo"], shot["path"]))
     for item in config["featured"]:  # card thumbnails: only images that are not far older than the app
         if not item.get("image"):
             continue
-        hist = api.try_get(f"/repos/{owner}/{item['repo']}/commits?path={item['image']}&per_page=1", [])
-        if not hist:
+        hist_date = api.cached(cache, "image_commit", f"{item['repo']}/{item['image']}", pushed.get(item["repo"]), lambda: image_commit_date(owner, item, api), "")
+        if not hist_date:
             print(f"::warning::thumbnail {item['repo']}/{item['image']} not found; card gets a placeholder", file=sys.stderr)
             continue
         rel = data.releases.get(item["repo"])
         app = rel["published"] if rel else next((r.get("pushed_at") for r in repos if r["name"] == item["repo"]), None)
-        if app and is_stale_image(hist[0]["commit"]["committer"]["date"], app):
+        if app and is_stale_image(hist_date, app):
             print(f"::warning::thumbnail {item['repo']}/{item['image']} is older than the app; card gets a placeholder", file=sys.stderr)
             continue
         data.thumbs[item["repo"]] = item["image"]
@@ -390,7 +388,7 @@ def collect(config: dict, api: Api, today: date | None = None) -> Data:
         names = [i["repo"] for i in config["featured"]]
         with ThreadPoolExecutor(max_workers=4) as pool:
             data.scorecards = dict(zip(names, pool.map(lambda n: fetch_scorecard(owner, n), names)))
-    found = api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
+    found = {"items": []} if api.lite else api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
     data.contribs = [{"repo": i["repository_url"].rsplit("/repos/", 1)[-1], "title": i["title"], "url": i["html_url"], "date": (i.get("closed_at") or "")[:10]} for i in found.get("items", [])]
     return data
 
@@ -977,7 +975,7 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
             if spec:
                 files[out["infra"]] = build_art.infra_svg(*spec)
         if out.get("activity"):
-            files[out["activity"]] = build_art.activity_svg([c["date"] for c in data.commits], data.release_dates, today, lab["activity"], lab["commits"], lab["releases"])
+            files[out["activity"]] = build_art.activity_svg(data.commit_dates if data.commit_dates is not None else [c["date"] for c in data.commits], data.release_dates, today, lab["activity"], lab["commits"], lab["releases"])
     roles = config.get("roles") or ["Kotlin dev", "Linux tinkerer", "Claude pair-programmer"]
     files["img/tagline.svg"] = build_art.tagline_svg(roles)
     released = sorted(((rel["published"], name, rel["tag"]) for name, rel in data.releases.items() if rel), reverse=True)
@@ -995,6 +993,49 @@ def read_text(path: Path) -> str:
     return path.read_bytes().decode("utf-8") if path.exists() else ""
 
 
+START_MIN, START_MIN_LITE = 250, 120  # fewer API calls left than this: do not even start (a warm full run needs ~120, a lite one ~30)
+STALE_DAYS_FAIL = 2  # a degraded run turns into a failure (so the watchdog alerts) once the last good refresh is this old
+
+
+def keep_generated_sections(template: str, existing: str) -> str:
+    """The template with every generated block taken over unchanged from the existing README (hand-written text still follows the template)."""
+    out = template
+    for name in re.findall(r"<!-- ([A-Z_]+):START -->", template):
+        pattern = re.compile(rf"<!-- {name}:START -->\n.*?<!-- {name}:END -->", re.S)
+        old = pattern.search(existing)
+        if old:
+            out = pattern.sub(lambda m: old.group(0), out, count=1)
+    return out
+
+
+def keep_previous(root: Path, config: dict, reason: str, today: date, check: bool) -> int:
+    """The API is unusable (rate limit, mostly failing): leave all generated data as it is instead of committing a degraded README.
+
+    Only the hand-written text of the templates is applied. Exit 0, so one starved run is not a failure; but when the last
+    good refresh (history.json) is STALE_DAYS old the run fails, which lets readme-watchdog.yml open its issue."""
+    print(f"::warning::README refresh skipped, generated sections kept as they are: {reason}")
+    stale = False
+    for out in config["outputs"]:
+        template = read_text(root / out["template"])
+        newline = "\r\n" if "\r\n" in template else "\n"
+        target = root / out["target"]
+        existing = read_text(target).replace("\r\n", "\n")
+        if not existing:
+            continue
+        text = keep_generated_sections(template.replace("\r\n", "\n"), existing).replace("\n", newline)
+        if text != read_text(target):
+            stale = True
+            if not check:
+                target.write_bytes(text.encode("utf-8"))
+            print(f"{out['target']} {'is out of date' if check else 'updated'} (template text only)")
+    real = [e["date"] for e in load_history(root / HISTORY_FILE) if not e.get("backfilled")]
+    age = (today - date.fromisoformat(max(real))).days if real else 0
+    if age >= STALE_DAYS_FAIL:
+        print(f"::error::the last good refresh is {age} days old and the API is still unusable: {reason}")
+        return 1
+    return 1 if (stale and check) else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
@@ -1002,8 +1043,20 @@ def main() -> int:
     args = parser.parse_args()
     root = Path(args.root)
     config = json.loads((root / "profile.config.json").read_text(encoding="utf-8"))
-    data = collect(config, Api(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")))
     today = datetime.now(timezone.utc).date()
+    lite = os.environ.get("GITHUB_EVENT_NAME") == "pull_request"  # a pull request only validates: it must stay cheap
+    api = Api(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"), lite=lite)
+    cache = KeyedCache(root / CACHE_FILE)
+    left = api.rate_limit_remaining()
+    try:
+        if left is not None and left < (START_MIN_LITE if lite else START_MIN):
+            raise RateLimited(f"only {left} API requests left in this window (the budget is shared by every run of the repo)")
+        data = collect(config, api, today, cache)
+        if api.too_many_failures():
+            raise RateLimited(f"{api.failures} of {api.requests} API requests failed")
+    except (RateLimited, urllib.error.URLError, TimeoutError) as exc:
+        print(api.summary())
+        return keep_previous(root, config, str(exc), today, args.check)
     thumbs, spot_thumb = load_thumbs(config, data, today)
 
     stale = False
@@ -1026,6 +1079,8 @@ def main() -> int:
         history_path.write_bytes(dump_history(history_new).encode("utf-8"))
         print(f"{HISTORY_FILE} updated")
     files.update(art_files(config, data, root, thumbs, today, spot_thumb, history_new, probes))
+    if not lite and not args.check and cache.save():
+        print(f"{CACHE_FILE} updated")
     for rel, content in files.items():
         target = root / rel
         if content == read_text(target):
@@ -1037,6 +1092,7 @@ def main() -> int:
         print(f"{rel} {'is out of date' if args.check else 'updated'}")
     if not stale:
         print("everything is up to date")
+    print(api.summary())
     return 1 if (stale and args.check) else 0
 
 

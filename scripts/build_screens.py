@@ -22,6 +22,8 @@ from datetime import datetime
 
 from PIL import Image, ImageDraw
 
+from ghapi import Api, KeyedCache, RateLimited, CACHE_FILE
+
 HEIGHT = 600      # every screenshot is scaled to this height
 RADIUS = 38       # corner radius in output pixels
 BORDER = 3        # frame width
@@ -81,14 +83,6 @@ def compose(shots: list[Image.Image], frame: tuple[int, int, int, int]) -> Image
     return canvas
 
 
-def api_get(path: str, token: str | None):
-    req = urllib.request.Request("https://api.github.com" + path, headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme-builder"})
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
-
-
 def days_between(older: str, newer: str) -> int:
     parse = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00"))  # noqa: E731
     return (parse(newer) - parse(older)).days
@@ -99,18 +93,35 @@ def is_stale(image_date: str, app_date: str, limit: int = STALE_DAYS) -> bool:
     return days_between(image_date, app_date) > limit
 
 
-def freshness(config: dict, token: str | None) -> list[str]:
-    """One line per screenshot that lags more than STALE_DAYS behind the app's latest release (or last push)."""
+def freshness(config: dict, api: Api, cache: KeyedCache | None = None) -> list[str]:
+    """One line per screenshot that lags more than STALE_DAYS behind the app's latest release (or last push).
+
+    The dates only change when the repo is pushed to, so they are cached by pushed_at (shared with build_readme.py);
+    a warm cache makes this check cost the one repo-list request."""
     owner, problems = config["owner"], []
+    try:
+        repos = api.get(f"/users/{owner}/repos?per_page=100&type=owner")
+    except RateLimited:
+        raise
+    except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+        print(f"::warning::freshness check skipped: {exc}", file=sys.stderr)
+        return problems
+    pushed = {r["name"]: r.get("pushed_at") for r in repos}
+
+    def dates(s: dict):
+        image = api.get(f"/repos/{owner}/{s['repo']}/commits?path={s['path']}&per_page=1")[0]["commit"]["committer"]["date"]
+        releases = [r for r in api.get(f"/repos/{owner}/{s['repo']}/releases?per_page=5") if not r.get("draft")]
+        return [image, releases[0]["published_at"] if releases else pushed[s["repo"]]]
+
     for s in [s for _, shots in strips(config) for s in shots]:
         try:
-            image = api_get(f"/repos/{owner}/{s['repo']}/commits?path={s['path']}&per_page=1", token)[0]["commit"]["committer"]["date"]
-            releases = [r for r in api_get(f"/repos/{owner}/{s['repo']}/releases?per_page=5", token) if not r.get("draft")]
-            app = releases[0]["published_at"] if releases else api_get(f"/repos/{owner}/{s['repo']}", token)["pushed_at"]
-        except (urllib.error.URLError, TimeoutError, IndexError, KeyError, ValueError) as exc:
+            image, app = api.cached(cache, "screen_dates", f"{s['repo']}/{s['path']}", pushed.get(s["repo"]), lambda: dates(s), None) or (None, None)
+        except RateLimited:
+            raise
+        except (urllib.error.URLError, TimeoutError, IndexError, KeyError, ValueError, TypeError) as exc:
             print(f"::warning::freshness check for {s['repo']} skipped: {exc}", file=sys.stderr)
             continue
-        if is_stale(image, app):
+        if image and app and is_stale(image, app):
             problems.append(f"{s['repo']}/{s['path']}: screenshot from {image[:10]}, app updated {app[:10]} ({days_between(image, app)} days later)")
     return problems
 
@@ -135,7 +146,21 @@ def main() -> int:
             else:
                 target.write_bytes(new.getvalue())
                 print(f"img/{name} updated ({len(new.getvalue()) // 1024} KiB, {len(shots)} screenshots)")
-    stale = freshness(config, os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"))
+    lite = os.environ.get("GITHUB_EVENT_NAME") == "pull_request"  # a pull request only validates: cached answers only
+    api = Api(os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN"), lite=lite)
+    cache = KeyedCache(root / CACHE_FILE)
+    left = api.rate_limit_remaining()
+    stale: list[str] = []
+    if left is not None and left < 250:
+        print(f"::warning::freshness check skipped: only {left} API requests left in this window")
+    else:
+        try:
+            stale = freshness(config, api, cache)
+        except RateLimited as exc:
+            print(f"::warning::freshness check stopped: {exc}")
+    if not lite and cache.save():
+        print(f"{CACHE_FILE} updated")
+    print(api.summary())
     for line in stale:
         print(f"::warning::stale screenshot - {line}")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

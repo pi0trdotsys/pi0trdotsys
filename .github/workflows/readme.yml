@@ -5,10 +5,17 @@ name: Build README
 # shows up without a manual edit. Edit the templates or profile.config.json, never the generated files.
 # If this build fails twice in a row on main, readme-watchdog.yml opens a "Build README failing" issue
 # (closed again on the next success), so a stuck refresh does not go unnoticed.
+#
+# API budget: the GITHUB_TOKEN allows about 1000 REST requests per hour for the whole repository, shared by every
+# run. A refresh with a warm data/api-cache.json costs about 120 requests (cold: about 680), a pull request run about
+# 30 (it only validates: slow data comes from the cache, volatile data for the featured repos only). The builders
+# check GET /rate_limit first, stop at the first rate-limit answer or when fewer than 100 calls are left, and then keep
+# the generated README sections as they are instead of committing a degraded page. That is why the schedule is every
+# two hours: the data changes slowly, and the budget stays free for bursts of merges.
 
 on:
   schedule:
-    - cron: '37 * * * *'
+    - cron: '37 */2 * * *'
   workflow_dispatch:
   push:
     branches: [main]
