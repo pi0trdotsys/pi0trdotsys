@@ -3,6 +3,8 @@ name: Build README
 # README.md and README.pl.md are generated from README.tpl.md / README.pl.tpl.md and profile.config.json by scripts/build_readme.py.
 # The featured table (with CI badges) and the "More" list follow the account, so a new repo
 # shows up without a manual edit. Edit the templates or profile.config.json, never the generated files.
+# If this build fails twice in a row on main, readme-watchdog.yml opens a "Build README failing" issue
+# (closed again on the next success), so a stuck refresh does not go unnoticed.
 
 on:
   schedule:
