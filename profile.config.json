@@ -240,6 +240,21 @@
       "name": "Android apps",
       "shots": [
         {
+          "repo": "Piterfy-Android",
+          "path": "docs/screenshots/android-home.png",
+          "alt": "Piterfy: home"
+        },
+        {
+          "repo": "Piterfy-Android",
+          "path": "docs/screenshots/android-odtwarzacz.png",
+          "alt": "Piterfy: player"
+        },
+        {
+          "repo": "Glow-Habit-Widget",
+          "path": "docs/screenshots/en/today.png",
+          "alt": "Szpila: today's habits"
+        },
+        {
           "repo": "Power-Nap-Studio",
           "path": "docs/screenshots/en/home.png",
           "alt": "Power-Nap-Studio: nap timer"
@@ -248,6 +263,16 @@
           "repo": "Push-Pal",
           "path": "docs/screenshots/dzis-v2.jpg",
           "alt": "Push-Pal: today's push-ups"
+        }
+      ]
+    },
+    {
+      "name": "More Android apps",
+      "shots": [
+        {
+          "repo": "Retro-Stamp-Studio",
+          "path": "docs/screenshots/interface.png",
+          "alt": "Retro-Stamp-Studio: stamp editor"
         },
         {
           "repo": "piterflix-android",
