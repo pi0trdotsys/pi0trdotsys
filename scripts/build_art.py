@@ -334,24 +334,17 @@ def trend_svg(title: str, desc: str, series: list[dict], empty: str, note: str) 
     return "\n".join(out) + "\n"
 
 
-def homelab_svg(title: str, desc: str, summary: str, cards: list[dict], elsewhere_label: str, elsewhere: list[tuple[str, str, str]],
-                private_label: str, private: list[str], note: str) -> str:
-    """One tile for everything I host. cards: public services in two columns, each {name, text, stack, tag, colour, status, coverage}
-    (status and coverage are optional: a service without a probe shows a grey dot and no status line).
-    elsewhere: (name, dot colour, detail) one compact line each. private: names only, as chips below."""
+def homelab_svg(title: str, desc: str, summary: str, cards: list[dict], private_label: str, private: list[str], note: str) -> str:
+    """One tile for everything I host. cards: public services in two columns (an odd last card spans the full width), each
+    {name, text, stack, tag, colour, status, coverage}; status and coverage are optional: a service without a probe shows a grey dot
+    and no status line. private: names only, as chips below."""
     w, cw, ch, gap = 700, 326, 106, 12
     top = 66
     rows = (len(cards) + 1) // 2
-    y = top + rows * (ch + gap) if cards else top
+    compact_last = len(cards) % 2 == 1 and not cards[-1].get("status")  # a lone full-width card with no status line needs less height
+    last_h = 64 + 15 * len(wrap(cards[-1]["text"], 104, 2)) if compact_last else ch
+    y = top + (rows - 1) * (ch + gap) + last_h + gap if cards else top
     out = []
-    if elsewhere:
-        out.append(f'<text x="24" y="{y + 18}" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="1.5">{q(elsewhere_label.upper())}</text>')
-        for name, colour, detail in elsewhere:
-            out.append(f'<circle cx="31" cy="{y + 39}" r="5" fill="{colour}"/>')
-            out.append(f'<text x="46" y="{y + 44}" font-size="14" font-weight="600" fill="{TEXT}">{q(name)}</text>')
-            out.append(f'<text x="{w - 24}" y="{y + 44}" text-anchor="end" font-size="12" fill="{DIM}">{q(detail)}</text>')
-            y += 26
-        y += 40
     chips, cx, cy = [], 24, y + 30
     for name in private:
         pw = round(7.0 * len(name) + 24)
@@ -363,8 +356,7 @@ def homelab_svg(title: str, desc: str, summary: str, cards: list[dict], elsewher
     if private:
         out.append(f'<text x="24" y="{y + 18}" font-size="12" font-weight="700" fill="{DIM}" letter-spacing="1.5">{q(private_label.upper())}</text>')
         out += chips
-    end = (cy + 22) if private else (y - 40 if elsewhere else y)
-    h = end + 34
+    h = ((cy + 22) if private else y) + 34
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">',
             f'<title id="t">{q(title)}</title>', f'<desc id="d">{q(desc)}</desc>', f'<style>text{{font-family:{FONT}}}text.m{{font-family:{MONO}}}</style>',
             f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
@@ -372,20 +364,23 @@ def homelab_svg(title: str, desc: str, summary: str, cards: list[dict], elsewher
             f'<text x="24" y="50" font-size="13" fill="{DIM}">{q(summary)}</text>']
     body = []
     for i, c in enumerate(cards):
-        x = 24 + (i % 2) * (cw + 2)
+        wide = i == len(cards) - 1 and len(cards) % 2 == 1  # the last card of an odd count fills the row
+        x = 24 + (0 if wide else (i % 2) * (cw + 2))
+        width = 2 * cw + 2 if wide else cw
         by = top + (i // 2) * (ch + gap)
+        hh = last_h if wide else ch
         colour = c["colour"]
-        body.append(f'<rect x="{x}" y="{by}" width="{cw}" height="{ch}" rx="10" fill="{EDGE}" stroke="{colour}" stroke-width="1.2"/>')
+        body.append(f'<rect x="{x}" y="{by}" width="{width}" height="{hh}" rx="10" fill="{EDGE}" stroke="{colour}" stroke-width="1.2"/>')
         body.append(f'<circle cx="{x + 16}" cy="{by + 21}" r="5" fill="{colour}"/>')
         body.append(f'<text x="{x + 30}" y="{by + 26}" font-size="15" font-weight="700" fill="{TEXT}">{q(c["name"])}</text>')
-        body.append(f'<text x="{x + cw - 14}" y="{by + 26}" text-anchor="end" font-size="11" fill="{DIM}">{q(c["tag"])}</text>')
-        for j, line in enumerate(wrap(c["text"], 50, 2)):
+        body.append(f'<text x="{x + width - 14}" y="{by + 26}" text-anchor="end" font-size="11" fill="{DIM}">{q(c["tag"])}</text>')
+        for j, line in enumerate(wrap(c["text"], 104 if wide else 50, 2)):
             body.append(f'<text x="{x + 14}" y="{by + 46 + j * 15}" font-size="12" fill="{TEXT}">{q(line)}</text>')
         if c.get("status"):
             body.append(f'<text x="{x + 14}" y="{by + 80}" font-size="11" font-weight="600" fill="{colour}">{q(c["status"])}</text>')
             if c.get("coverage"):
-                body.append(f'<text x="{x + cw - 14}" y="{by + 80}" text-anchor="end" font-size="11" fill="{DIM}">{q(c["coverage"])}</text>')
-        body.append(f'<text x="{x + 14}" y="{by + 97}" font-size="11" fill="{DIM}" class="m">{q(wrap(c["stack"], 52, 1)[0] if c.get("stack") else "")}</text>')
+                body.append(f'<text x="{x + width - 14}" y="{by + 80}" text-anchor="end" font-size="11" fill="{DIM}">{q(c["coverage"])}</text>')
+        body.append(f'<text x="{x + 14}" y="{by + (hh - 9)}" font-size="11" fill="{DIM}" class="m">{q(wrap(c["stack"], 104 if wide else 52, 1)[0] if c.get("stack") else "")}</text>')
     foot = [f'<text x="{w - 24}" y="{h - 12}" text-anchor="end" font-size="11" fill="{DIM}">{q(note)}</text>', "</svg>"]
     return "\n".join(head + body + out + foot) + "\n"
 

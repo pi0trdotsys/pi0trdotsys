@@ -680,18 +680,19 @@ def test_latency_band_is_coarse():
 # ── homelab section ─────────────────────────────────────────────────────────
 HOMELAB = {"homelab": {"services": [
     {"name": "Alpha", "kind": "public", "text": "Music server", "text_pl": "Serwer muzyki", "stack": "Navidrome", "repo": "Alpha-Docs", "probe_url": "https://a.example"},
-    {"name": "Beta & Co", "kind": "public", "text": "Media server", "stack": "Jellyfin"},
+    {"name": "Beta & Co", "kind": "public", "text": "Media server", "stack": "Jellyfin", "probe_url": "https://b.example"},
+    {"name": "Zeta", "kind": "public", "text": "Odd one out"},
     {"name": "Gamma", "kind": "private", "text": "SECRET DETAIL", "stack": "SECRET STACK"},
     {"name": "Delta", "kind": "private"},
-], "elsewhere": [{"name": "Eps", "probe_url": "https://e.example"}, {"name": "Zeta"}]}}
-PROBES = {"Alpha": {"ok": True, "ms": 120}, "Eps": {"ok": False, "ms": 40}}
-UP_HIST = [{"date": "2026-12-10", "uptime": {"Alpha": 120, "Eps": 0}}]
+]}}
+PROBES = {"Alpha": {"ok": True, "ms": 120}, "Beta & Co": {"ok": False, "ms": 40}}
+UP_HIST = [{"date": "2026-12-10", "uptime": {"Alpha": 120, "Beta & Co": 0}}]
 
 
 def test_homelab_counts_and_summary_come_from_the_config():
-    assert b.homelab_counts(HOMELAB) == (4, 2)
-    assert b.homelab_summary(HOMELAB, "en") == "4 services on one home server, 2 public through Cloudflare tunnels"
-    assert b.homelab_summary(HOMELAB, "pl") == "4 usług na jednym serwerze domowym, 2 publicznych przez tunele Cloudflare"
+    assert b.homelab_counts(HOMELAB) == (5, 3)
+    assert b.homelab_summary(HOMELAB, "en") == "5 services on one home server, 3 public through Cloudflare tunnels"
+    assert b.homelab_summary(HOMELAB, "pl") == "5 usług na jednym serwerze domowym, 3 publicznych przez tunele Cloudflare"
     assert b.homelab_counts({}) == (0, 0) and b.homelab_counts({"homelab": {"services": [{"kind": "public"}]}}) == (0, 0)  # nameless entries are ignored
 
 
@@ -699,8 +700,8 @@ def test_homelab_tile_describes_public_services_and_shows_private_ones_by_name_o
     en = b.homelab_tile(HOMELAB, "en")
     assert "Music server" in en and "Navidrome" in en and "Beta &amp; Co" in en and "Gamma" in en and "Delta" in en
     assert "SECRET" not in en and "SECRET" not in b.homelab_tile(HOMELAB, "pl")  # a private service never leaks text or stack
-    assert "4 services on one home server" in en and "—" not in en and en.startswith("<svg")
-    assert en.count("4 services on one home server") == 2  # subtitle and the accessible description, once each
+    assert "5 services on one home server" in en and "—" not in en and en.startswith("<svg")
+    assert en.count("5 services on one home server") == 2  # subtitle and the accessible description, once each
     pl = b.homelab_tile(HOMELAB, "pl")
     assert "Serwer muzyki" in pl and "Media server" in pl and "publiczna" in pl  # falls back to the English text
     assert b.homelab_tile(HOMELAB, "en") == en and b.homelab_tile({}, "en") is None
@@ -710,13 +711,14 @@ def test_probed_service_shows_live_status_on_its_card_and_the_rest_stays_grey():
     en = b.homelab_tile(HOMELAB, "en", PROBES, UP_HIST, TODAY)
     assert "up, under 0.5 s" in en and "1 day of data collected" in en and "#b8bb26" in en
     assert en.count("#b8bb26") >= 3 and "100% available" not in en  # one sample is not 30-day availability
-    assert "Hosted elsewhere".upper() in en.upper() and "Eps" in en and "down, 1 day of data collected" in en and "#fb4934" in en
+    assert ">down<" in en and en.count("1 day of data collected") == 2 and "#fb4934" in en and "elsewhere" not in en.lower()
     assert "Zeta" in en and "not monitored" not in en  # no probe: grey dot, no status text, never a fake green
+    assert 'width="654"' in en and en.count('width="326"') == 2  # two cards share a row, the odd third one spans it
 
     plain = b.homelab_tile(HOMELAB, "en", {}, [], TODAY)  # probes failed or missing: unknown, never a failed build
     assert "#b8bb26" not in plain and "no data" in plain and "up, under" not in plain
     pl = b.homelab_tile(HOMELAB, "pl", PROBES, UP_HIST, TODAY)
-    assert "działa, poniżej 0.5 s" in pl and "1 dzień zbierania danych" in pl and "Hostowane gdzie indziej".upper() in pl.upper() and "Kropka: zielona" in pl
+    assert "działa, poniżej 0.5 s" in pl and "1 dzień zbierania danych" in pl  and "Kropka: zielona" in pl
     assert "green = up, red = down, grey = no data" in en and "after 7 days" in en
 
 
@@ -730,8 +732,8 @@ def test_probe_status_shows_availability_from_seven_samples_only():
 
 
 def test_probe_targets_come_from_the_service_entries():
-    assert b.probe_targets(HOMELAB) == [{"name": "Alpha", "url": "https://a.example"}, {"name": "Eps", "url": "https://e.example"}]
-    assert b.probe_targets({}) == [] and b.homelab_counts(HOMELAB) == (4, 2)  # elsewhere apps are not counted as home services
+    assert b.probe_targets(HOMELAB) == [{"name": "Alpha", "url": "https://a.example"}, {"name": "Beta & Co", "url": "https://b.example"}]
+    assert b.probe_targets({}) == [] and b.homelab_counts(HOMELAB) == (5, 3)
 
 
 def test_homelab_tile_has_no_private_section_when_everything_is_public():
@@ -765,6 +767,6 @@ def test_homelab_config_in_the_repo_leaks_no_internals():
     assert not re.search(r"\b\d{1,3}(\.\d{1,3}){3}\b|:\d{2,5}\b|\.ts\.net|tunnel|localhost", re.sub(r"https://(piterfy\.prosinski\.eu|bezfiltra\.beer)", "", text))  # no IPs, ports, URLs or topology
     assert all(s["kind"] in ("public", "private") for s in services)
     assert all(set(s) <= {"name", "kind", "stack"} for s in services if s["kind"] == "private")  # private: name, never a description
-    urls = [s["probe_url"] for s in services + cfg["homelab"]["elsewhere"] if s.get("probe_url")]
+    urls = [s["probe_url"] for s in services if s.get("probe_url")]
     assert urls == ["https://piterfy.prosinski.eu", "https://bezfiltra.beer"]  # the only hostnames that appear in the profile
     assert "uptime" not in cfg and not any("uptime" in o for o in cfg["outputs"])
