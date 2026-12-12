@@ -204,22 +204,22 @@
   "voidwalker": {"stamp":"2026-12-11T19:29:36Z","value":{"CSS":5883,"HTML":27308,"JavaScript":86287}}
  },
  "screen_dates": {
-  "Chrapak/docs/screens/raport.png": {"stamp":"2026-12-11T19:32:55Z","value":["2026-11-20T16:30:34Z","2026-12-07T23:52:06Z"]},
+  "Chrapak/docs/screens/raport.png": {"stamp":"2026-12-12T11:27:33Z","value":["2026-11-20T16:30:34Z","2026-12-07T23:52:06Z"]},
   "GLITCHLAB/docs/screenshots/app-mobile.png": {"stamp":"2026-12-11T19:33:21Z","value":["2026-07-08T21:11:51Z","2026-07-21T22:14:00Z"]},
   "Glow-Habit-Widget/docs/screenshots/en/today.png": {"stamp":"2026-12-11T19:30:35Z","value":["2026-10-01T17:22:38Z","2026-11-28T14:59:37Z"]},
-  "Homebrew-Weather/docs/img/app.png": {"stamp":"2026-12-11T19:43:53Z","value":["2026-11-28T12:07:26Z","2026-12-11T16:56:13Z"]},
-  "Hydration-Buddy/docs/screenshots/app-today.png": {"stamp":"2026-12-11T19:32:22Z","value":["2026-10-03T09:39:05Z","2026-12-11T17:50:59Z"]},
+  "Homebrew-Weather/docs/img/app.png": {"stamp":"2026-12-12T11:27:32Z","value":["2026-11-28T12:07:26Z","2026-12-11T16:56:13Z"]},
+  "Hydration-Buddy/docs/screenshots/app-today.png": {"stamp":"2026-12-12T11:27:17Z","value":["2026-10-03T09:39:05Z","2026-12-11T17:50:59Z"]},
   "PiterDrop/docs/screenshots/mobile-en-inbox.png": {"stamp":"2026-12-11T19:31:35Z","value":["2026-12-07T22:46:09Z","2026-12-11T19:31:35Z"]},
-  "Piterfy-Android/docs/screenshots/android-home.png": {"stamp":"2026-12-11T20:00:20Z","value":["2026-12-11T17:18:20Z","2026-12-11T17:39:33Z"]},
-  "Piterfy-Android/docs/screenshots/android-odtwarzacz.png": {"stamp":"2026-12-11T20:00:20Z","value":["2026-12-11T17:18:20Z","2026-12-11T17:39:33Z"]},
+  "Piterfy-Android/docs/screenshots/android-home.png": {"stamp":"2026-12-12T11:46:27Z","value":["2026-12-11T17:18:20Z","2026-12-11T17:39:33Z"]},
+  "Piterfy-Android/docs/screenshots/android-odtwarzacz.png": {"stamp":"2026-12-12T11:46:27Z","value":["2026-12-11T17:18:20Z","2026-12-11T17:39:33Z"]},
   "Power-Nap-Studio/docs/screenshots/en/home.png": {"stamp":"2026-12-11T19:31:27Z","value":["2026-11-10T17:45:50Z","2026-11-09T19:19:11Z"]},
   "Push-Pal/docs/screenshots/dzis-v2.jpg": {"stamp":"2026-12-11T19:34:05Z","value":["2026-11-08T20:33:29Z","2026-11-08T20:33:58Z"]},
   "Retro-Stamp-Studio/docs/screenshots/interface.png": {"stamp":"2026-12-11T19:30:11Z","value":["2026-09-01T18:42:40Z","2026-08-30T12:06:50Z"]},
   "System-Stats-Widget/docs/screenshots/android-widget.png": {"stamp":"2026-12-11T19:31:17Z","value":["2026-09-21T21:36:14Z","2026-09-21T21:46:56Z"]},
   "YT-Downloader-Exe/img/gui-ready.png": {"stamp":"2026-12-11T19:28:48Z","value":["2026-12-11T13:28:55Z","2026-12-11T13:55:11Z"]},
   "cyborgboard/docs/images/device/programmer-layout.png": {"stamp":"2026-12-11T19:57:05Z","value":["2026-12-10T20:08:25Z","2026-12-10T21:22:51Z"]},
-  "phonk-drift-studio/docs/screenshots/en/08-phone.png": {"stamp":"2026-12-11T19:06:39Z","value":["2026-12-11T13:25:41Z","2026-12-11T19:06:39Z"]},
-  "pioogle-discover/docs/screenshots/en/03-feed.png": {"stamp":"2026-12-11T19:36:56Z","value":["2026-12-08T16:22:10Z","2026-12-10T16:31:25Z"]}
+  "phonk-drift-studio/docs/screenshots/en/08-phone.png": {"stamp":"2026-12-12T13:24:16Z","value":["2026-12-12T13:24:16Z","2026-12-12T13:24:16Z"]},
+  "pioogle-discover/docs/screenshots/en/03-feed.png": {"stamp":"2026-12-12T11:29:34Z","value":["2026-12-08T16:22:10Z","2026-12-10T16:31:25Z"]}
  },
  "security": {
   "Bez-Filtra-AI": {"stamp":"2026-12-11T19:39:42Z","value":{"codeql":true,"dependabot":true,"pinned":10,"uses":10,"workflows":5}},
