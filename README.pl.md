@@ -79,11 +79,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
+- 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/499a36000178fd51011f003d7549b273132cc510) - ci: add Dependabot for GitHub Actions and npm (#8) (2026-12-14)
 - 🔧 [**UART-STM32**](https://github.com/pi0trdotsys/UART-STM32/commit/2e6257af687d55f0dbad34ce60b453b802c50afe) - ci: add CodeQL code scanning (#7) (2026-12-14)
 - 🔧 [**Buck-Converter**](https://github.com/pi0trdotsys/Buck-Converter/commit/1da0758d116fc2b39f0eccf50668888180c6fe9d) - ci: add CodeQL code scanning (#6) (2026-12-14)
 - 🔧 [**VHDL-Logic-Designs**](https://github.com/pi0trdotsys/VHDL-Logic-Designs/commit/7b2b2d94be763dc341c7c0c67d838f0639c85eed) - ci: add CodeQL code scanning (#5) (2026-12-14)
 - 🔧 [**Pyrometer-Arduino**](https://github.com/pi0trdotsys/Pyrometer-Arduino/commit/cf2fcb7bfbb0f44d1a3f99541030a9e5f2b11a42) - ci: add CodeQL code scanning (#7) (2026-12-14)
-- 🔧 [**FreeRTOS-STM32**](https://github.com/pi0trdotsys/FreeRTOS-STM32/commit/52a3ad24d69c79a2791cc9a1706011240d35afdf) - ci: add CodeQL code scanning (#7) (2026-12-14)
 <!-- NOW:END -->
 
 </details>
