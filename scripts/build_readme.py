@@ -132,6 +132,7 @@ class Data:
     contribs: list[dict] = field(default_factory=list)               # merged PRs to other people's repos
     ci_runs: dict[str, list[dict]] = field(default_factory=dict)     # repo -> finished default-branch CI runs of the last 30 days, newest first: ok, secs
     dependabot_open: int = 0                                         # open Dependabot PRs across my repos
+    search_ok: bool = True                                           # False when the search API ran dry: dependabot_open, pr_hours and contribs are then unknown
     pr_hours: list[float] = field(default_factory=list)              # open-to-merge time in hours of my PRs merged in the last 90 days
     security: dict[str, dict] = field(default_factory=dict)          # repo -> dependabot, codeql, workflows, uses, pinned
     scorecards: dict[str, float | None] = field(default_factory=dict)  # repo -> OpenSSF Scorecard score (0-10), None when not published yet
@@ -390,6 +391,7 @@ def collect(config: dict, api: Api, today: date | None = None, cache: KeyedCache
             data.scorecards = dict(zip(names, pool.map(lambda n: fetch_scorecard(owner, n), names)))
     found = {"items": []} if api.lite else api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
     data.contribs = [{"repo": i["repository_url"].rsplit("/repos/", 1)[-1], "title": i["title"], "url": i["html_url"], "date": (i.get("closed_at") or "")[:10]} for i in found.get("items", [])]
+    data.search_ok = "search" not in api.resource_limited
     return data
 
 
@@ -994,13 +996,17 @@ def read_text(path: Path) -> str:
 
 
 START_MIN, START_MIN_LITE = 250, 120  # fewer API calls left than this: do not even start (a warm full run needs ~120, a lite one ~30)
+SEARCH_BLOCKS = {"CONTRIB"}  # README blocks that come from the search API
+SEARCH_TILES = ("ci_health", "dora")  # outputs keys of the SVGs that use search data
 STALE_DAYS_FAIL = 2  # a degraded run turns into a failure (so the watchdog alerts) once the last good refresh is this old
 
 
-def keep_generated_sections(template: str, existing: str) -> str:
-    """The template with every generated block taken over unchanged from the existing README (hand-written text still follows the template)."""
+def keep_generated_sections(template: str, existing: str, only: set[str] | None = None) -> str:
+    """The template with every generated block (or just those in `only`) taken over unchanged from the existing README."""
     out = template
     for name in re.findall(r"<!-- ([A-Z_]+):START -->", template):
+        if only is not None and name not in only:
+            continue
         pattern = re.compile(rf"<!-- {name}:START -->\n.*?<!-- {name}:END -->", re.S)
         old = pattern.search(existing)
         if old:
@@ -1065,12 +1071,15 @@ def main() -> int:
         lang = out["lang"]
         template = read_text(root / out["template"])
         newline = "\r\n" if "\r\n" in template else "\n"
-        files[out["target"]] = build(config, lang, template.replace("\r\n", "\n"), data, today).replace("\n", newline)
+        text = build(config, lang, template.replace("\r\n", "\n"), data, today)
+        if not data.search_ok:  # contributions come from the search API: keep that block as it was
+            text = keep_generated_sections(text, read_text(root / out["target"]).replace("\r\n", "\n"), SEARCH_BLOCKS)
+        files[out["target"]] = text.replace("\n", newline)
         files[out["stats"]] = render_stats_svg(config, lang, data)
     history_path = root / HISTORY_FILE
     history = load_history(history_path)
     probes = probe_sites(probe_targets(config))
-    entry = history_entry(today, data.security, data.repos, data.ci_runs, data.dependabot_open, probes) if data.security else None
+    entry = history_entry(today, data.security, data.repos, data.ci_runs, data.dependabot_open, probes) if data.security and data.search_ok else None
     first_real = next((e["date"] for e in history if not e.get("backfilled")), None)
     history_new = update_history(history, entry, backfill_ci(data.ci_runs, today, first_real))
     # a pull request only validates: history is committed by the scheduled run on main, never by a PR or --check
@@ -1079,6 +1088,11 @@ def main() -> int:
         history_path.write_bytes(dump_history(history_new).encode("utf-8"))
         print(f"{HISTORY_FILE} updated")
     files.update(art_files(config, data, root, thumbs, today, spot_thumb, history_new, probes))
+    if not data.search_ok:  # the tiles that need search data (open Dependabot PRs, PR lead time) keep their last good image
+        print(f"::warning::search API rate limit reached ({api.resource_limited.get('search')}): CONTRIB, CI health, delivery tiles and today's history point are left as they were")
+        for out in config["outputs"]:
+            for key in SEARCH_TILES:
+                files.pop(out.get(key, ""), None)
     if not lite and not args.check and cache.save():
         print(f"{CACHE_FILE} updated")
     for rel, content in files.items():

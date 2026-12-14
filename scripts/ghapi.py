@@ -36,6 +36,23 @@ class RateLimited(Exception):
     """The API refuses (or is about to refuse) further requests: stop, do not retry."""
 
 
+class ResourceLimited(Exception):
+    """A rate-limit bucket other than core (search: 30 a minute) is exhausted. Only what depends on it is degraded, not the run."""
+
+
+CORE_RESOURCES = {"core", "integration_installation"}  # what the budget reserve is measured against
+
+
+def resource_of(path: str, headers=None) -> str:
+    """The rate-limit bucket of an answer: X-RateLimit-Resource when present, else guessed from the path."""
+    named = str((headers or {}).get("X-RateLimit-Resource", "")).strip().lower()
+    if named:
+        return "core" if named in CORE_RESOURCES else named
+    if path.startswith("/search/"):
+        return "search"
+    return "graphql" if path.startswith("/graphql") else "core"
+
+
 def is_rate_limit(code: int, headers, body: str = "") -> bool:
     """True when a 403/429 answer means rate limiting (primary or secondary), not a permission problem."""
     if code == 429:
@@ -48,16 +65,19 @@ def is_rate_limit(code: int, headers, body: str = "") -> bool:
 
 
 class Api:
-    def __init__(self, token: str | None, sleep=time.sleep, lite: bool = False, min_remaining: int = MIN_REMAINING):
+    def __init__(self, token: str | None, sleep=time.sleep, clock=time.time, lite: bool = False, min_remaining: int = MIN_REMAINING):
         self.token = token
         self.sleep = sleep
+        self.clock = clock
         self.lite = lite  # validation run: slow data comes from the cache only, never from the network
         self.min_remaining = min_remaining
         self.cache: dict[str, object] = {}
         self.requests = 0
         self.failures = 0
         self.remaining: int | None = None
-        self.limited: str | None = None  # reason once the run must stop
+        self.limited: str | None = None  # reason once the run must stop (core budget gone)
+        self.resource_limited: dict[str, str] = {}  # other buckets (search ...) that ran dry: their reason
+        self.resource_remaining: dict[str, int] = {}
         self.lock = threading.Lock()
 
     # -- plumbing ----------------------------------------------------------
@@ -71,13 +91,16 @@ class Api:
         """The response body (bytes). Raises RateLimited, or the original urllib error for any other failure."""
         retried = False
         while True:
+            resource = resource_of(path)
             with self.lock:
+                if resource != "core" and resource in self.resource_limited:
+                    raise ResourceLimited(self.resource_limited[resource])
                 if self.limited:
                     raise RateLimited(self.limited)
                 self.requests += 1
             try:
                 with urllib.request.urlopen(self._request(path, accept), timeout=30) as resp:
-                    self._note_remaining(resp.headers.get("X-RateLimit-Remaining"))
+                    self._note_remaining(resource_of(path, resp.headers), resp.headers.get("X-RateLimit-Remaining"))
                     return resp.read()
             except urllib.error.HTTPError as exc:
                 body = ""
@@ -86,11 +109,19 @@ class Api:
                 except Exception:  # noqa: BLE001 - the body is only a hint
                     pass
                 if is_rate_limit(exc.code, exc.headers or {}, body):
+                    resource = resource_of(path, exc.headers or {})
                     wait = _retry_after(exc.headers)
+                    if wait is None and resource != "core":  # the search window is a minute: wait for its reset when that is short
+                        wait = _until_reset(exc.headers, self.clock)
                     if not retried and wait is not None and wait <= RETRY_AFTER_MAX:
                         retried = True
                         self.sleep(wait)
                         continue
+                    if resource != "core":  # search and friends: degrade what needs them, the core budget is fine
+                        reason = f"{resource} rate limit reached on {path.split('?')[0]} (HTTP {exc.code})"
+                        with self.lock:
+                            self.resource_limited[resource] = reason
+                        raise ResourceLimited(reason) from exc
                     reason = f"rate limited on {path.split('?')[0]} (HTTP {exc.code}, remaining {exc.headers.get('X-RateLimit-Remaining', '?') if exc.headers else '?'})"
                     with self.lock:
                         self.limited = reason
@@ -104,12 +135,17 @@ class Api:
                     self.failures += 1
                 raise
 
-    def _note_remaining(self, value) -> None:
+    def _note_remaining(self, resource: str, value) -> None:
         try:
             remaining = int(value)
         except (TypeError, ValueError):
             return
         with self.lock:
+            if resource != "core":  # a search answer says 29 of 30 a minute: that says nothing about the core budget
+                self.resource_remaining[resource] = remaining
+                if remaining <= 0:
+                    self.resource_limited.setdefault(resource, f"{resource} rate limit used up")
+                return
             self.remaining = remaining
             if remaining < self.min_remaining and not self.limited:
                 self.limited = f"only {remaining} requests left in the rate-limit window (reserve {self.min_remaining})"
@@ -138,6 +174,9 @@ class Api:
             return self.get(path)
         except RateLimited:
             raise
+        except ResourceLimited as exc:  # search is dry: this one answer is missing, the caller sees default and api.resource_limited
+            print(f"::warning::{path.split('?')[0]}: {exc}", file=sys.stderr)
+            return default
         except (urllib.error.URLError, TimeoutError, ValueError, OSError) as exc:  # one flaky call must not break the build
             print(f"::warning::{path}: {exc}", file=sys.stderr)
             return default
@@ -146,7 +185,7 @@ class Api:
         """Calls left in the window, or None when unknown. GET /rate_limit does not count against the limit (and is not counted here)."""
         try:
             with urllib.request.urlopen(self._request("/rate_limit", "application/vnd.github+json"), timeout=15) as resp:
-                core = json.load(resp)["resources"]["core"]
+                core = json.load(resp)["resources"]["core"]  # the core bucket only: search has its own limit (30 a minute)
             self.remaining = int(core["remaining"])
         except Exception as exc:  # noqa: BLE001 - an unknown budget must never stop a build
             print(f"::notice::rate limit unknown: {exc}", file=sys.stderr)
@@ -182,6 +221,13 @@ class Api:
         if cache is not None and stamp and self.failures == before and not self.limited:
             cache.put(ns, key, stamp, value)
         return value
+
+
+def _until_reset(headers, clock) -> float | None:
+    try:
+        return max(float(headers.get("X-RateLimit-Reset")) - clock(), 0.0) + 1 if headers else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _retry_after(headers) -> float | None:
