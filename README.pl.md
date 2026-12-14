@@ -79,11 +79,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter/commit/926c97a35c63e329f366b7a0b80136b2bbb6b710) - Rename the plugin to clawd-claw-meter to match the repository, add an app icon… (2026-12-14)
-- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/ddc7d0554862c98ca205b388824e29e5074be0f8) - chore: allow absolute keystore paths in set-release-secrets.sh (#23) (2026-12-14)
-- 🔧 [**chrome-theme-night-city**](https://github.com/pi0trdotsys/chrome-theme-night-city/commit/2e6058461cf16f8f791dc10f0dd5ef889bd93762) - fix: byte-reproducible image generation and exact-byte CI check (#3) (2026-12-14)
-- 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/499a36000178fd51011f003d7549b273132cc510) - ci: add Dependabot for GitHub Actions and npm (#8) (2026-12-14)
-- 🔧 [**UART-STM32**](https://github.com/pi0trdotsys/UART-STM32/commit/2e6257af687d55f0dbad34ce60b453b802c50afe) - ci: add CodeQL code scanning (#7) (2026-12-14)
+- 🔧 [**Network88-Android**](https://github.com/pi0trdotsys/Network88-Android/commit/e00e93dc1b94577c04fad2d5a4b865847d39b056) - ci: run workflow lint on pushes to master (#23) (2026-12-14)
+- 🔧 [**chrome-theme-night-city**](https://github.com/pi0trdotsys/chrome-theme-night-city/commit/f7138ea520aeb4a176edf24ca09d46661a7e8005) - ci: run workflow lint on every pull request (#4) (2026-12-14)
+- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/91042e93ca3e1137b87e5f145fd5d2354362556d) - ci: run workflow lint on every pull request (#35) (2026-12-14)
+- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/315384818b9cd2937e2d5a5fc71667d76ed418d1) - ci: run workflow lint on every pull request (#30) (2026-12-14)
+- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/2e835a2328cddcc6dae510b478974deb0022193b) - ci: run workflow lint on every pull request (#24) (2026-12-14)
 <!-- NOW:END -->
 
 </details>
