@@ -56,7 +56,9 @@ class Server:
                     answer = answer(path)
                 if isinstance(answer, Exception):
                     raise answer
-                return Resp(answer, {"X-RateLimit-Remaining": str(self.remaining)})
+                if path.startswith("/search/"):
+                    return Resp(answer, {"X-RateLimit-Resource": "search", "X-RateLimit-Limit": "30", "X-RateLimit-Remaining": "29"})
+                return Resp(answer, {"X-RateLimit-Resource": "core", "X-RateLimit-Remaining": str(self.remaining)})
         return Resp({}, {"X-RateLimit-Remaining": str(self.remaining)})
 
 
@@ -349,3 +351,72 @@ def test_keep_generated_sections_takes_blocks_from_the_existing_file():
     assert b.keep_generated_sections("x\n", GOOD) == "x\n"  # no markers in the template: nothing to copy
     new_block = TEMPLATE + "<!-- NOW:START -->\nn\n<!-- NOW:END -->\n"
     assert b.keep_generated_sections(new_block, GOOD).endswith("<!-- NOW:START -->\nn\n<!-- NOW:END -->\n")  # a block the old file lacks keeps the template's text
+
+
+# ── search is a separate bucket (30 a minute) ───────────────────────────────
+def test_a_search_answer_does_not_feed_the_core_reserve(serve):
+    server = serve(Server({"/search/issues": {"total_count": 3}, "/repos/me/a": {"ok": 1}}, remaining=4900))
+    api = ghapi.Api("t")
+    assert api.get("/search/issues?q=x")["total_count"] == 3  # X-RateLimit-Remaining: 29 of 30, resource=search
+    assert api.get("/repos/me/a/x") == {"ok": 1}  # not stopped by "29 < 100"
+    assert not api.limited and api.remaining == 4900 and api.resource_remaining["search"] == 29
+    assert api.degraded_reason() is None and len(server.calls) == 2
+
+
+def test_resource_header_wins_over_the_path():
+    assert ghapi.resource_of("/repos/a", {"X-RateLimit-Resource": "search"}) == "search"
+    assert ghapi.resource_of("/search/issues", {"X-RateLimit-Resource": "core"}) == "core"
+    assert ghapi.resource_of("/repos/a", {"X-RateLimit-Resource": "integration_installation"}) == "core"
+    assert ghapi.resource_of("/search/issues") == "search" and ghapi.resource_of("/repos/a") == "core"
+
+
+def test_search_rate_limit_is_waited_out_once_then_degrades_only_search(serve):
+    attempts = []
+
+    def dry(path):
+        attempts.append(path)
+        return http_error(403, {"X-RateLimit-Resource": "search", "X-RateLimit-Remaining": "0", "Retry-After": "5"}, "rate limit")
+
+    server = serve(Server({"/search/issues": dry, "/repos/me/a": {"ok": 1}}))
+    slept = []
+    api = ghapi.Api("t", sleep=slept.append)
+    assert api.try_get("/search/issues?q=1", "dflt") == "dflt"
+    assert slept == [5.0] and len(attempts) == 2  # one retry after Retry-After
+    assert api.try_get("/search/issues?q=2", "dflt") == "dflt"
+    assert len(attempts) == 2  # search is marked dry: no more search requests
+    assert api.get("/repos/me/a/x") == {"ok": 1}  # core still works
+    assert not api.limited and "search" in api.resource_limited
+
+
+def test_search_reset_header_is_used_when_there_is_no_retry_after(serve):
+    serve(Server({"/search/issues": http_error(403, {"X-RateLimit-Resource": "search", "X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1010"}, "")}))
+    slept = []
+    api = ghapi.Api("t", sleep=slept.append, clock=lambda: 1000.0)
+    assert api.try_get("/search/issues?q=1", None) is None
+    assert slept == [11.0]
+
+
+def test_startup_check_reads_the_core_bucket(monkeypatch):
+    payload = {"resources": {"core": {"remaining": 4900, "limit": 5000}, "search": {"remaining": 29, "limit": 30}}}
+    monkeypatch.setattr(ghapi.urllib.request, "urlopen", lambda req, timeout=None: Resp(payload))
+    assert ghapi.Api("t").rate_limit_remaining() == 4900
+
+
+def test_full_run_with_search_at_29_of_30_is_not_degraded(tmp_path, serve, cli):
+    root = project(tmp_path)
+    serve(Server({**healthy_routes(), "/search/issues": {"total_count": 2, "items": []}}, remaining=4900))
+    assert cli(root) == 0
+    assert "GOOD FEATURED" not in (root / "README.md").read_text(encoding="utf-8")  # it really built
+
+
+def test_exhausted_search_keeps_contrib_and_the_search_tiles_but_the_rest_builds(tmp_path, serve, cli, capsys):
+    root = project(tmp_path)
+    (root / "README.tpl.md").write_text(TEMPLATE + "<!-- CONTRIB:START -->\nx\n<!-- CONTRIB:END -->\n", encoding="utf-8")
+    (root / "README.md").write_text(GOOD + "<!-- CONTRIB:START -->\nOLD CONTRIB\n<!-- CONTRIB:END -->\n", encoding="utf-8")
+    dry = http_error(403, {"X-RateLimit-Resource": "search", "X-RateLimit-Remaining": "0", "Retry-After": "60"}, "rate limit")
+    serve(Server({**healthy_routes(), "/search/issues": dry}, remaining=4900))
+    assert cli(root) == 0
+    text = (root / "README.md").read_text(encoding="utf-8")
+    assert "OLD CONTRIB" in text  # the search-dependent block is kept
+    assert "GOOD FEATURED" not in text and "Alpha App" in text  # everything else was rebuilt
+    assert "search API rate limit reached" in capsys.readouterr().out
