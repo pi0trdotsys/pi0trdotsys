@@ -1,0 +1,42 @@
+name: Protection drift
+
+# Once a day: read the default branch of every public repo (GET /repos/{o}/{r}/branches/{b} is public data, it
+# lists the required status checks) and keep one issue ("Branch protection drift") that names the repos whose
+# protection or required checks drifted: no protection, no required checks, a required check that no longer
+# reports (renamed job), or lint / actionlint and lint / zizmor missing. Repos in profile.config.json
+# "protection_exceptions" (bots push to main there) are skipped. About 2 requests per repo, so ~110 of the hourly
+# 1000; the scan stops early when fewer than 250 are left. No secrets beyond the built-in token.
+
+on:
+  schedule:
+    - cron: '47 5 * * *'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/protection_drift.py
+      - .github/workflows/protection-drift.yml
+
+permissions: {}
+
+concurrency:
+  group: protection-drift-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  watch:
+    name: Scan branch protection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Open, update or close the drift issue
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DRY_RUN: ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}
+        run: python3 scripts/protection_drift.py $DRY_RUN

@@ -8,6 +8,17 @@
     "NullPointer-Legal",
     "Piterfy-Docs"
   ],
+  "protection_exceptions": [
+    "pi0trdotsys",
+    "Chrapak",
+    "Homebrew-Weather",
+    "Hydration-Buddy",
+    "pioogle-discover",
+    "macropad-profiles",
+    "iBetaBot",
+    "cutline",
+    "Network88-HTML"
+  ],
   "scorecard_column": true,
   "uncategorised_title": "New and uncategorised",
   "more_summary": "More: widgets, trackers, embedded & experiments",

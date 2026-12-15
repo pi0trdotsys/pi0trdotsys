@@ -116,19 +116,21 @@ def render(rows, owner):
     return "\n".join(lines)
 
 
-def sync_issue(rows, owner, issue_repo, token, get=api):
-    """Open, update in place or close the single alert issue. Returns a short action string."""
+def sync_issue(rows, owner, issue_repo, token, get=api, title=TITLE, body=None):
+    """Open, update in place or close the single alert issue called `title`. Returns a short action string.
+
+    `body` is the issue text when rows is not empty (default: render(rows, owner))."""
     issues = get("GET", f"/repos/{issue_repo}/issues?state=open&per_page=100", token)
-    issue = next((i for i in issues if i["title"] == TITLE and "pull_request" not in i), None)
+    issue = next((i for i in issues if i["title"] == title and "pull_request" not in i), None)
     if not rows:
         if not issue:
             return "green, no issue open"
-        get("POST", f"/repos/{issue_repo}/issues/{issue['number']}/comments", token, {"body": "All repos are green again."})
+        get("POST", f"/repos/{issue_repo}/issues/{issue['number']}/comments", token, {"body": "All clear again."})
         get("PATCH", f"/repos/{issue_repo}/issues/{issue['number']}", token, {"state": "closed", "state_reason": "completed"})
         return f"closed #{issue['number']}"
-    body = render(rows, owner)
+    body = body if body is not None else render(rows, owner)
     if not issue:
-        created = get("POST", f"/repos/{issue_repo}/issues", token, {"title": TITLE, "body": body})
+        created = get("POST", f"/repos/{issue_repo}/issues", token, {"title": title, "body": body})
         return f"opened #{created['number']}"
     if issue.get("body") == body:
         return f"#{issue['number']} already up to date"

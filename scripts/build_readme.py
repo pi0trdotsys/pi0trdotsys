@@ -37,6 +37,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
+import protection_drift
 from ghapi import Api, KeyedCache, RateLimited, CACHE_FILE  # noqa: F401 - Api is re-exported for callers and tests
 
 
@@ -47,7 +48,7 @@ LABELS = {
         "repos": "public repos", "with_ci": "with CI", "with_releases": "with releases", "with_license": "with a license",
         "ci_title": "CI health, last 30 days", "ci_green": "green runs on main", "ci_median": "median build time", "ci_runs": "runs analysed", "ci_red": "repos red right now", "ci_dependabot": "open Dependabot PRs", "infra": "How it ships",
         "dora_title": "Delivery, last 90 days", "dora_releases": "stable releases per month", "dora_pre": "pre-releases per month", "dora_pr": "median PR open to merge", "dora_prs": "PRs merged", "dora_fail": "failed runs on main (30 d)",
-        "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license",
+        "sec_title": "Supply-chain posture", "sec_dependabot": "repos with Dependabot", "sec_codeql": "repos with CodeQL", "sec_pinned": "repos with pinned actions", "sec_license": "repos with a license", "sec_protected": "repos with required checks",
         "trend_title": "Trend over time", "trend_supply": "supply-chain coverage", "trend_ci": "green runs on main", "trend_empty": "Collecting data, check back in a few days.", "trend_note": "dashed = reconstructed from run history",
         "trend_desc": "Line chart of supply-chain coverage and the share of green CI runs over time.",
         "up_up": "up", "up_down": "down", "up_unknown": "no data", "up_avail": "{pct}% available over 30 days", "up_days": "{n} days of data collected", "up_day": "{n} day of data collected",
@@ -61,7 +62,7 @@ LABELS = {
         "repos": "publicznych repo", "with_ci": "z CI", "with_releases": "z wydaniami", "with_license": "z licencją",
         "ci_title": "Kondycja CI, ostatnie 30 dni", "ci_green": "zielonych przebiegów na main", "ci_median": "mediana czasu builda", "ci_runs": "przeanalizowanych przebiegów", "ci_red": "repo czerwonych teraz", "ci_dependabot": "otwartych PR od Dependabota", "infra": "Jak to jest dostarczane",
         "dora_title": "Dostarczanie, ostatnie 90 dni", "dora_releases": "stabilnych wydań na miesiąc", "dora_pre": "pre-release'ów na miesiąc", "dora_pr": "mediana od otwarcia PR do merge", "dora_prs": "zmergowanych PR", "dora_fail": "nieudanych przebiegów na main (30 d)",
-        "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją",
+        "sec_title": "Bezpieczeństwo łańcucha dostaw", "sec_dependabot": "repo z Dependabotem", "sec_codeql": "repo z CodeQL", "sec_pinned": "repo z przypiętymi akcjami", "sec_license": "repo z licencją", "sec_protected": "repo z wymaganym CI",
         "trend_title": "Trend w czasie", "trend_supply": "pokrycie łańcucha dostaw", "trend_ci": "zielone przebiegi na main", "trend_empty": "Zbieram dane, zajrzyj za kilka dni.", "trend_note": "linia przerywana = odtworzone z historii przebiegów",
         "trend_desc": "Wykres liniowy pokrycia łańcucha dostaw i odsetka zielonych przebiegów CI w czasie.",
         "up_up": "działa", "up_down": "nie działa", "up_unknown": "brak danych", "up_avail": "{pct}% dostępności przez 30 dni", "up_days": "{n} dni zbierania danych", "up_day": "{n} dzień zbierania danych",
@@ -135,6 +136,7 @@ class Data:
     search_ok: bool = True                                           # False when the search API ran dry: dependabot_open, pr_hours and contribs are then unknown
     pr_hours: list[float] = field(default_factory=list)              # open-to-merge time in hours of my PRs merged in the last 90 days
     security: dict[str, dict] = field(default_factory=dict)          # repo -> dependabot, codeql, workflows, uses, pinned
+    protection: dict[str, bool | None] = field(default_factory=dict)  # repo -> default branch enforces required status checks (None: unknown); excepted repos are left out
     scorecards: dict[str, float | None] = field(default_factory=dict)  # repo -> OpenSSF Scorecard score (0-10), None when not published yet
 
 
@@ -256,6 +258,16 @@ def _scan_security(owner: str, repo: dict, api: Api) -> dict:
     return {"dependabot": any(p in (".github/dependabot.yml", ".github/dependabot.yaml") for p in paths), "workflows": len(flows), **analyze_workflows(texts)}
 
 
+def scan_protection(owner: str, repo: dict, api: Api, cache: KeyedCache | None, today: date) -> bool | None:
+    """Does the default branch enforce required status checks? Public data (/branches/{b}), no admin token needed.
+
+    Branch protection changes without a push, so the cache stamp is the UTC day: one request per repo per day."""
+    def fetch():
+        branch = api.try_get(f"/repos/{owner}/{repo['name']}/branches/{repo.get('default_branch', 'main')}")
+        return None if branch is None else protection_drift.enforces_checks(branch)
+    return api.cached(cache, "protection", repo["name"], today.isoformat(), fetch, None)
+
+
 def posture(security: dict[str, dict], repos: list[dict]) -> dict:
     n = len(security)
     with_flows = [s for s in security.values() if s["workflows"]]
@@ -368,6 +380,11 @@ def collect(config: dict, api: Api, today: date | None = None, cache: KeyedCache
     with ThreadPoolExecutor(max_workers=8) as pool:  # cold cache: about 350 small requests, parallel; with a warm cache none
         for r, result in zip(listed, pool.map(lambda r: scan_security(owner, r, api, cache), listed)):
             data.security[r["name"]] = result
+    if "protection_exceptions" in config:  # the tile is opt-in: the exceptions list says which repos are expected to enforce checks
+        exceptions = {x.lower() for x in config["protection_exceptions"]}
+        expected = [r for r in listed if r["name"].lower() not in exceptions]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            data.protection = dict(zip([r["name"] for r in expected], pool.map(lambda r: scan_protection(owner, r, api, cache, today), expected)))
     for shot in [s for _, shots in screenshot_strips(config) for s in shots]:
         exists = api.cached(cache, "image_exists", f"{shot['repo']}/{shot['path']}", pushed.get(shot["repo"]), lambda: api.try_get(f"/repos/{owner}/{shot['repo']}/contents/{shot['path']}") is not None, True)
         if exists:
@@ -965,6 +982,9 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
                 return (f"{count}/{total}", lab[key], colour)
             tiles = [tile(s["dependabot"], s["repos"], "sec_dependabot"), tile(s["codeql"], s["repos"], "sec_codeql"),
                      tile(s["pinned"], s["with_flows"], "sec_pinned"), tile(s["license"], s["repos"], "sec_license")]
+            known = list(data.protection.values())
+            if known and None not in known:  # a partly unknown count would be a guess: leave the tile out until every repo answered
+                tiles.append(tile(sum(known), len(known), "sec_protected"))
             files[out["security"]] = build_art.ci_health_svg(lab["sec_title"], tiles)
         if out.get("trend") and history is not None:
             files[out["trend"]] = trend_tile(history, lab)

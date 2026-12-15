@@ -10,7 +10,8 @@ name: Build README
 # run. A refresh with a warm data/api-cache.json costs about 120 requests (cold: about 680), a pull request run about
 # 30 (it only validates: slow data comes from the cache, volatile data for the featured repos only). The builders
 # check GET /rate_limit first, stop at the first rate-limit answer or when fewer than 100 calls are left, and then keep
-# the generated README sections as they are instead of committing a degraded page. That is why the schedule is every
+# the generated README sections as they are instead of committing a degraded page. The branch protection tile adds
+# one request per repo per day (about 47, cached by UTC day). That is why the schedule is every
 # two hours: the data changes slowly, and the budget stays free for bursts of merges.
 
 on:
