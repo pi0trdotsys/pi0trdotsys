@@ -1,5 +1,6 @@
 # Accepted zizmor findings. Everything else is checked by the lint-workflows job.
+# Entries are file-level on purpose: a file:line:col pin breaks as soon as an edit shifts the lines.
 rules:
   dangerous-triggers:
     ignore:
-      - readme-watchdog.yml:8:3 # workflow_run only reads the conclusion of a run and opens or closes an issue; it checks out and runs no code from the triggering run
+      - readme-watchdog.yml # workflow_run only reads the conclusion of a run and opens or closes an issue; it checks out and runs no code from the triggering run
