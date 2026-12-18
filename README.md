@@ -79,10 +79,10 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/c6074a3de78e4e60851d2f7a6980a4c8b167c863) - Więcej dźwięków aut: 15 silników, 9 padów i 4 sceny (#14) (2026-12-18)
 - 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/696d7dee0c075cceeca6560d1c5cb390ad7627fd) - feat: strzałka kierunku opadów na radarze, alert o silnym opadzie z radaru i po… (2026-12-17)
 - 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/5d7c3bbabc8177f7bc34f15a3a2f83944e90b80d) - Release 4.29.0-piterfy.62 (2026-12-17)
 - 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/74ab6ad80eba5e9c40fcb02bc3edbd1e45def10c) - Streaming MP4 export to disk and chunked audio pipeline (0.12.0) (2026-12-17)
-- 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/6c53d3e1fd35fe31c5cceae01fddb4fe3e1ab4cc) - Biblioteki wzorów nut, rolle hi-hatów i przycisk Styl (#12) (2026-12-17)
 - 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/627afe98a8749c24b470f6f43402a840c8e33c54) - ci: move osv-scanner write scope to job level (#33) (2026-12-15)
 <!-- NOW:END -->
 

@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="700" height="509" viewBox="0 0 700 509" role="img" aria-labelledby="t d">
 <title id="t">Hostuję u siebie w domu</title>
-<desc id="d">Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem i bieżącym statusem, prywatne tylko z nazwy. 11 usług na 3 maszynach, 5 publicznych przez tunele Cloudflare. Piterfy ok, Bez Filtra ok.</desc>
+<desc id="d">Usługi, które uruchamiam na domowym serwerze: publiczne z krótkim opisem i bieżącym statusem, prywatne tylko z nazwy. 11 usług na 3 maszynach, 5 publicznych przez tunele Cloudflare. Piterfy no, Bez Filtra no.</desc>
 <style>text{font-family:"Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif}text.m{font-family:"Fira Code", "DejaVu Sans Mono", "Cascadia Mono", Consolas, Menlo, monospace}</style>
 <rect x="1" y="1" width="698" height="507" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="30" font-size="16" font-weight="600" fill="#fabd2f">Hostuję u siebie w domu</text>
 <text x="24" y="50" font-size="13" fill="#a89984">11 usług na 3 maszynach, 5 publicznych przez tunele Cloudflare</text>
-<rect x="24" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
-<circle cx="40" cy="87" r="5" fill="#b8bb26"/>
+<rect x="24" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#fb4934" stroke-width="1.2"/>
+<circle cx="40" cy="87" r="5" fill="#fb4934"/>
 <text x="54" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Piterfy</text>
 <text x="336" y="92" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · publiczna</text>
 <text x="38" y="112" font-size="12" fill="#ebdbb2">Streaming muzyki z automatycznym DJ-em,</text>
 <text x="38" y="127" font-size="12" fill="#ebdbb2">importerem, odkrywaniem i zdalnym sterowaniem.</text>
-<text x="38" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 3 s</text>
+<text x="38" y="146" font-size="11" font-weight="600" fill="#fb4934">nie działa</text>
 <text x="336" y="146" text-anchor="end" font-size="11" fill="#a89984">6 dni zbierania danych</text>
 <text x="38" y="163" font-size="11" fill="#a89984" class="m">Navidrome, beets, Caddy</text>
-<rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#b8bb26" stroke-width="1.2"/>
-<circle cx="368" cy="87" r="5" fill="#b8bb26"/>
+<rect x="352" y="66" width="326" height="106" rx="10" fill="#3c3836" stroke="#fb4934" stroke-width="1.2"/>
+<circle cx="368" cy="87" r="5" fill="#fb4934"/>
 <text x="382" y="92" font-size="15" font-weight="700" fill="#ebdbb2">Bez Filtra</text>
 <text x="664" y="92" text-anchor="end" font-size="11" fill="#a89984">ThinkCentre · publiczna</text>
 <text x="366" y="112" font-size="12" fill="#ebdbb2">Własny interfejs czatu do modeli językowych</text>
 <text x="366" y="127" font-size="12" fill="#ebdbb2">uruchamianych lokalnie przez Ollamę.</text>
-<text x="366" y="146" font-size="11" font-weight="600" fill="#b8bb26">działa, poniżej 3 s</text>
+<text x="366" y="146" font-size="11" font-weight="600" fill="#fb4934">nie działa</text>
 <text x="664" y="146" text-anchor="end" font-size="11" fill="#a89984">6 dni zbierania danych</text>
 <text x="366" y="163" font-size="11" fill="#a89984" class="m">React, Node.js, Ollama</text>
 <rect x="24" y="184" width="326" height="106" rx="10" fill="#3c3836" stroke="#a89984" stroke-width="1.2"/>
