@@ -68,22 +68,22 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 ### 🚀 Latest releases
 
 <!-- LATEST:START -->
+- 📦 [**cyborgboard** v0.6.1](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.1) - 2026-12-18
 - 📦 [**Piterfy-Android** v4.29.0-piterfy.62](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.62) - 2026-12-17
 - 📦 [**Homebrew-Weather** v0.6.0-beta.39](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.39) - 2026-12-17
 - 📦 [**clawd-claw-meter** v0.12.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.12.0) - 2026-12-14
 - 📦 [**ci-workflows** v1.1.0](https://github.com/pi0trdotsys/ci-workflows/releases/tag/v1.1.0) - 2026-12-11
-- 📦 [**YT-Downloader-Exe** v1.1.0](https://github.com/pi0trdotsys/YT-Downloader-Exe/releases/tag/v1.1.0) - 2026-12-11
 <!-- LATEST:END -->
 
 <details>
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/2d4eda04ebd4863bdfcf8c74dd5626a7aaaf98a9) - Smarter typing: sentence-start autocorrect, gesture context, smart punctuation… (2026-12-18)
+- 🔧 [**fusion-garage**](https://github.com/pi0trdotsys/fusion-garage/commit/a46d1ca318cb54ed085149d56068b76a0c50a524) - Repo na pi0trdotsys: README po angielsku (PL w README.pl.md), CODEOWNERS, CodeQ… (2026-12-18)
 - 🔧 [**phonk-drift-studio**](https://github.com/pi0trdotsys/phonk-drift-studio/commit/c6074a3de78e4e60851d2f7a6980a4c8b167c863) - Więcej dźwięków aut: 15 silników, 9 padów i 4 sceny (#14) (2026-12-18)
 - 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/696d7dee0c075cceeca6560d1c5cb390ad7627fd) - feat: strzałka kierunku opadów na radarze, alert o silnym opadzie z radaru i po… (2026-12-17)
 - 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/5d7c3bbabc8177f7bc34f15a3a2f83944e90b80d) - Release 4.29.0-piterfy.62 (2026-12-17)
-- 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/74ab6ad80eba5e9c40fcb02bc3edbd1e45def10c) - Streaming MP4 export to disk and chunked audio pipeline (0.12.0) (2026-12-17)
-- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/627afe98a8749c24b470f6f43402a840c8e33c54) - ci: move osv-scanner write scope to job level (#33) (2026-12-15)
 <!-- NOW:END -->
 
 </details>
@@ -123,7 +123,7 @@ What I actually build, run and keep starring:
 | [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Snore recorder & sleep analysis app. | Kotlin | [v1.10.0](https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0) · [APK](https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk) | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/web-ci.yml) | [5.2](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Chrapak "OpenSSF Scorecard") |
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Custom dark mode extension for Chrome and Thorium: 11 color versions, two engines, per-site settings. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/voidwalker "OpenSSF Scorecard") |
 | [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage. | JavaScript | [v0.12.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.12.0) · [ZIP](https://github.com/pi0trdotsys/clawd-claw-meter/releases/download/v0.12.0/Install-ClawMeter-macOS.zip) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/clawd-claw-meter "OpenSSF Scorecard") |
-| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.6.0](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.0) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.6.0/CyborgBoard-0.6.0.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) | [6.2](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/cyborgboard "OpenSSF Scorecard") |
+| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds. | Kotlin | [v0.6.1](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.1) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.6.1/CyborgBoard-0.6.1.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) | [6.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/cyborgboard "OpenSSF Scorecard") |
 | [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | A better take on the Google Discover feed. | TypeScript | [v0.19.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.19.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.19.0-beta/pioogle-discover-v0.19.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) | [5.7](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/pioogle-discover "OpenSSF Scorecard") |
 <!-- FEATURED:END -->
 
@@ -138,7 +138,7 @@ What I actually build, run and keep starring:
 - **Scripts & converters** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Apps & games** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
 - **Other** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
-- **New and uncategorised** - [chrome-theme-night-city](https://github.com/pi0trdotsys/chrome-theme-night-city) · [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [cutline](https://github.com/pi0trdotsys/cutline) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
+- **New and uncategorised** - [chrome-theme-night-city](https://github.com/pi0trdotsys/chrome-theme-night-city) · [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [cutline](https://github.com/pi0trdotsys/cutline) · [fusion-garage](https://github.com/pi0trdotsys/fusion-garage) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
 <!-- MORE:END -->
 
 </details>
