@@ -68,7 +68,7 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 ### 🚀 Najnowsze wydania
 
 <!-- LATEST:START -->
-- 📦 [**Piterfy-Android** v4.29.0-piterfy.68](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.68) - 2026-12-20
+- 📦 [**Piterfy-Android** v4.29.0-piterfy.69](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.69) - 2026-12-20
 - 📦 [**cyborgboard** v0.6.1](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.1) - 2026-12-18
 - 📦 [**Homebrew-Weather** v0.6.0-beta.39](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.39) - 2026-12-17
 - 📦 [**clawd-claw-meter** v0.12.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.12.0) - 2026-12-14
@@ -79,8 +79,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/8e0fd5fa3f163b4d290696d7e4cc09876f420f50) - Edit tab: remove silence, speed ramp, synthesised sound effects (0.15.0) (2026-12-20)
-- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/0d02d30fd54a0da14ec081446b493fdd07a086c5) - Release 4.29.0-piterfy.68 (2026-12-20)
+- 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/71e3d747dad4170daf37a6c504e3a4594fd60095) - Add background music library and auto-duck under speech (0.16.0) (2026-12-20)
+- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/17f54a071df3b92929d8b8a786ec2203727b4711) - Release 4.29.0-piterfy.69 (2026-12-20)
 - 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/cbbd4ea6691cb0a0c002fdcba72c61674230158f) - ci: turn off caches in the visual check workflow (#39) (2026-12-20)
 - 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/2d4eda04ebd4863bdfcf8c74dd5626a7aaaf98a9) - Smarter typing: sentence-start autocorrect, gesture context, smart punctuation… (2026-12-18)
 - 🔧 [**fusion-garage**](https://github.com/pi0trdotsys/fusion-garage/commit/a46d1ca318cb54ed085149d56068b76a0c50a524) - Repo na pi0trdotsys: README po angielsku (PL w README.pl.md), CODEOWNERS, CodeQ… (2026-12-18)
@@ -113,7 +113,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 <!-- FEATURED:START -->
 | Projekt | Co to jest | Stos | Wersja | CI | Scorecard |
 | :-- | :-- | :-- | :-- | :-- | :-: |
-| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.68](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.68) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.68/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Piterfy-Android "OpenSSF Scorecard") |
+| [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.69](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.69) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.69/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Piterfy-Android "OpenSSF Scorecard") |
 | [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-15 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | [6.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/PiterDrop "OpenSSF Scorecard") |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions. | Python · CI | akt. 2026-12-20 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) | [7.1](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/iBetaBot "OpenSSF Scorecard") |
 | [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.1/kropi-hydration-v1.17.1.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [5.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
