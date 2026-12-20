@@ -44,7 +44,7 @@
     <text x="20" y="256"><tspan class="grn b">Host     </tspan><tspan class="fg">Raspberry Pi 4, ThinkPad</tspan></text>
   </g>
   <g class="fd" style="animation-delay:2.7s">
-    <text x="20" y="276"><tspan class="grn b">Uptime   </tspan><tspan class="fg">last push today</tspan></text>
+    <text x="20" y="276"><tspan class="grn b">Uptime   </tspan><tspan class="fg">last push yesterday</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.0s">
     <text x="20" y="296"><tspan class="grn b">Langs    </tspan><tspan class="fg">Kotlin, Python, TS, C</tspan></text>
