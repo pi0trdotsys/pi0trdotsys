@@ -44,13 +44,13 @@
     <text x="20" y="256"><tspan class="grn b">Host     </tspan><tspan class="fg">Raspberry Pi 4, ThinkPad</tspan></text>
   </g>
   <g class="fd" style="animation-delay:2.7s">
-    <text x="20" y="276"><tspan class="grn b">Uptime   </tspan><tspan class="fg">last push yesterday</tspan></text>
+    <text x="20" y="276"><tspan class="grn b">Uptime   </tspan><tspan class="fg">last push today</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.0s">
     <text x="20" y="296"><tspan class="grn b">Langs    </tspan><tspan class="fg">Kotlin, Python, TS, C</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.3s">
-    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">58 public, 27 released</tspan></text>
+    <text x="20" y="316"><tspan class="grn b">Repos    </tspan><tspan class="fg">59 public, 27 released</tspan></text>
   </g>
   <g class="fd" style="animation-delay:3.6s">
     <text x="20" y="336"><tspan class="grn b">Latest   </tspan><tspan class="org b">Piterfy-Android v4.29.0-piterfy.</tspan></text>

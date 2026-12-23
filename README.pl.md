@@ -79,11 +79,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
+- 🔧 [**mac12**](https://github.com/pi0trdotsys/mac12/commit/dbf3b8c60a4025ec060ce7389593483c208b1dab) - apps: wybór domyślnej przeglądarki (Falkon lub Firefox) (2026-12-23)
 - 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/ad0b62b12f38066eab3f3fd4dae9cbd22d5387ef) - Release 4.29.0-piterfy.73 (2026-12-22)
 - 🔧 [**amber-os**](https://github.com/pi0trdotsys/amber-os/commit/07de5a5d5573e281cfb74bf938e7894a5d7133b7) - Motyw AMBER, klawisze funkcyjne, ochrona baterii, moduły Waybara; repo na pi0tr… (2026-12-20)
 - 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/b16b0619864a6de5fe1b66946084ce1f8eb4f20c) - Plan template: align promo section with COBBO video-review rules, add requireme… (2026-12-20)
 - 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/cbbd4ea6691cb0a0c002fdcba72c61674230158f) - ci: turn off caches in the visual check workflow (#39) (2026-12-20)
-- 🔧 [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard/commit/2d4eda04ebd4863bdfcf8c74dd5626a7aaaf98a9) - Smarter typing: sentence-start autocorrect, gesture context, smart punctuation… (2026-12-18)
 <!-- NOW:END -->
 
 </details>
@@ -139,7 +139,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 - **Skrypty i konwertery** - [YT-Downloader-Exe](https://github.com/pi0trdotsys/YT-Downloader-Exe) · [YT-Downloader-Web](https://github.com/pi0trdotsys/YT-Downloader-Web) · [PDF-to-Audio-Exe](https://github.com/pi0trdotsys/PDF-to-Audio-Exe) · [Spotify-Playlist-Import](https://github.com/pi0trdotsys/Spotify-Playlist-Import) · [My-Flipper-Zero-Scripts](https://github.com/pi0trdotsys/My-Flipper-Zero-Scripts) · [Checkers-Python-Tkinter](https://github.com/pi0trdotsys/Checkers-Python-Tkinter)
 - **Aplikacje i gry** - [Network88-Android](https://github.com/pi0trdotsys/Network88-Android) · [Cyber-Guesser](https://github.com/pi0trdotsys/Cyber-Guesser) · [Hola-Guide](https://github.com/pi0trdotsys/Hola-Guide) · [My-YouTube-Subs-Widget](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget) · [Number-System-Converter-Qt](https://github.com/pi0trdotsys/Number-System-Converter-Qt) · [pioogle-discover](https://github.com/pi0trdotsys/pioogle-discover)
 - **Inne** - [Bez-Filtra-AI](https://github.com/pi0trdotsys/Bez-Filtra-AI) (local LLM via Ollama) · [GLITCHLAB](https://github.com/pi0trdotsys/GLITCHLAB) · [Glimmerlings](https://github.com/pi0trdotsys/Glimmerlings) · [Passgen](https://github.com/pi0trdotsys/Passgen) · [EDSR-Upscaling](https://github.com/pi0trdotsys/EDSR-Upscaling) · [apple-watch-3d-prints](https://github.com/pi0trdotsys/apple-watch-3d-prints)
-- **Nowe i bez kategorii** - [amber-os](https://github.com/pi0trdotsys/amber-os) · [chrome-theme-night-city](https://github.com/pi0trdotsys/chrome-theme-night-city) · [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [cutline](https://github.com/pi0trdotsys/cutline) · [fusion-garage](https://github.com/pi0trdotsys/fusion-garage) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
+- **Nowe i bez kategorii** - [amber-os](https://github.com/pi0trdotsys/amber-os) · [chrome-theme-night-city](https://github.com/pi0trdotsys/chrome-theme-night-city) · [ci-workflows](https://github.com/pi0trdotsys/ci-workflows) · [cutline](https://github.com/pi0trdotsys/cutline) · [fusion-garage](https://github.com/pi0trdotsys/fusion-garage) · [mac12](https://github.com/pi0trdotsys/mac12) · [macropad-profiles](https://github.com/pi0trdotsys/macropad-profiles) · [phonk-drift-studio](https://github.com/pi0trdotsys/phonk-drift-studio)
 <!-- MORE:END -->
 
 </details>
