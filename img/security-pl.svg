@@ -13,7 +13,7 @@
 <text x="350" y="126" text-anchor="middle" font-size="12" fill="#a89984">przypiętymi…</text>
 <text x="480" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">60/60</text>
 <text x="480" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo z licencją</text>
-<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#fabd2f">56/59</text>
+<text x="611" y="88" text-anchor="middle" font-size="34" font-weight="700" fill="#b8bb26">59/59</text>
 <text x="611" y="111" text-anchor="middle" font-size="12" fill="#a89984">repo z wymaganym</text>
 <text x="611" y="126" text-anchor="middle" font-size="12" fill="#a89984">CI</text>
 </svg>
