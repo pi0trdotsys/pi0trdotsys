@@ -38,7 +38,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 import protection_drift
-from ghapi import Api, KeyedCache, RateLimited, CACHE_FILE  # noqa: F401 - Api is re-exported for callers and tests
+from ghapi import MISS, Api, KeyedCache, RateLimited, CACHE_FILE  # noqa: F401 - Api is re-exported for callers and tests
 
 
 LABELS = {
@@ -97,9 +97,10 @@ def parse_scorecard(payload) -> float | None:
     return float(score)
 
 
-def fetch_scorecard(owner: str, repo: str, timeout: float = 15) -> float | None:
+def fetch_scorecard(owner: str, repo: str, timeout: float = 15, commit: str = "") -> float | None:
     """Public Scorecard API, no token. 404 (not scanned yet), timeouts and bad JSON all mean 'no score': never fails the build."""
-    req = urllib.request.Request(f"{SCORECARD_API}/{owner}/{repo}", headers={"Accept": "application/json", "User-Agent": "profile-readme-builder"})
+    query = f"?commit={commit}" if commit else ""
+    req = urllib.request.Request(f"{SCORECARD_API}/{owner}/{repo}{query}", headers={"Accept": "application/json", "User-Agent": "profile-readme-builder"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             return parse_scorecard(json.load(resp))
@@ -109,6 +110,25 @@ def fetch_scorecard(owner: str, repo: str, timeout: float = 15) -> float | None:
     except (urllib.error.URLError, TimeoutError, OSError, ValueError) as exc:
         print(f"::warning::scorecard {repo}: {exc}", file=sys.stderr)
     return None
+
+
+def latest_scorecard(owner: str, repo: str, branch: str, api: Api, cache: KeyedCache | None) -> float | None:
+    """The newest published score.
+
+    Without a commit the API answers 404 until the newest commit of the default branch has been scanned. This profile
+    gets a generated commit every hour that nobody scans, so ask for the last scanned commit next, then reuse the last known score."""
+    score = fetch_scorecard(owner, repo)
+    if score is None and not api.lite:
+        found = api.try_get(f"/repos/{owner}/{repo}/actions/workflows/scorecard.yml/runs?branch={branch}&status=success&per_page=1") or {}
+        for run in found.get("workflow_runs", [])[:1]:
+            score = fetch_scorecard(owner, repo, commit=run["head_sha"])
+    if cache is None:
+        return score
+    if score is None:
+        known = cache.get("scorecard", repo, "last")
+        return None if known is MISS else known
+    cache.put("scorecard", repo, "last", score)
+    return score
 
 
 def scorecard_cell(owner: str, repo: str, score: float | None, lang: str = "en") -> str:
@@ -138,6 +158,7 @@ class Data:
     security: dict[str, dict] = field(default_factory=dict)          # repo -> dependabot, codeql, workflows, uses, pinned
     protection: dict[str, bool | None] = field(default_factory=dict)  # repo -> default branch enforces required status checks (None: unknown); excepted repos are left out
     scorecards: dict[str, float | None] = field(default_factory=dict)  # repo -> OpenSSF Scorecard score (0-10), None when not published yet
+    own_scorecard: float | None = None  # score of the profile repository itself
 
 
 NOT_CI = re.compile(r"dependabot|release|deploy|pages|crowdin|validate|nightly|daily", re.I)
@@ -403,10 +424,13 @@ def collect(config: dict, api: Api, today: date | None = None, cache: KeyedCache
             print(f"::warning::thumbnail {item['repo']}/{item['image']} is older than the app; card gets a placeholder", file=sys.stderr)
             continue
         data.thumbs[item["repo"]] = item["image"]
+    branches = {r["name"]: r.get("default_branch", "main") for r in repos}
     if config.get("scorecard_column", True):  # one request per featured repo to the public Scorecard API
         names = [i["repo"] for i in config["featured"]]
         with ThreadPoolExecutor(max_workers=4) as pool:
-            data.scorecards = dict(zip(names, pool.map(lambda n: fetch_scorecard(owner, n), names)))
+            data.scorecards = dict(zip(names, pool.map(lambda n: latest_scorecard(owner, n, branches.get(n, "main"), api, cache), names)))
+    if config.get("scorecard_badge"):
+        data.own_scorecard = latest_scorecard(owner, owner, branches.get(owner, "main"), api, cache)
     found = {"items": []} if api.lite else api.try_get(f"/search/issues?q=author:{owner}+type:pr+is:merged+-user:{owner}&per_page=10", {"items": []})
     data.contribs = [{"repo": i["repository_url"].rsplit("/repos/", 1)[-1], "title": i["title"], "url": i["html_url"], "date": (i.get("closed_at") or "")[:10]} for i in found.get("items", [])]
     data.search_ok = "search" not in api.resource_limited
@@ -1001,6 +1025,8 @@ def art_files(config: dict, data: Data, root: Path, thumbs: dict, today: date, s
             files[out["activity"]] = build_art.activity_svg(data.commit_dates if data.commit_dates is not None else [c["date"] for c in data.commits], data.release_dates, today, lab["activity"], lab["commits"], lab["releases"])
     roles = config.get("roles") or ["Kotlin dev", "Linux tinkerer", "Claude pair-programmer"]
     files["img/tagline.svg"] = build_art.tagline_svg(roles)
+    if config.get("scorecard_badge") and data.own_scorecard is not None:  # no score at all: the last good image stays
+        files[config["scorecard_badge"]] = build_art.scorecard_badge_svg(data.own_scorecard)
     released = sorted(((rel["published"], name, rel["tag"]) for name, rel in data.releases.items() if rel), reverse=True)
     last = max((c["date"] for c in data.commits), default=None) or max((p for p in pushed.values() if p), default=None)
     facts = dict(repos=len(listed), released=len(released), latest=f"{released[0][1]} {released[0][2]}" if released else "-", last_push=build_art.relative_days(last, today) if last else "-")

@@ -14,7 +14,7 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <a href="https://www.youtube.com/@QTechCore"><img src="https://img.shields.io/badge/YouTube-QTechCore-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="QTechCore on YouTube"/></a>
 <a href="https://steamcommunity.com/profiles/76561198808144034/"><img src="https://img.shields.io/badge/Steam-1b2838?style=for-the-badge&logo=steam&logoColor=white" alt="Steam"/></a>
 <a href="#-nullpointer-studio"><img src="https://img.shields.io/badge/Google_Play-coming_soon-414141?style=for-the-badge&logo=google-play&logoColor=white" alt="NullPointer Studio: coming soon on Google Play"/></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/pi0trdotsys"><img src="https://img.shields.io/ossf-scorecard/github.com/pi0trdotsys/pi0trdotsys?style=for-the-badge&label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard"/></a>
+<a href="https://github.com/pi0trdotsys/pi0trdotsys/actions/workflows/scorecard.yml"><img src="img/scorecard.svg" alt="OpenSSF Scorecard"/></a>
 
 <div align="center">
   <img width="860" src="img/tagline.svg" alt="Typing animation with my roles" />
