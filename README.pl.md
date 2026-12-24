@@ -31,25 +31,34 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />
-    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: Szpila: today's habits, pioogle-discover: news feed, PiterDrop: send and inbox, GLITCHLAB: glitch effect on a photo" />
+    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: Szpila: today's habits, pioogle-discover: news feed, PiterDrop: send and inbox, Złotówka: spending dashboard, Goal-Weaver: today's step towards the main goal" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/GLITCHLAB">GLITCHLAB</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/Zlotowka-OS">Zlotowka-OS</a> · <a href="https://github.com/pi0trdotsys/Goal-Weaver">Goal-Weaver</a></sub>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-2.png" />
-    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Homebrew-Weather: terminal-style weather, Retro-Stamp-Studio: stamp editor, Power-Nap-Studio: a nap in progress, Cyber-Guesser: a Python question" />
+    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Homebrew-Weather: terminal-style weather, Retro-Stamp-Studio: stamp editor, Power-Nap-Studio: a nap in progress, Cyber-Guesser: a Python question, GLITCHLAB: glitch effect on a photo" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/Cyber-Guesser">Cyber-Guesser</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/Cyber-Guesser">Cyber-Guesser</a> · <a href="https://github.com/pi0trdotsys/GLITCHLAB">GLITCHLAB</a></sub>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-3.png" />
-    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: cutline: video editor with a timeline, phonk-drift-studio: browser studio on a phone" />
+    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: Fuel-Log: range, statistics and settings" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/Fuel-Log">Fuel-Log</a></sub>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
+    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: cutline: video editor with a timeline, phonk-drift-studio: browser studio on a phone" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/cutline">cutline</a> · <a href="https://github.com/pi0trdotsys/phonk-drift-studio">phonk-drift-studio</a></sub>
@@ -57,8 +66,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
-    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: cyborgboard: glide typing, Bez Filtra AI: private chat with a local model, YT-Downloader-Web: a download in progress" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-5.png" />
+    <img width="860" src="img/screens-5-light.png" alt="Zrzuty ekranu: cyborgboard: glide typing, Bez Filtra AI: private chat with a local model, YT-Downloader-Web: a download in progress" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/cyborgboard">cyborgboard</a> · <a href="https://github.com/pi0trdotsys/Bez-Filtra-AI">Bez-Filtra-AI</a> · <a href="https://github.com/pi0trdotsys/YT-Downloader-Web">YT-Downloader-Web</a></sub>
@@ -66,8 +75,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-5.png" />
-    <img width="860" src="img/screens-5-light.png" alt="Zrzuty ekranu: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-6.png" />
+    <img width="860" src="img/screens-6-light.png" alt="Zrzuty ekranu: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/voidwalker">voidwalker</a> · <a href="https://github.com/pi0trdotsys/clawd-claw-meter">clawd-claw-meter</a></sub>
@@ -88,11 +97,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/3c127d563218e49ec5c7baf6ef9d8f9ebb679f3c) - feat: Polish and English interface (2026-12-24)
-- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/0147836c7e94f30d2338ed78518368a4d5373ac9) - test: skip translated elements without rewriting the markup (2026-12-24)
-- 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/9d255d26fee556d5f38d3eeaf00e22cf2c43ff75) - feat: show the messages in Polish or English (2026-12-24)
-- 🔧 [**My-YouTube-Subs-Widget**](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/commit/b695d64ff76945bd429c822b20276c9a350cfbd7) - feat: Polish and English interface (2026-12-24)
-- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/0167ab8e9f262d30970684ca4edfade5f43f9ea8) - docs: English and Polish READMEs, drawings and changelog entry (2026-12-24)
+- 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/dea21d6b3d8b8397782dbb15b878c50579d4c0f9) - feat: messages in Polish with IBETA_LANG=pl (2026-12-24)
+- 🔧 [**Push-Pal**](https://github.com/pi0trdotsys/Push-Pal/commit/149d6e11314455ffb02140397b51c6eb18374c50) - test: check on a device that the widget speaks the language of the app (2026-12-24)
+- 🔧 [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer/commit/d1ee98e4bdcc49e3f492f3905976ea67763660b9) - feat: messages in English with INTERCITY_LANG=en (2026-12-24)
+- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/727efdd39d6a1be1cdac4d7f8d75d126a6dae940) - fix(android): keep tab names on one line and switches inside the card (2026-12-24)
+- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/52550280d3dc87360def2e2abc41ce27b8496a54) - docs: English file names in the English screenshots (2026-12-24)
 <!-- NOW:END -->
 
 </details>
@@ -125,7 +134,7 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 | [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.78](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.78) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.78/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Piterfy-Android "OpenSSF Scorecard") |
 | [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | [7.1](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/PiterDrop "OpenSSF Scorecard") |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions. | Python · CI | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) | [8.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/iBetaBot "OpenSSF Scorecard") |
-| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.1/kropi-hydration-v1.17.1.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [6.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
+| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.18.0](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.18.0) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.18.0/kropi-hydration-v1.18.0.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [7.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
 | [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami. | TypeScript · Capacitor | [v2.24.0](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0) · [APK](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk) | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) | [7.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Glow-Habit-Widget "OpenSSF Scorecard") |
 | [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida. | TypeScript · Capacitor | [v1.2.0](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0) · [APK](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk) | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) | [7.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Retro-Stamp-Studio "OpenSSF Scorecard") |
 | [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl. | Python | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) | [7.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Intercity-Sniffer "OpenSSF Scorecard") |
