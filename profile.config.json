@@ -243,9 +243,14 @@
       "alt": "PiterDrop: send and inbox"
     },
     {
-      "repo": "GLITCHLAB",
-      "path": "docs/screenshots/app-mobile.png",
-      "alt": "GLITCHLAB: glitch effect on a photo"
+      "repo": "Zlotowka-OS",
+      "path": "docs/screenshots/en/02-dashboard.png",
+      "alt": "Złotówka: spending dashboard"
+    },
+    {
+      "repo": "Goal-Weaver",
+      "path": "docs/screenshots/en/today.png",
+      "alt": "Goal-Weaver: today's step towards the main goal"
     }
   ],
   "screenshot_groups": [
@@ -271,6 +276,21 @@
           "repo": "Cyber-Guesser",
           "path": "docs/screenshots/question.png",
           "alt": "Cyber-Guesser: a Python question"
+        },
+        {
+          "repo": "GLITCHLAB",
+          "path": "docs/screenshots/en/app-mobile.png",
+          "alt": "GLITCHLAB: glitch effect on a photo"
+        }
+      ]
+    },
+    {
+      "name": "In the car",
+      "shots": [
+        {
+          "repo": "Fuel-Log",
+          "path": "docs/screens/phone.en.png",
+          "alt": "Fuel-Log: range, statistics and settings"
         }
       ]
     },
