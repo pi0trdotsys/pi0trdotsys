@@ -83,7 +83,7 @@
       "text": "Snore recorder & sleep analysis app.",
       "stack": "Kotlin",
       "text_pl": "Rejestrator chrapania i analiza snu.",
-      "image": "docs/screens/raport.png"
+      "image": "docs/screens/noc-nasluch.png"
     },
     {
       "repo": "voidwalker",
@@ -107,7 +107,7 @@
       "text": "Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds.",
       "stack": "Kotlin",
       "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania.",
-      "image": "docs/images/device/programmer-layout.png"
+      "image": "docs/images/glide-typing.png"
     },
     {
       "repo": "pioogle-discover",
@@ -229,6 +229,21 @@
   "latest_count": 5,
   "screenshots": [
     {
+      "repo": "Zlotowka-OS",
+      "path": "docs/screenshots/02-dashboard.png",
+      "alt": "Złotówka: spending dashboard"
+    },
+    {
+      "repo": "Goal-Weaver",
+      "path": "docs/assets/screens/01-dzis.png",
+      "alt": "Goal-Weaver: today's step towards the main goal"
+    },
+    {
+      "repo": "Glow-Habit-Widget",
+      "path": "docs/screenshots/en/today.png",
+      "alt": "Szpila: today's habits"
+    },
+    {
       "repo": "pioogle-discover",
       "path": "docs/screenshots/en/03-feed.png",
       "alt": "pioogle-discover: news feed"
@@ -237,21 +252,6 @@
       "repo": "PiterDrop",
       "path": "docs/screenshots/mobile-en-inbox.png",
       "alt": "PiterDrop: send and inbox"
-    },
-    {
-      "repo": "Hydration-Buddy",
-      "path": "docs/screenshots/app-today.png",
-      "alt": "Kropi: water tracker"
-    },
-    {
-      "repo": "Chrapak",
-      "path": "docs/screens/raport.png",
-      "alt": "Chrapak: morning sleep report"
-    },
-    {
-      "repo": "Homebrew-Weather",
-      "path": "docs/img/app.png",
-      "alt": "Homebrew-Weather: terminal-style weather"
     }
   ],
   "screenshot_groups": [
@@ -260,8 +260,8 @@
       "shots": [
         {
           "repo": "Piterfy-Android",
-          "path": "docs/screenshots/android-home.png",
-          "alt": "Piterfy: home"
+          "path": "docs/screenshots/android-podcasty.png",
+          "alt": "Piterfy: podcasts"
         },
         {
           "repo": "Piterfy-Android",
@@ -269,19 +269,14 @@
           "alt": "Piterfy: player"
         },
         {
-          "repo": "Glow-Habit-Widget",
-          "path": "docs/screenshots/en/today.png",
-          "alt": "Szpila: today's habits"
+          "repo": "Chrapak",
+          "path": "docs/screens/noc-nasluch.png",
+          "alt": "Chrapak: listening for snoring at night"
         },
         {
-          "repo": "Power-Nap-Studio",
-          "path": "docs/screenshots/en/home.png",
-          "alt": "Power-Nap-Studio: nap timer"
-        },
-        {
-          "repo": "Push-Pal",
-          "path": "docs/screenshots/dzis-v2.jpg",
-          "alt": "Push-Pal: today's push-ups"
+          "repo": "Homebrew-Weather",
+          "path": "docs/img/app.png",
+          "alt": "Homebrew-Weather: terminal-style weather"
         }
       ]
     },
@@ -289,39 +284,49 @@
       "name": "More Android apps",
       "shots": [
         {
+          "repo": "Fuel-Log",
+          "path": "docs/screens/phone.png",
+          "alt": "Fuel-Log: range, statistics and settings"
+        },
+        {
           "repo": "Retro-Stamp-Studio",
           "path": "docs/screenshots/interface.png",
           "alt": "Retro-Stamp-Studio: stamp editor"
-        },
-        {
-          "repo": "cyborgboard",
-          "path": "docs/images/device/programmer-layout.png",
-          "alt": "cyborgboard: programmer keyboard layout"
         }
       ]
     },
     {
-      "name": "Web, PWA and tools",
+      "name": "Keyboard and timers",
       "shots": [
+        {
+          "repo": "cyborgboard",
+          "path": "docs/images/glide-typing.png",
+          "alt": "cyborgboard: glide typing in Polish"
+        },
+        {
+          "repo": "Power-Nap-Studio",
+          "path": "docs/screenshots/en/napping.png",
+          "alt": "Power-Nap-Studio: a nap in progress"
+        },
         {
           "repo": "phonk-drift-studio",
           "path": "docs/screenshots/en/08-phone.png",
           "alt": "phonk-drift-studio: browser studio on a phone"
+        }
+      ]
+    },
+    {
+      "name": "Web apps",
+      "shots": [
+        {
+          "repo": "Bez-Filtra-AI",
+          "path": "docs/screenshot-chat-dark.png",
+          "alt": "Bez Filtra AI: private chat with a local model"
         },
         {
-          "repo": "GLITCHLAB",
-          "path": "docs/screenshots/app-mobile.png",
-          "alt": "GLITCHLAB: photo lab"
-        },
-        {
-          "repo": "System-Stats-Widget",
-          "path": "docs/screenshots/android-widget.png",
-          "alt": "System-Stats-Widget: device vitals"
-        },
-        {
-          "repo": "YT-Downloader-Exe",
-          "path": "img/gui-ready.png",
-          "alt": "YT-Downloader-Exe: download window"
+          "repo": "YT-Downloader-Web",
+          "path": "docs/screenshots/app.png",
+          "alt": "YT-Downloader-Web: a download in progress"
         }
       ]
     }
