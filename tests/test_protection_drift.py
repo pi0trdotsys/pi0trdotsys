@@ -96,6 +96,19 @@ def test_lint_checks_must_report_but_a_repo_may_name_its_own_job():
     assert p.check_repo("me", repo("A"), None, own) == []
 
 
+def test_a_required_name_with_an_unexpanded_expression_is_reported_even_when_it_reports():
+    # a skipped matrix job reports its raw name, so the check looks alive; once the matrix runs, the names differ and the pull request waits forever
+    raw = "Python (server, ${{ matrix.variant }})"
+    for runs in ({"s1": ["CI", raw, *LINT]}, {"s1": ["CI", "Python (server, slim)", *LINT]}):
+        out = p.check_repo("me", repo("A"), None, FakeApi([], {"A": branch(contexts=("CI", raw, *LINT))}, runs))
+        assert [k for k, _ in out] == ["unexpanded name"] and raw in out[0][1]
+
+
+def test_only_the_repos_with_bot_commits_on_main_are_excepted():
+    config = Path(__file__).resolve().parent.parent / "profile.config.json"
+    assert p.load_exceptions(config) == {"pi0trdotsys", "ibetabot"}
+
+
 def test_scan_skips_exceptions_archived_and_forks_and_collects_errors():
     repos = [repo("A"), repo("Bots"), repo("Old", archived=True), repo("Fork", fork=True), repo("Gone"), repo("Open")]
     api = FakeApi(repos, {"A": branch(), "Bots": 500, "Gone": 404, "Open": branch(protected=False)}, GOOD)

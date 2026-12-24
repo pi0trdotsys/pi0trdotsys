@@ -3,9 +3,10 @@ name: Protection drift
 # Once a day: read the default branch of every public repo (GET /repos/{o}/{r}/branches/{b} is public data, it
 # lists the required status checks) and keep one issue ("Branch protection drift") that names the repos whose
 # protection or required checks drifted: no protection, no required checks, a required check that no longer
-# reports (renamed job), or lint / actionlint and lint / zizmor missing. Repos in profile.config.json
-# "protection_exceptions" (bots push to main there) are skipped. About 2 requests per repo, so ~110 of the hourly
-# 1000; the scan stops early when fewer than 250 are left. No secrets beyond the built-in token.
+# reports (renamed job) or that was saved with a literal "${{" in its name, or lint / actionlint and lint / zizmor
+# missing. Repos in profile.config.json "protection_exceptions" (bots push to main there) are skipped. About 2 requests
+# per repo, so ~160 of the hourly 1000; the scan stops early when fewer than 250 are left. No secrets beyond the
+# built-in token.
 
 on:
   schedule:

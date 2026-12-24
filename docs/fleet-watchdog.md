@@ -11,8 +11,8 @@ The `Fleet watchdog` workflow (`.github/workflows/fleet-watchdog.yml`, every 6 h
 
 The `Protection drift` workflow (`.github/workflows/protection-drift.yml`, daily and on manual dispatch) keeps the required status checks from rotting silently. It runs `scripts/protection_drift.py` (standard library, built-in `GITHUB_TOKEN`, no admin token): the public `GET /repos/{owner}/{repo}/branches/{branch}` answer already carries `protected` and the required check names.
 
-- **What is reported:** no protection, protection without required checks, a required check that none of the newest 3 default-branch commits or the 2 newest pull requests reports (a renamed job would block every merge), and `lint / actionlint` or `lint / zizmor` not reporting on the default branch.
-- **Exceptions:** repos listed in `protection_exceptions` in `profile.config.json` (bots push to main there) are skipped and cost no requests.
+- **What is reported:** no protection, protection without required checks, a required check that none of the newest 3 default-branch commits or the 2 newest pull requests reports (a renamed job would block every merge), a required check whose name contains a literal `${{` (only a skipped matrix job reports that raw name, so a pull request that runs the matrix waits forever), and `lint / actionlint` or `lint / zizmor` not reporting on the default branch.
+- **Exceptions:** repos listed in `protection_exceptions` in `profile.config.json` are skipped and cost no requests. Only repos where a bot commits straight to main belong there: this one (the README refresh) and `iBetaBot` (the state of the bot).
 - **The alert:** one issue titled `Branch protection drift`, opened, updated in place and closed like the fleet watchdog issue. Unreadable repos never close it, and a low API budget (under 250 core requests left) skips the scan.
 - **The tile:** `img/security.svg` shows how many of the expected repos enforce required checks. It comes from the README build (one request per repo per UTC day, cached) and is left out until every repo answered.
 - **Dry run:** `GITHUB_TOKEN=$(gh auth token) python scripts/protection_drift.py --dry-run`.

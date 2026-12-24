@@ -8,7 +8,9 @@ Detects, for each public repo that is not listed in profile.config.json "protect
   1. no branch protection, or protection without required status checks;
   2. a required check name that no check run of the newest default-branch commits or pull requests reports any more (rename drift:
      the pull request would wait forever for a check that never comes);
-  3. `lint / actionlint` or `lint / zizmor` not reporting on the default branch.
+  3. a required check name that still contains a literal `${{` (a matrix job): GitHub reports that raw name only while the job is
+     skipped, so once the job really runs the pull request waits for a name that never comes;
+  4. `lint / actionlint` or `lint / zizmor` not reporting on the default branch.
 
 Standard library only; about two requests per repo, plus a few for repos with a suspect result.
 Usage: protection_drift.py [--owner NAME] [--issue-repo OWNER/REPO] [--config FILE] [--dry-run]
@@ -26,7 +28,8 @@ import fleet_watchdog as fw
 
 TITLE = "Branch protection drift"
 LINT_CHECKS = ("lint / actionlint", "lint / zizmor")
-MIN_REMAINING = 250  # core requests that must be left before the scan starts; a full scan needs about 120
+MIN_REMAINING = 250  # core requests that must be left before the scan starts; a full scan needs about 160
+UNEXPANDED = "${{"   # an expression that GitHub never filled in, e.g. "Tests (${{ matrix.variant }})"
 HISTORY = 3          # newest commits whose check runs count as "still reported" (a docs-only commit may skip a path-filtered workflow)
 
 
@@ -75,6 +78,10 @@ def check_repo(owner, repo, token, get=fw.api):
         problems.append(("no protection", f"`{default}` is not protected"))
     elif not required:
         problems.append(("no required checks", f"`{default}` is protected but requires no status checks"))
+    raw = [c for c in required if UNEXPANDED in c]  # wrong whether or not it reports right now
+    problems += [("unexpanded name", f"required `{c}` contains a literal `{UNEXPANDED}`: only a skipped matrix job reports that name") for c in raw]
+    required = [c for c in required if c not in raw]
+
     def suspect(seen):
         return any(c not in seen for c in required) or not all(lint_reports(c, seen) for c in LINT_CHECKS)
 
