@@ -22,7 +22,8 @@
       "name": "Piterfy",
       "text": "Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs)",
       "stack": "Kotlin · Web",
-      "text_pl": "Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs)"
+      "text_pl": "Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs)",
+      "image": "docs/screenshots/en/android-home.png"
     },
     {
       "repo": "PiterDrop",
@@ -67,7 +68,8 @@
       "name": "Intercity-Sniffer",
       "text": "Unofficial watchdog for free seats on intercity.pl trains.",
       "stack": "Python",
-      "text_pl": "Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl."
+      "text_pl": "Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl.",
+      "image": "docs/screenshots/report-en.png"
     },
     {
       "repo": "Homebrew-Weather",
@@ -228,6 +230,11 @@
   "latest_count": 5,
   "screenshots": [
     {
+      "repo": "Piterfy-Android",
+      "path": "docs/screenshots/en/android-home.png",
+      "alt": "Piterfy: home screen with the DJ and the music library"
+    },
+    {
       "repo": "Glow-Habit-Widget",
       "path": "docs/screenshots/en/today.png",
       "alt": "Szpila: today's habits"
@@ -236,11 +243,6 @@
       "repo": "pioogle-discover",
       "path": "docs/screenshots/en/03-feed.png",
       "alt": "pioogle-discover: news feed"
-    },
-    {
-      "repo": "PiterDrop",
-      "path": "docs/screenshots/mobile-en-inbox.png",
-      "alt": "PiterDrop: send and inbox"
     },
     {
       "repo": "Zlotowka-OS",
@@ -254,6 +256,31 @@
     }
   ],
   "screenshot_groups": [
+    {
+      "name": "Music, training and files",
+      "shots": [
+        {
+          "repo": "Piterfy-Android",
+          "path": "docs/screenshots/en/android-player.png",
+          "alt": "Piterfy: player"
+        },
+        {
+          "repo": "Piterfy-Android",
+          "path": "docs/screenshots/en/android-library.png",
+          "alt": "Piterfy: library"
+        },
+        {
+          "repo": "Push-Pal",
+          "path": "docs/screenshots/en/today.png",
+          "alt": "Push-Pal: today's workout"
+        },
+        {
+          "repo": "PiterDrop",
+          "path": "docs/screenshots/mobile-en-inbox.png",
+          "alt": "PiterDrop: send and inbox"
+        }
+      ]
+    },
     {
       "name": "More Android apps",
       "shots": [
