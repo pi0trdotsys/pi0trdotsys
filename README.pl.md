@@ -31,46 +31,37 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />
-    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: Złotówka: spending dashboard, Goal-Weaver: today's step towards the main goal, Szpila: today's habits, pioogle-discover: news feed, PiterDrop: send and inbox" />
+    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: Szpila: today's habits, pioogle-discover: news feed, PiterDrop: send and inbox, GLITCHLAB: glitch effect on a photo" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Zlotowka-OS">Zlotowka-OS</a> · <a href="https://github.com/pi0trdotsys/Goal-Weaver">Goal-Weaver</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/GLITCHLAB">GLITCHLAB</a></sub>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-2.png" />
-    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Piterfy: podcasts, Piterfy: player, Chrapak: listening for snoring at night, Homebrew-Weather: terminal-style weather" />
+    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Homebrew-Weather: terminal-style weather, Retro-Stamp-Studio: stamp editor, Power-Nap-Studio: a nap in progress, Cyber-Guesser: a Python question" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Chrapak">Chrapak</a> · <a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/Cyber-Guesser">Cyber-Guesser</a></sub>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-3.png" />
-    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: Fuel-Log: range, statistics and settings, Retro-Stamp-Studio: stamp editor" />
+    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: cutline: video editor with a timeline, phonk-drift-studio: browser studio on a phone" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Fuel-Log">Fuel-Log</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/cutline">cutline</a> · <a href="https://github.com/pi0trdotsys/phonk-drift-studio">phonk-drift-studio</a></sub>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
-    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: cyborgboard: glide typing in Polish, Power-Nap-Studio: a nap in progress, phonk-drift-studio: browser studio on a phone" />
+    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/cyborgboard">cyborgboard</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/phonk-drift-studio">phonk-drift-studio</a></sub>
-</div>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-5.png" />
-    <img width="860" src="img/screens-5-light.png" alt="Zrzuty ekranu: Bez Filtra AI: private chat with a local model, YT-Downloader-Web: a download in progress" />
-  </picture>
-  <br />
-  <sub><a href="https://github.com/pi0trdotsys/Bez-Filtra-AI">Bez-Filtra-AI</a> · <a href="https://github.com/pi0trdotsys/YT-Downloader-Web">YT-Downloader-Web</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/voidwalker">voidwalker</a> · <a href="https://github.com/pi0trdotsys/clawd-claw-meter">clawd-claw-meter</a></sub>
 </div>
 <!-- SHOTS:END -->
 
@@ -88,11 +79,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**Passgen**](https://github.com/pi0trdotsys/Passgen/commit/8cf568bde3d5011662f0e07a43901eb83c1cc9bd) - docs: bring the README to the common layout (2026-12-24)
-- 🔧 [**cutline**](https://github.com/pi0trdotsys/cutline/commit/9dbb8098985c058a4644df341d97b4c021e79d08) - feat: animated start screen with the studio logo (0.17.0) (2026-12-24)
-- 🔧 [**Glimmerlings**](https://github.com/pi0trdotsys/Glimmerlings/commit/2e997c5a887c38fd7fd79f6d3e4db1ce9d9a422e) - docs: explain why evolution does not get far yet (2026-12-24)
-- 🔧 [**System-Stats-Widget**](https://github.com/pi0trdotsys/System-Stats-Widget/commit/39472326468e13221d5c91a1c6167cb4443047c1) - fix: keep the widget's warnings from being cut off (2026-12-24)
-- 🔧 [**ThinkPad-Red-Dot-HUD**](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD/commit/e9b03dcdde8d2197a0fbb06d5cad050c72c051d5) - docs: say how to start window tiling (2026-12-24)
+- 🔧 [**Zlotowka-OS**](https://github.com/pi0trdotsys/Zlotowka-OS/commit/fea940c2f1ea8f603e4d930de6a305938f2e01a4) - docs: describe the start screen more precisely (2026-12-24)
+- 🔧 [**PDF-to-Audio-Exe**](https://github.com/pi0trdotsys/PDF-to-Audio-Exe/commit/d81466864215df5041178572a404d071892680eb) - feat: animated start screen with the studio logo (2026-12-24)
+- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/af3b1d767dc88b91b2cf134cec28aeaaff1b62da) - docs: bring the README to the common layout (2026-12-24)
+- 🔧 [**Number-System-Converter-Qt**](https://github.com/pi0trdotsys/Number-System-Converter-Qt/commit/e700368782700b8de248bc4b61a1e92204394526) - feat: animated start screen with the studio logo (2026-12-24)
+- 🔧 [**Checkers-Python-Tkinter**](https://github.com/pi0trdotsys/Checkers-Python-Tkinter/commit/64d678f9337465e6b40c0d98be39022d2ccd6917) - feat: add a title animation and the studio logo (2026-12-24)
 <!-- NOW:END -->
 
 </details>
@@ -123,18 +114,18 @@ Co naprawdę buduję, uruchamiam i obserwuję:
 | Projekt | Co to jest | Stos | Wersja | CI | Scorecard |
 | :-- | :-- | :-- | :-- | :-- | :-: |
 | [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Osobista biblioteka muzyki, podcastów i radia na Androida i web, oparta na Navidrome. Dokumentacja: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.78](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.78) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.78/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Piterfy-Android "OpenSSF Scorecard") |
-| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | [6.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/PiterDrop "OpenSSF Scorecard") |
-| [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions. | Python · CI | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) | [7.7](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/iBetaBot "OpenSSF Scorecard") |
-| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.1/kropi-hydration-v1.17.1.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [6.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
-| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami. | TypeScript · Capacitor | [v2.24.0](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0) · [APK](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk) | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) | [6.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Glow-Habit-Widget "OpenSSF Scorecard") |
-| [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida. | TypeScript · Capacitor | [v1.2.0](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0) · [APK](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk) | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) | [7.2](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Retro-Stamp-Studio "OpenSSF Scorecard") |
-| [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl. | Python | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) | [7.7](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Intercity-Sniffer "OpenSSF Scorecard") |
+| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | Wysyłanie plików w stylu AirDrop przez Tailscale, self-hosted z copyparty, instalowalne jako PWA. | JavaScript · PWA | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | - |
+| [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Watchdog wersji beta i RC firmware'u Apple, który na bieżąco wysyła nowe buildy na Telegram. Działa na GitHub Actions. | Python · CI | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) | [8.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/iBetaBot "OpenSSF Scorecard") |
+| [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline'owy tracker wody na Androida z planem. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.1/kropi-hydration-v1.17.1.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | - |
+| [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline'owy tracker nawyków ze złośliwym kotem, seriami i widgetami. | TypeScript · Capacitor | [v2.24.0](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0) · [APK](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk) | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) | - |
+| [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio) | Wypalaj retro znaczniki czasu (film / VHS / aparat cyfrowy) na zdjęciach. Aplikacja web + APK na Androida. | TypeScript · Capacitor | [v1.2.0](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/tag/v1.2.0) · [APK](https://github.com/pi0trdotsys/Retro-Stamp-Studio/releases/download/v1.2.0/LUMA-dateback-v1.2.0-release-signed.apk) | [![CI](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Retro-Stamp-Studio/actions/workflows/ci.yml) | [7.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Retro-Stamp-Studio "OpenSSF Scorecard") |
+| [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer) | Nieoficjalny watchdog wolnych miejsc w pociągach intercity.pl. | Python | akt. 2026-12-24 | [![CI](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Intercity-Sniffer/actions/workflows/tests.yml) | [7.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Intercity-Sniffer "OpenSSF Scorecard") |
 | [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather) | Aplikacja i widget pogodowy na Androida w stylu terminala, z pikselowymi ikonami i poświatą CRT. | Kotlin | [v0.6.0-beta.39](https://github.com/pi0trdotsys/Homebrew-Weather/releases/tag/v0.6.0-beta.39) · [APK](https://github.com/pi0trdotsys/Homebrew-Weather/releases/download/v0.6.0-beta.39/homebrew-weather-v0.6.0-beta.39.apk) | [![CI](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Homebrew-Weather/actions/workflows/ci.yml) | [5.8](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Homebrew-Weather "OpenSSF Scorecard") |
 | [**Chrapak**](https://github.com/pi0trdotsys/Chrapak) | Rejestrator chrapania i analiza snu. | Kotlin | [v1.10.0](https://github.com/pi0trdotsys/Chrapak/releases/tag/v1.10.0) · [APK](https://github.com/pi0trdotsys/Chrapak/releases/download/v1.10.0/chrapak-1.10.0.apk) | [![CI](https://github.com/pi0trdotsys/Chrapak/actions/workflows/android-ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Chrapak/actions/workflows/android-ci.yml) | [5.4](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Chrapak "OpenSSF Scorecard") |
 | [**voidwalker**](https://github.com/pi0trdotsys/voidwalker) | Własny tryb ciemny dla Chrome i Thorium: 11 wersji kolorystycznych, dwa silniki, ustawienia per strona. | JavaScript | [v1.1.0](https://github.com/pi0trdotsys/voidwalker/releases/tag/v1.1.0) · [ZIP](https://github.com/pi0trdotsys/voidwalker/releases/download/v1.1.0/voidwalker-1.1.0.zip) | [![CI](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/voidwalker/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/voidwalker "OpenSSF Scorecard") |
-| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Nieoficjalny pikselowy krab do desktopowej aplikacji Claude, który pilnuje zużycia: tokeny, limity, koszt, porady dopasowane do pracy i dbanie o siebie. PL + EN, 4 kolory. | JavaScript | [v0.12.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.12.0) · [ZIP](https://github.com/pi0trdotsys/clawd-claw-meter/releases/download/v0.12.0/Install-ClawMeter-macOS.zip) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/clawd-claw-meter "OpenSSF Scorecard") |
-| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania. | Kotlin | [v0.6.1](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.1) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.6.1/CyborgBoard-0.6.1.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) | [6.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/cyborgboard "OpenSSF Scorecard") |
-| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.20.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.20.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.20.0-beta/pioogle-discover-v0.20.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) | [5.8](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/pioogle-discover "OpenSSF Scorecard") |
+| [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter) | Nieoficjalny pikselowy krab do desktopowej aplikacji Claude, który pilnuje zużycia: tokeny, limity, koszt, porady dopasowane do pracy i dbanie o siebie. PL + EN, 4 kolory. | JavaScript | [v0.12.0](https://github.com/pi0trdotsys/clawd-claw-meter/releases/tag/v0.12.0) · [ZIP](https://github.com/pi0trdotsys/clawd-claw-meter/releases/download/v0.12.0/Install-ClawMeter-macOS.zip) | [![CI](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/clawd-claw-meter/actions/workflows/ci.yml) | - |
+| [**cyborgboard**](https://github.com/pi0trdotsys/cyborgboard) | Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania. | Kotlin | [v0.6.1](https://github.com/pi0trdotsys/cyborgboard/releases/tag/v0.6.1) · [APK](https://github.com/pi0trdotsys/cyborgboard/releases/download/v0.6.1/CyborgBoard-0.6.1.apk) | [![CI](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/cyborgboard/actions/workflows/android.yml) | - |
+| [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover) | Lepsza wersja kanału Google Discover. | TypeScript | [v0.20.0-beta](https://github.com/pi0trdotsys/pioogle-discover/releases/tag/v0.20.0-beta) · [APK](https://github.com/pi0trdotsys/pioogle-discover/releases/download/v0.20.0-beta/pioogle-discover-v0.20.0-beta.apk) | [![CI](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/pioogle-discover/actions/workflows/ci.yml) | [6.8](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/pioogle-discover "OpenSSF Scorecard") |
 <!-- FEATURED:END -->
 
 <details>
