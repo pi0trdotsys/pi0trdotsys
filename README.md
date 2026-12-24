@@ -88,11 +88,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/3c127d563218e49ec5c7baf6ef9d8f9ebb679f3c) - feat: Polish and English interface (2026-12-24)
+- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/0147836c7e94f30d2338ed78518368a4d5373ac9) - test: skip translated elements without rewriting the markup (2026-12-24)
+- 🔧 [**EDSR-Upscaling**](https://github.com/pi0trdotsys/EDSR-Upscaling/commit/9d255d26fee556d5f38d3eeaf00e22cf2c43ff75) - feat: show the messages in Polish or English (2026-12-24)
+- 🔧 [**My-YouTube-Subs-Widget**](https://github.com/pi0trdotsys/My-YouTube-Subs-Widget/commit/b695d64ff76945bd429c822b20276c9a350cfbd7) - feat: Polish and English interface (2026-12-24)
 - 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/0167ab8e9f262d30970684ca4edfade5f43f9ea8) - docs: English and Polish READMEs, drawings and changelog entry (2026-12-24)
-- 🔧 [**Glimmerlings**](https://github.com/pi0trdotsys/Glimmerlings/commit/9866c59d578909647aae905d52b738258e5f69b0) - fix: start without the 404 page when the frontend is not next to the backend (2026-12-24)
-- 🔧 [**GLITCHLAB**](https://github.com/pi0trdotsys/GLITCHLAB/commit/b23086bc3a40201aeac02181848de7d02919e6c9) - docs: show the edit screen on a phone (2026-12-24)
-- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/607cee1e1dcea6144ea0d5f3e1f3dc717bc31eb2) - fix(android): keep the splash screen still while the page loads (2026-12-24)
-- 🔧 [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget/commit/40d1838ce562682e400c615922fbc19535dc2ca4) - fix(android): keep the splash screen still while the page loads (2026-12-24)
 <!-- NOW:END -->
 
 </details>
