@@ -40,10 +40,10 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-2.png" />
-    <img width="860" src="img/screens-2-light.png" alt="Screenshots: Piterfy: player, Piterfy: library, Push-Pal: today's workout, PiterDrop: send and inbox" />
+    <img width="860" src="img/screens-2-light.png" alt="Screenshots: Piterfy: player, Kropi: water drunk today and the plan, Push-Pal: today's workout, PiterDrop: send and inbox" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Push-Pal">Push-Pal</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Hydration-Buddy">Hydration-Buddy</a> · <a href="https://github.com/pi0trdotsys/Push-Pal">Push-Pal</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a></sub>
 </div>
 
 <div align="center">
@@ -106,11 +106,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
-- 🔧 [**Zarobki-Widget**](https://github.com/pi0trdotsys/Zarobki-Widget/commit/7b22fd8a0874695ffc73a544a1a968f0923409c7) - docs: the next change list in English too (2026-12-24)
-- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/9b45399cc4b54cbfe29f23288d76a66af30a4bcf) - docs: the next change list in English too (2026-12-24)
-- 🔧 [**Push-Pal**](https://github.com/pi0trdotsys/Push-Pal/commit/dc01bdb09bc38d64575bd5feca14beb119fab3cd) - docs: the next change list in English too (2026-12-24)
-- 🔧 [**My-Drink-Tracker**](https://github.com/pi0trdotsys/My-Drink-Tracker/commit/c6ba7522bf0fcc311717b600aa335767ea7772db) - docs: the next change list in English too (2026-12-24)
-- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/ece7c6105317d3681b36c85713b12f4adec6f1b9) - docs: the next change list in English too (2026-12-24)
+- 🔧 [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy/commit/df343350bcf87c562b013533080af79fae9021bc) - docs: English widget screenshots (2026-12-24)
+- 🔧 [**pioogle-discover**](https://github.com/pi0trdotsys/pioogle-discover/commit/0d8ed5ccb6448a5686386c255829c6b6b2fafb77) - docs: mention the widget in the change list (2026-12-24)
+- 🔧 [**Zlotowka-OS**](https://github.com/pi0trdotsys/Zlotowka-OS/commit/a447c48cb3d96be21d5df97be4cc28973a4a442c) - fix: redraw the widget as soon as the language changes (2026-12-24)
+- 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/e26b530aec3ebdf8bea7416ae12fcdb6fb447eb1) - fix: escape the page version in boot.js and drop HTML-stripping patterns from t… (2026-12-24)
+- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/7731c10ab063d888228a495523729d6b8b36774f) - fix: make switches that are off visible in light mode, real screenshots in the… (2026-12-24)
 <!-- NOW:END -->
 
 </details>
