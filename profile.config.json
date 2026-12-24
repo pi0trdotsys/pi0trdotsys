@@ -105,7 +105,8 @@
       "name": "cyborgboard",
       "text": "Grey-orange mechanical / cyborg Android keyboard (a FlorisBoard fork) with a custom theme, an orange glide trail and typing sounds.",
       "stack": "Kotlin",
-      "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania."
+      "text_pl": "Szaro-pomarańczowa klawiatura na Androida w stylu mechanicznym / cyborg (fork FlorisBoard) z własnym motywem, pomarańczowym śladem gestów i dźwiękami pisania.",
+      "image": "docs/images/glide-typing-en.png"
     },
     {
       "repo": "pioogle-discover",
@@ -285,6 +286,26 @@
           "repo": "phonk-drift-studio",
           "path": "docs/screenshots/en/08-phone.png",
           "alt": "phonk-drift-studio: browser studio on a phone"
+        }
+      ]
+    },
+    {
+      "name": "Keyboard and web apps",
+      "shots": [
+        {
+          "repo": "cyborgboard",
+          "path": "docs/images/glide-typing-en.png",
+          "alt": "cyborgboard: glide typing"
+        },
+        {
+          "repo": "Bez-Filtra-AI",
+          "path": "docs/screenshots/en/chat-compact.png",
+          "alt": "Bez Filtra AI: private chat with a local model"
+        },
+        {
+          "repo": "YT-Downloader-Web",
+          "path": "docs/screenshots/en/app-compact.png",
+          "alt": "YT-Downloader-Web: a download in progress"
         }
       ]
     },
