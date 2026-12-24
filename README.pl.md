@@ -31,16 +31,25 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens.png" />
-    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: Szpila: today's habits, pioogle-discover: news feed, PiterDrop: send and inbox, Złotówka: spending dashboard, Goal-Weaver: today's step towards the main goal" />
+    <img width="860" src="img/screens-light.png" alt="Zrzuty ekranu: Piterfy: home screen with the DJ and the music library, Szpila: today's habits, pioogle-discover: news feed, Złotówka: spending dashboard, Goal-Weaver: today's step towards the main goal" />
   </picture>
   <br />
-  <sub><a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a> · <a href="https://github.com/pi0trdotsys/Zlotowka-OS">Zlotowka-OS</a> · <a href="https://github.com/pi0trdotsys/Goal-Weaver">Goal-Weaver</a></sub>
+  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Glow-Habit-Widget">Glow-Habit-Widget</a> · <a href="https://github.com/pi0trdotsys/pioogle-discover">pioogle-discover</a> · <a href="https://github.com/pi0trdotsys/Zlotowka-OS">Zlotowka-OS</a> · <a href="https://github.com/pi0trdotsys/Goal-Weaver">Goal-Weaver</a></sub>
 </div>
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-2.png" />
-    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Homebrew-Weather: terminal-style weather, Retro-Stamp-Studio: stamp editor, Power-Nap-Studio: a nap in progress, Cyber-Guesser: a Python question, GLITCHLAB: glitch effect on a photo" />
+    <img width="860" src="img/screens-2-light.png" alt="Zrzuty ekranu: Piterfy: player, Piterfy: library, Push-Pal: today's workout, PiterDrop: send and inbox" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/Piterfy-Android">Piterfy-Android</a> · <a href="https://github.com/pi0trdotsys/Push-Pal">Push-Pal</a> · <a href="https://github.com/pi0trdotsys/PiterDrop">PiterDrop</a></sub>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-3.png" />
+    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: Homebrew-Weather: terminal-style weather, Retro-Stamp-Studio: stamp editor, Power-Nap-Studio: a nap in progress, Cyber-Guesser: a Python question, GLITCHLAB: glitch effect on a photo" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/Homebrew-Weather">Homebrew-Weather</a> · <a href="https://github.com/pi0trdotsys/Retro-Stamp-Studio">Retro-Stamp-Studio</a> · <a href="https://github.com/pi0trdotsys/Power-Nap-Studio">Power-Nap-Studio</a> · <a href="https://github.com/pi0trdotsys/Cyber-Guesser">Cyber-Guesser</a> · <a href="https://github.com/pi0trdotsys/GLITCHLAB">GLITCHLAB</a></sub>
@@ -48,8 +57,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-3.png" />
-    <img width="860" src="img/screens-3-light.png" alt="Zrzuty ekranu: Fuel-Log: range, statistics and settings" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
+    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: Fuel-Log: range, statistics and settings" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/Fuel-Log">Fuel-Log</a></sub>
@@ -57,8 +66,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
-    <img width="860" src="img/screens-4-light.png" alt="Zrzuty ekranu: cutline: video editor with a timeline, phonk-drift-studio: browser studio on a phone" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-5.png" />
+    <img width="860" src="img/screens-5-light.png" alt="Zrzuty ekranu: cutline: video editor with a timeline, phonk-drift-studio: browser studio on a phone" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/cutline">cutline</a> · <a href="https://github.com/pi0trdotsys/phonk-drift-studio">phonk-drift-studio</a></sub>
@@ -66,8 +75,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-5.png" />
-    <img width="860" src="img/screens-5-light.png" alt="Zrzuty ekranu: cyborgboard: glide typing, Bez Filtra AI: private chat with a local model, YT-Downloader-Web: a download in progress" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-6.png" />
+    <img width="860" src="img/screens-6-light.png" alt="Zrzuty ekranu: cyborgboard: glide typing, Bez Filtra AI: private chat with a local model, YT-Downloader-Web: a download in progress" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/cyborgboard">cyborgboard</a> · <a href="https://github.com/pi0trdotsys/Bez-Filtra-AI">Bez-Filtra-AI</a> · <a href="https://github.com/pi0trdotsys/YT-Downloader-Web">YT-Downloader-Web</a></sub>
@@ -75,8 +84,8 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="img/screens-6.png" />
-    <img width="860" src="img/screens-6-light.png" alt="Zrzuty ekranu: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-7.png" />
+    <img width="860" src="img/screens-7-light.png" alt="Zrzuty ekranu: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/voidwalker">voidwalker</a> · <a href="https://github.com/pi0trdotsys/clawd-claw-meter">clawd-claw-meter</a></sub>
@@ -97,11 +106,11 @@ Wrocław - lubię małe narzędzia offline-first, self-hosting i wszystko, co ma
 <summary>🔧 Ostatnio</summary>
 
 <!-- NOW:START -->
-- 🔧 [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot/commit/dea21d6b3d8b8397782dbb15b878c50579d4c0f9) - feat: messages in Polish with IBETA_LANG=pl (2026-12-24)
-- 🔧 [**Push-Pal**](https://github.com/pi0trdotsys/Push-Pal/commit/149d6e11314455ffb02140397b51c6eb18374c50) - test: check on a device that the widget speaks the language of the app (2026-12-24)
-- 🔧 [**Intercity-Sniffer**](https://github.com/pi0trdotsys/Intercity-Sniffer/commit/d1ee98e4bdcc49e3f492f3905976ea67763660b9) - feat: messages in English with INTERCITY_LANG=en (2026-12-24)
-- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/727efdd39d6a1be1cdac4d7f8d75d126a6dae940) - fix(android): keep tab names on one line and switches inside the card (2026-12-24)
-- 🔧 [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop/commit/52550280d3dc87360def2e2abc41ce27b8496a54) - docs: English file names in the English screenshots (2026-12-24)
+- 🔧 [**Zarobki-Widget**](https://github.com/pi0trdotsys/Zarobki-Widget/commit/7b22fd8a0874695ffc73a544a1a968f0923409c7) - docs: the next change list in English too (2026-12-24)
+- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/9b45399cc4b54cbfe29f23288d76a66af30a4bcf) - docs: the next change list in English too (2026-12-24)
+- 🔧 [**Push-Pal**](https://github.com/pi0trdotsys/Push-Pal/commit/dc01bdb09bc38d64575bd5feca14beb119fab3cd) - docs: the next change list in English too (2026-12-24)
+- 🔧 [**My-Drink-Tracker**](https://github.com/pi0trdotsys/My-Drink-Tracker/commit/c6ba7522bf0fcc311717b600aa335767ea7772db) - docs: the next change list in English too (2026-12-24)
+- 🔧 [**Hola-Guide**](https://github.com/pi0trdotsys/Hola-Guide/commit/ece7c6105317d3681b36c85713b12f4adec6f1b9) - docs: the next change list in English too (2026-12-24)
 <!-- NOW:END -->
 
 </details>
