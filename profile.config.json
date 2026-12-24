@@ -85,7 +85,8 @@
       "name": "Chrapak",
       "text": "Snore recorder & sleep analysis app.",
       "stack": "Kotlin",
-      "text_pl": "Rejestrator chrapania i analiza snu."
+      "text_pl": "Rejestrator chrapania i analiza snu.",
+      "image": "docs/screens/en/raport.png"
     },
     {
       "repo": "voidwalker",
@@ -258,7 +259,7 @@
   ],
   "screenshot_groups": [
     {
-      "name": "Music, water, training and files",
+      "name": "Music, water, sleep, training and files",
       "shots": [
         {
           "repo": "Piterfy-Android",
@@ -269,6 +270,11 @@
           "repo": "Hydration-Buddy",
           "path": "docs/screenshots/en/app-today.png",
           "alt": "Kropi: water drunk today and the plan"
+        },
+        {
+          "repo": "Chrapak",
+          "path": "docs/screens/en/raport.png",
+          "alt": "Chrapak: morning report on the night"
         },
         {
           "repo": "Push-Pal",
