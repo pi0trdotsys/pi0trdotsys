@@ -694,10 +694,10 @@ def render_featured(config: dict, lang: str, data: Data) -> str:
     return "\n".join(rows)
 
 
-def _item(owner: str, item: str | dict) -> tuple[str, str]:
+def _item(owner: str, item: str | dict, lang: str = "en") -> tuple[str, str]:
     repo = item if isinstance(item, str) else item["repo"]
     label = repo if isinstance(item, str) else item.get("label", repo)
-    note = "" if isinstance(item, str) else (f" ({item['note']})" if item.get("note") else "")
+    note = f" ({pick_text(item, 'note', lang)})" if isinstance(item, dict) and item.get("note") else ""
     return repo, f"[{label}](https://github.com/{owner}/{repo}){note}"
 
 
@@ -710,7 +710,7 @@ def render_groups(config: dict, lang: str, data: Data) -> str:
     for group in config["groups"]:
         parts = []
         for raw in group["items"]:
-            repo, text = _item(owner, raw)
+            repo, text = _item(owner, raw, lang)
             placed.add(repo.lower())
             if repo.lower() in existing:
                 parts.append(text)

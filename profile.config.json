@@ -79,9 +79,9 @@
     {
       "repo": "Homebrew-Weather",
       "name": "Homebrew-Weather",
-      "text": "Terminal-native weather with pixel icons and CRT glow.",
+      "text": "Terminal-style weather app and widget for Android, with pixel icons and CRT glow.",
       "stack": "Kotlin",
-      "text_pl": "Pogoda w terminalu z pikselowymi ikonami i poświatą CRT.",
+      "text_pl": "Aplikacja i widget pogodowy na Androida w stylu terminala, z pikselowymi ikonami i poświatą CRT.",
       "image": "docs/img/app.png"
     },
     {
@@ -103,9 +103,9 @@
     {
       "repo": "clawd-claw-meter",
       "name": "clawd-claw-meter",
-      "text": "Unofficial pixel-art orange theme for the Claude desktop app, with a talking pixel crab that watches your usage.",
+      "text": "Unofficial pixel crab for the Claude desktop app that watches your usage: tokens, limits, cost, work-aware tips and well-being nudges. EN + PL, 4 colours.",
       "stack": "JavaScript",
-      "text_pl": "Nieoficjalny pikselowy pomarańczowy motyw dla aplikacji Claude na desktop, z gadającym pikselowym krabem pilnującym zużycia.",
+      "text_pl": "Nieoficjalny pikselowy krab do desktopowej aplikacji Claude, który pilnuje zużycia: tokeny, limity, koszt, porady dopasowane do pracy i dbanie o siebie. PL + EN, 4 kolory.",
       "image": "assets/themes.png"
     },
     {
@@ -135,7 +135,8 @@
         "Zlotowka-OS",
         "Power-Nap-Studio",
         "Push-Pal",
-        "Goal-Weaver"
+        "Goal-Weaver",
+        "Fuel-Log"
       ],
       "title_pl": "Widgety i trackery na Androida"
     },
@@ -151,7 +152,7 @@
       "title_pl": "Zegarki i HUD-y"
     },
     {
-      "title": "Cyberdecks",
+      "title": "Cyberdecks & Linux desktops",
       "items": [
         {
           "repo": "Cyberdeck-RPi-4",
@@ -160,9 +161,17 @@
         {
           "repo": "Cyberdeck-Yoga-11e",
           "label": "Lenovo Yoga 11e"
+        },
+        {
+          "repo": "amber-os",
+          "label": "amber-os (MacBook Air 11″)"
+        },
+        {
+          "repo": "mac12",
+          "label": "mac12 (MacBook 12″)"
         }
       ],
-      "title_pl": "Cyberdecki"
+      "title_pl": "Cyberdecki i pulpity z Linuksem"
     },
     {
       "title": "Electronics",
@@ -178,16 +187,18 @@
       "title_pl": "Elektronika"
     },
     {
-      "title": "Scripts & converters",
+      "title": "Scripts, converters & tools",
       "items": [
         "YT-Downloader-Exe",
         "YT-Downloader-Web",
         "PDF-to-Audio-Exe",
         "Spotify-Playlist-Import",
         "My-Flipper-Zero-Scripts",
-        "Checkers-Python-Tkinter"
+        "Checkers-Python-Tkinter",
+        "macropad-profiles",
+        "ci-workflows"
       ],
-      "title_pl": "Skrypty i konwertery"
+      "title_pl": "Skrypty, konwertery i narzędzia"
     },
     {
       "title": "Apps & games",
@@ -197,7 +208,9 @@
         "Hola-Guide",
         "My-YouTube-Subs-Widget",
         "Number-System-Converter-Qt",
-        "pioogle-discover"
+        "cutline",
+        "phonk-drift-studio",
+        "fusion-garage"
       ],
       "title_pl": "Aplikacje i gry"
     },
@@ -206,13 +219,15 @@
       "items": [
         {
           "repo": "Bez-Filtra-AI",
-          "note": "local LLM via Ollama"
+          "note": "local LLM via Ollama",
+          "note_pl": "lokalny LLM przez Ollamę"
         },
         "GLITCHLAB",
         "Glimmerlings",
         "Passgen",
         "EDSR-Upscaling",
-        "apple-watch-3d-prints"
+        "apple-watch-3d-prints",
+        "chrome-theme-night-city"
       ],
       "title_pl": "Inne"
     }
@@ -404,8 +419,8 @@
       {
         "title": "Profile",
         "title_pl": "Profil",
-        "sub": "rebuilt every 3 hours, links checked",
-        "sub_pl": "odświeżany co 3 godziny, linki sprawdzane"
+        "sub": "rebuilt every hour, links checked",
+        "sub_pl": "odświeżany co godzinę, linki sprawdzane"
       }
     ],
     "stack_head": {
