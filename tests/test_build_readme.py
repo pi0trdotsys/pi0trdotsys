@@ -491,6 +491,7 @@ def test_trend_images_are_generated_when_configured_and_not_without_history():
 import io  # noqa: E402
 import json  # noqa: E402
 import urllib.error  # noqa: E402
+import xml.etree.ElementTree as ET  # noqa: E402
 
 
 class FakeResp(io.BytesIO):
@@ -548,6 +549,62 @@ def test_fetch_scorecard_500_and_bad_json_are_none(monkeypatch):
     assert b.fetch_scorecard("me", "Alpha") is None
     monkeypatch.setattr(b.urllib.request, "urlopen", lambda req, timeout: FakeResp(b"<html>nope"))
     assert b.fetch_scorecard("me", "Alpha") is None
+
+
+class ScanApi:
+    def __init__(self, sha="abc", lite=False):
+        self.sha, self.lite, self.paths = sha, lite, []
+
+    def try_get(self, path, default=None):
+        self.paths.append(path)
+        return {"workflow_runs": [{"head_sha": self.sha}] if self.sha else []}
+
+
+def scorecard_service(monkeypatch, scores):
+    """scores: commit ("" = newest) -> score; anything else is a 404."""
+    monkeypatch.setattr(b, "fetch_scorecard", lambda owner, repo, timeout=15, commit="": scores.get(commit))
+
+
+def test_fetch_scorecard_can_ask_for_one_commit(monkeypatch):
+    seen = []
+    monkeypatch.setattr(b.urllib.request, "urlopen", lambda req, timeout: seen.append(req.full_url) or FakeResp(b'{"score": 7}'))
+    assert b.fetch_scorecard("me", "Alpha", commit="abc") == 7.0
+    assert seen == ["https://api.securityscorecards.dev/projects/github.com/me/Alpha?commit=abc"]
+
+
+def test_latest_scorecard_falls_back_to_the_last_scanned_commit(monkeypatch, tmp_path):
+    cache, api = b.KeyedCache(tmp_path / "c.json"), ScanApi()
+    scorecard_service(monkeypatch, {"abc": 7.2})  # the newest commit is a generated one, nobody scanned it
+    assert b.latest_scorecard("me", "Alpha", "main", api, cache) == 7.2
+    assert "/workflows/scorecard.yml/runs?branch=main&status=success" in api.paths[0]
+    scorecard_service(monkeypatch, {"": 8.0})
+    api.paths.clear()
+    assert b.latest_scorecard("me", "Alpha", "main", api, cache) == 8.0
+    assert api.paths == []  # no extra request while the newest commit has a score
+
+
+def test_latest_scorecard_keeps_the_last_known_score(monkeypatch, tmp_path):
+    path = tmp_path / "c.json"
+    cache = b.KeyedCache(path)
+    scorecard_service(monkeypatch, {"": 6.5})
+    b.latest_scorecard("me", "Alpha", "main", ScanApi(), cache)
+    cache.save()
+    scorecard_service(monkeypatch, {})
+    for api in (ScanApi(), ScanApi(sha=""), ScanApi(lite=True)):
+        cache = b.KeyedCache(path)
+        assert b.latest_scorecard("me", "Alpha", "main", api, cache) == 6.5
+        assert not cache.save()  # still in the file after pruning
+    assert b.latest_scorecard("me", "Never", "main", ScanApi(), b.KeyedCache(path)) is None
+    assert b.latest_scorecard("me", "Alpha", "main", ScanApi(), None) is None
+
+
+@pytest.mark.parametrize("score,text,colour", [(0.0, "0.0", "#e05d44"), (4.9, "4.9", "#dfb317"), (7.2, "7.2", "#a4a61d"), (8.0, "8.0", "#97ca00"), (10.0, "10.0", "#4c1")])
+def test_scorecard_badge_shows_the_score(score, text, colour):
+    import build_art
+
+    svg = build_art.scorecard_badge_svg(score)
+    ET.fromstring(svg)
+    assert f">{text}</text>" in svg and colour in svg
 
 
 def test_scorecard_cell_links_the_viewer_or_shows_a_dash():

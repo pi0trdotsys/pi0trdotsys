@@ -441,5 +441,18 @@ def write_if_changed(path: Path, content: str) -> bool:
     return True
 
 
+def scorecard_badge_svg(score: float) -> str:
+    """OpenSSF Scorecard badge, drawn like the shields.io "for-the-badge" ones next to it, with their colour scale."""
+    value = f"{score:.1f}"
+    colour = next(c for limit, c in ((2, "#e05d44"), (5, "#dfb317"), (8, "#a4a61d"), (10, "#97ca00"), (11, "#4c1")) if score < limit)
+    left, text = 159.25, 20.75 if len(value) == 3 else 28.75
+    right = text + 24
+    width = left + right
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width:g}" height="28" role="img" aria-label="OpenSSF Scorecard: {value}"><title>OpenSSF Scorecard: {value}</title>'
+            f'<g shape-rendering="crispEdges"><rect width="{left}" height="28" fill="#555"/><rect x="{left}" width="{right:g}" height="28" fill="{colour}"/></g>'
+            '<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="10">'
+            f'<text x="79.625" y="17.5" textLength="135.25">OPENSSF SCORECARD</text><text x="{left + right / 2:g}" y="17.5" textLength="{text}" font-weight="bold">{value}</text></g></svg>\n')
+
+
 def strip_ids(svg: str) -> str:  # helper for tests: compare structure without the embedded image data
     return re.sub(r"data:image/jpeg;base64,[A-Za-z0-9+/=]+", "data:", svg)
