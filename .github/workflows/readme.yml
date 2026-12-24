@@ -11,8 +11,8 @@ name: Build README
 # 30 (it only validates: slow data comes from the cache, volatile data for the featured repos only). The builders
 # check GET /rate_limit first, stop at the first rate-limit answer or when fewer than 100 calls are left, and then keep
 # the generated README sections as they are instead of committing a degraded page. The branch protection tile adds
-# one request per repo per day (cached by UTC day). With a warm cache the hourly schedule uses only a small part of the
-# budget, so the rest stays free for bursts of merges.
+# one request per repo per day (cached by UTC day), and one per refresh for a repo without required checks.
+# With a warm cache the hourly schedule uses only a small part of the budget, so the rest stays free for bursts of merges.
 
 on:
   schedule:

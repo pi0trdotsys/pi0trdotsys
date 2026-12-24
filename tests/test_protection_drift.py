@@ -185,6 +185,27 @@ def test_scan_protection_caches_per_day_and_leaves_unknown_as_none():
     assert b.scan_protection("me", repo("Down"), api, cache, day) is None
 
 
+def test_scan_protection_asks_again_the_same_day_until_the_checks_are_required(tmp_path):
+    import datetime
+    from ghapi import KeyedCache
+    calls, answer = [], {"now": {"protected": False}}
+
+    class Fake(Api):
+        def try_get(self, path, default=None):
+            calls.append(path)
+            return answer["now"]
+
+    cache, day = KeyedCache(tmp_path / "c.json"), datetime.date(2026, 12, 11)
+    scan = lambda lite=False: b.scan_protection("me", repo("Late"), Fake(None, lite=lite), cache, day)  # noqa: E731
+    assert scan() is False
+    assert scan(lite=True) is False and len(calls) == 1  # a pull request run sends no request: it shows the last answer
+    answer["now"] = None  # an unreadable repo is not remembered either
+    assert scan() is None and len(calls) == 2
+    answer["now"] = {"protected": True, "protection": {"required_status_checks": {"contexts": ["CI"]}}}
+    assert scan() is True and len(calls) == 3
+    assert scan() is True and len(calls) == 3  # a yes lasts for the rest of the day
+
+
 def test_security_tile_shows_the_protection_count_only_when_every_repo_answered():
     sec = {"Alpha": {"dependabot": True, "codeql": True, "workflows": 1, "uses": 1, "pinned": 1}}
     outputs = [{"lang": lang, "security": f"img/sec-{lang}.svg"} for lang in ("en", "pl")]

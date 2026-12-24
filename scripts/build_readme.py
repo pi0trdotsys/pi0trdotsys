@@ -261,11 +261,12 @@ def _scan_security(owner: str, repo: dict, api: Api) -> dict:
 def scan_protection(owner: str, repo: dict, api: Api, cache: KeyedCache | None, today: date) -> bool | None:
     """Does the default branch enforce required status checks? Public data (/branches/{b}), no admin token needed.
 
-    Branch protection changes without a push, so the cache stamp is the UTC day: one request per repo per day."""
+    Branch protection changes without a push, so the cache stamp is the UTC day. Only a yes is reused that day:
+    a repo without required checks is asked again on every refresh, so the tile follows as soon as they are turned on."""
     def fetch():
         branch = api.try_get(f"/repos/{owner}/{repo['name']}/branches/{repo.get('default_branch', 'main')}")
         return None if branch is None else protection_drift.enforces_checks(branch)
-    return api.cached(cache, "protection", repo["name"], today.isoformat(), fetch, None)
+    return api.cached(cache, "protection", repo["name"], today.isoformat(), fetch, None, reuse=lambda enforced: enforced is True)
 
 
 def posture(security: dict[str, dict], repos: list[dict]) -> dict:
