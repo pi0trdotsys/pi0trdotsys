@@ -166,6 +166,14 @@ def test_groups_use_polish_titles():
     assert text.startswith("- **Narzędzia** -") and "- **Nowe** -" in text
 
 
+def test_group_notes_are_translated():
+    config = {**CONFIG, "groups": [{"title": "Tools", "items": [{"repo": "Beta", "note": "local", "note_pl": "lokalnie"}, {"repo": "Gamma", "note": "beta"}]}]}
+    assert "/Beta) (local) ·" in b.render_groups(config, "en", make_data())
+    polish = b.render_groups(config, "pl", make_data())
+    assert "/Beta) (lokalnie) ·" in polish and "(local)" not in polish
+    assert "/Gamma) (beta)" in polish  # no translation: the English note stays
+
+
 def test_featured_repo_is_not_repeated_in_groups():
     assert "Alpha" not in b.render_groups(CONFIG, "en", make_data())
 
