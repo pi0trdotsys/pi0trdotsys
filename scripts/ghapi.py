@@ -206,13 +206,14 @@ class Api:
         left = f", rate limit remaining {self.remaining}" if self.remaining is not None else ""
         return f"API requests: {self.requests} ({self.failures} failed{left})"
 
-    def cached(self, cache: "KeyedCache | None", ns: str, key: str, stamp: str | None, fetch, default=None):
+    def cached(self, cache: "KeyedCache | None", ns: str, key: str, stamp: str | None, fetch, default=None, reuse=None):
         """fetch() unless the cache already holds an answer for this stamp (a repo's pushed_at).
 
-        An answer produced while any request failed is not stored. In lite mode a miss is not fetched at all."""
+        An answer produced while any request failed is not stored. In lite mode a miss is not fetched at all.
+        reuse(value) says whether a stored answer may be used again; without it every one may. Lite mode uses any."""
         if cache is not None and stamp:
             hit = cache.get(ns, key, stamp)
-            if hit is not MISS:
+            if hit is not MISS and (self.lite or reuse is None or reuse(hit)):
                 return hit
         if self.lite:
             return default
