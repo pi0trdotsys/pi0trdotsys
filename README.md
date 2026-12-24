@@ -58,7 +58,16 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/screens-4.png" />
-    <img width="860" src="img/screens-4-light.png" alt="Screenshots: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
+    <img width="860" src="img/screens-4-light.png" alt="Screenshots: cyborgboard: glide typing, Bez Filtra AI: private chat with a local model, YT-Downloader-Web: a download in progress" />
+  </picture>
+  <br />
+  <sub><a href="https://github.com/pi0trdotsys/cyborgboard">cyborgboard</a> · <a href="https://github.com/pi0trdotsys/Bez-Filtra-AI">Bez-Filtra-AI</a> · <a href="https://github.com/pi0trdotsys/YT-Downloader-Web">YT-Downloader-Web</a></sub>
+</div>
+
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/screens-5.png" />
+    <img width="860" src="img/screens-5-light.png" alt="Screenshots: voidwalker: a news page in dark mode, clawd-claw-meter: the crab in four colours" />
   </picture>
   <br />
   <sub><a href="https://github.com/pi0trdotsys/voidwalker">voidwalker</a> · <a href="https://github.com/pi0trdotsys/clawd-claw-meter">clawd-claw-meter</a></sub>
@@ -79,11 +88,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
-- 🔧 [**YT-Downloader-Web**](https://github.com/pi0trdotsys/YT-Downloader-Web/commit/d33908980052917b923a9a9d1f55310c360c4247) - feat: Polish and English interface (2026-12-24)
-- 🔧 [**Bez-Filtra-AI**](https://github.com/pi0trdotsys/Bez-Filtra-AI/commit/54a03f28af4ea0472e262e2402723e329c1e08c0) - test: read the static pages without HTML regular expressions (2026-12-24)
-- 🔧 [**Security-System-ESP8266**](https://github.com/pi0trdotsys/Security-System-ESP8266/commit/34308c2fed68b1d00c123b6d7b1b187b8f0e4e2d) - feat: add Polish to the Android app (2026-12-24)
-- 🔧 [**Number-System-Converter-Qt**](https://github.com/pi0trdotsys/Number-System-Converter-Qt/commit/2a65eb5733092d69b3d479405d51aea8d75de33a) - docs: add screenshots in both languages (2026-12-24)
-- 🔧 [**WearOS-Nine-Eleven**](https://github.com/pi0trdotsys/WearOS-Nine-Eleven/commit/189aa99020bbe11e26c93929ba12a479e63e88f9) - feat: add English (2026-12-24)
+- 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/0167ab8e9f262d30970684ca4edfade5f43f9ea8) - docs: English and Polish READMEs, drawings and changelog entry (2026-12-24)
+- 🔧 [**Glimmerlings**](https://github.com/pi0trdotsys/Glimmerlings/commit/9866c59d578909647aae905d52b738258e5f69b0) - fix: start without the 404 page when the frontend is not next to the backend (2026-12-24)
+- 🔧 [**GLITCHLAB**](https://github.com/pi0trdotsys/GLITCHLAB/commit/b23086bc3a40201aeac02181848de7d02919e6c9) - docs: show the edit screen on a phone (2026-12-24)
+- 🔧 [**Retro-Stamp-Studio**](https://github.com/pi0trdotsys/Retro-Stamp-Studio/commit/607cee1e1dcea6144ea0d5f3e1f3dc717bc31eb2) - fix(android): keep the splash screen still while the page loads (2026-12-24)
+- 🔧 [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget/commit/40d1838ce562682e400c615922fbc19535dc2ca4) - fix(android): keep the splash screen still while the page loads (2026-12-24)
 <!-- NOW:END -->
 
 </details>
@@ -113,7 +122,7 @@ What I actually build, run and keep starring:
 | Project | What it is | Stack | Latest | CI | Scorecard |
 | :-- | :-- | :-- | :-- | :-- | :-: |
 | [**Piterfy**](https://github.com/pi0trdotsys/Piterfy-Android) | Personal music, podcast & radio library for Android and web, built on Navidrome. Docs: [Piterfy-Docs](https://github.com/pi0trdotsys/Piterfy-Docs) | Kotlin · Web | [v4.29.0-piterfy.78](https://github.com/pi0trdotsys/Piterfy-Android/releases/tag/v4.29.0-piterfy.78) · [APK](https://github.com/pi0trdotsys/Piterfy-Android/releases/download/v4.29.0-piterfy.78/app-degoogled-release.apk) | [![CI](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Piterfy-Android/actions/workflows/ci.yml) | [6.5](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Piterfy-Android "OpenSSF Scorecard") |
-| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA | updated 2026-12-24 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | - |
+| [**PiterDrop**](https://github.com/pi0trdotsys/PiterDrop) | AirDrop-style file drop over Tailscale, self-hosted with copyparty, installable as a PWA. | JavaScript · PWA | updated 2026-12-24 | [![CI](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/PiterDrop/actions/workflows/ci.yml) | [7.1](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/PiterDrop "OpenSSF Scorecard") |
 | [**iBetaBot**](https://github.com/pi0trdotsys/iBetaBot) | Real-time Apple beta & RC firmware watchdog that pushes new builds to Telegram. Runs on GitHub Actions. | Python · CI | updated 2026-12-24 | [![CI](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/iBetaBot/actions/workflows/tests.yml) | [8.0](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/iBetaBot "OpenSSF Scorecard") |
 | [**Hydration-Buddy**](https://github.com/pi0trdotsys/Hydration-Buddy) | *Kropi* - offline Android water tracker with a plan. | Kotlin | [v1.17.1](https://github.com/pi0trdotsys/Hydration-Buddy/releases/tag/v1.17.1) · [APK](https://github.com/pi0trdotsys/Hydration-Buddy/releases/download/v1.17.1/kropi-hydration-v1.17.1.apk) | [![CI](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Hydration-Buddy/actions/workflows/ci.yml) | [6.9](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Hydration-Buddy "OpenSSF Scorecard") |
 | [**Glow-Habit-Widget**](https://github.com/pi0trdotsys/Glow-Habit-Widget) | *Szpila* - offline habit tracker with a mean cat, streaks, widgets. | TypeScript · Capacitor | [v2.24.0](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/tag/v2.24.0) · [APK](https://github.com/pi0trdotsys/Glow-Habit-Widget/releases/download/v2.24.0/szpila-2.24.0.apk) | [![CI](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pi0trdotsys/Glow-Habit-Widget/actions/workflows/ci.yml) | [7.3](https://scorecard.dev/viewer/?uri=github.com/pi0trdotsys/Glow-Habit-Widget "OpenSSF Scorecard") |
