@@ -45,7 +45,8 @@
       "name": "Hydration-Buddy",
       "text": "*Kropi* - offline Android water tracker with a plan.",
       "stack": "Kotlin",
-      "text_pl": "*Kropi* - offline'owy tracker wody na Androida z planem."
+      "text_pl": "*Kropi* - offline'owy tracker wody na Androida z planem.",
+      "image": "docs/screenshots/en/app-today.png"
     },
     {
       "repo": "Glow-Habit-Widget",
@@ -257,7 +258,7 @@
   ],
   "screenshot_groups": [
     {
-      "name": "Music, training and files",
+      "name": "Music, water, training and files",
       "shots": [
         {
           "repo": "Piterfy-Android",
@@ -265,9 +266,9 @@
           "alt": "Piterfy: player"
         },
         {
-          "repo": "Piterfy-Android",
-          "path": "docs/screenshots/en/android-library.png",
-          "alt": "Piterfy: library"
+          "repo": "Hydration-Buddy",
+          "path": "docs/screenshots/en/app-today.png",
+          "alt": "Kropi: water drunk today and the plan"
         },
         {
           "repo": "Push-Pal",
