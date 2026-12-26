@@ -275,5 +275,21 @@
    "Piterfy": 1246
   },
   "with_flows": 60
+ },
+ {
+  "ci_green": 95,
+  "ci_median_secs": 115,
+  "codeql": 60,
+  "date": "2026-12-26",
+  "dependabot": 60,
+  "dependabot_open": 73,
+  "license": 60,
+  "pinned": 60,
+  "repos": 60,
+  "uptime": {
+   "Bez Filtra": 500,
+   "Piterfy": 933
+  },
+  "with_flows": 60
  }
 ]
