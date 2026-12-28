@@ -106,11 +106,11 @@ Wrocław, Poland - I like small, offline-first tools, self-hosted stuff and anyt
 <summary>🔧 Recently</summary>
 
 <!-- NOW:START -->
+- 🔧 [**ThinkPad-Red-Dot-HUD**](https://github.com/pi0trdotsys/ThinkPad-Red-Dot-HUD/commit/32d46745c0c1146ab02234f31241de9263946d2e) - Holo: żywy hologram, nowy zegar, pogoda i GitHub z trybem offline (#11) (2026-12-28)
 - 🔧 [**clawd-claw-meter**](https://github.com/pi0trdotsys/clawd-claw-meter/commit/2e3b43202164741de9a04af15858dca00c7907dc) - ci: publish releases from a version tag (2026-12-26)
 - 🔧 [**Piterfy-Android**](https://github.com/pi0trdotsys/Piterfy-Android/commit/688ad595f9033d8ffa3eea3737f8b7c32cdfc1b2) - fix: the DJ worker keeps the mail sender settings when redeployed (2026-12-26)
 - 🔧 [**Commit-Pulse**](https://github.com/pi0trdotsys/Commit-Pulse/commit/1b992440f23841a0cb5a15fc6a1e96ad2d23ecee) - fix(android): measure widget texts at exactly the size that is drawn (2026-12-26)
 - 🔧 [**Zlotowka-OS**](https://github.com/pi0trdotsys/Zlotowka-OS/commit/2295c41f4814d48ad8b057ce04919008195cef5e) - chore: wersja 1.5.1 z listą zmian (2026-12-25)
-- 🔧 [**Homebrew-Weather**](https://github.com/pi0trdotsys/Homebrew-Weather/commit/12063f1a86ce66403d28f573eb2b76759e37dcae) - fix: keep the title below the clock and the splash logo still (#55) (2026-12-25)
 <!-- NOW:END -->
 
 </details>
