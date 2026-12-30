@@ -286,19 +286,19 @@
   "voidwalker": {"stamp":"2026-12-30","value":true}
  },
  "scorecard": {
-  "Chrapak": {"stamp":"last","value":6.4},
-  "Glow-Habit-Widget": {"stamp":"last","value":7.4},
-  "Homebrew-Weather": {"stamp":"last","value":6.9},
-  "Hydration-Buddy": {"stamp":"last","value":7.2},
+  "Chrapak": {"stamp":"last","value":6.3},
+  "Glow-Habit-Widget": {"stamp":"last","value":7.2},
+  "Homebrew-Weather": {"stamp":"last","value":6.7},
+  "Hydration-Buddy": {"stamp":"last","value":7.1},
   "Intercity-Sniffer": {"stamp":"last","value":7.9},
   "PiterDrop": {"stamp":"last","value":7.1},
   "Piterfy-Android": {"stamp":"last","value":6.6},
-  "Retro-Stamp-Studio": {"stamp":"last","value":7.4},
+  "Retro-Stamp-Studio": {"stamp":"last","value":7.2},
   "clawd-claw-meter": {"stamp":"last","value":6.5},
   "cyborgboard": {"stamp":"last","value":6.7},
   "iBetaBot": {"stamp":"last","value":8.0},
   "pi0trdotsys": {"stamp":"last","value":7.9},
-  "pioogle-discover": {"stamp":"last","value":7.0},
+  "pioogle-discover": {"stamp":"last","value":6.9},
   "voidwalker": {"stamp":"last","value":6.5}
  },
  "screen_dates": {
