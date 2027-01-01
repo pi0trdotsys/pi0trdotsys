@@ -13,7 +13,7 @@
 <rect x="648.1" y="48" width="27.9" height="14" fill="#928374"/>
 </g>
 <rect x="24" y="81" width="10" height="10" rx="2" fill="#fabd2f"/>
-<text x="40" y="90" font-size="12" fill="#ebdbb2">C 37.1%</text>
+<text x="40" y="90" font-size="12" fill="#ebdbb2">C 37.0%</text>
 <rect x="189" y="81" width="10" height="10" rx="2" fill="#b8bb26"/>
 <text x="205" y="90" font-size="12" fill="#ebdbb2">Kotlin 21.6%</text>
 <rect x="354" y="81" width="10" height="10" rx="2" fill="#fe8019"/>
