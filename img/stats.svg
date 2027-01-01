@@ -4,11 +4,11 @@
 <rect x="1" y="1" width="698" height="198" rx="10" fill="#282828" stroke="#3c3836" stroke-width="2"/>
 <text x="24" y="34" font-size="16" font-weight="600" fill="#fabd2f">Languages by code size</text>
 <clipPath id="bar"><rect x="24" y="48" width="652" height="14" rx="4"/></clipPath><g clip-path="url(#bar)">
-<rect x="24.0" y="48" width="241.8" height="14" fill="#fabd2f"/>
-<rect x="265.8" y="48" width="140.9" height="14" fill="#b8bb26"/>
-<rect x="406.6" y="48" width="97.0" height="14" fill="#fe8019"/>
-<rect x="503.6" y="48" width="64.1" height="14" fill="#83a598"/>
-<rect x="567.7" y="48" width="40.4" height="14" fill="#d3869b"/>
+<rect x="24.0" y="48" width="241.6" height="14" fill="#fabd2f"/>
+<rect x="265.6" y="48" width="140.7" height="14" fill="#b8bb26"/>
+<rect x="406.3" y="48" width="97.4" height="14" fill="#fe8019"/>
+<rect x="503.7" y="48" width="64.1" height="14" fill="#83a598"/>
+<rect x="567.8" y="48" width="40.4" height="14" fill="#d3869b"/>
 <rect x="608.2" y="48" width="39.9" height="14" fill="#8ec07c"/>
 <rect x="648.1" y="48" width="27.9" height="14" fill="#928374"/>
 </g>
